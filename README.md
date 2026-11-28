@@ -23,6 +23,8 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 
 ## What it scans for
 
+*Detection lists last updated 28 Nov 2026 (see [CHANGELOG.md](CHANGELOG.md)).*
+
 Everything it hears is sorted into groups. Arm any mix of them on the board; each group has its own colour on screen.
 
 ![The detection groups and what each one scans for: ALPR, AXON, CAMS, GLASS, DRONE, TAGS, BT, WIFI and ZB/TH](docs/images/groups.png)

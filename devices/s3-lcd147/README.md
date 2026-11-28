@@ -24,6 +24,7 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 - **Rogue Wi-Fi signs**: de-authentication floods, open "evil twin" copies of a protected network name, and one transmitter answering to many names - flagged as warnings, not proof
 - **Bluetooth LE** devices such as trackers (AirTag and other Find My trackers, Tile, SmartTag, Google Find Hub, Chipolo, Pebblebee), body cameras, smart glasses, Flipper Zero devices, drones, beacons, wearables, smart lights and Fast Pair accessories, each with a type tag
 - **Gunshot sensors and police cameras**: ShotSpotter (SoundThinking) and Flock Raven sensors (shown as GUNSHOT), and body or in-car cameras from makers other than Axon, such as Motorola Solutions and WatchGuard, Digital Ally, COBAN and Utility (shown as BODYCAM). Most are matched by address block or set-up network name, so confidence is lower than for Axon.
+- **Dash cameras and hidden cameras** (shown as CAMS): dashcams and fleet cameras such as BlackVue, 70mai, Thinkware, Lytx and Samsara, and the set-up network names of the common hidden Wi-Fi camera apps, matched by address block or network name. These are hints with lower confidence than a named brand; a home router can occasionally match. Also the Bluetooth name of PLAUD NotePin AI recorder pendants (shown as BT).
 - **Drone Remote ID**: the serial number and position many drones broadcast
 - **Possible card skimmers**: Bluetooth modules still wearing a factory name (the kind sometimes hidden in gas pumps and ATM readers). This is a clue, not a verdict.
 

@@ -23,3 +23,7 @@ For the maintainer. Each board has its own release, because each board has its o
 
 4. Settings > General: add the description and topics, and upload `docs/images/social-preview.png` as the social preview.
 5. Open each release page in a private window, download the `.bin` once and check it against `SHA256SUMS.txt`.
+
+## Detection list updates
+
+The detection lists are refreshed every Saturday (or on request): new brands are checked against the IEEE address registry and the makers' manuals, wrong entries are removed, every board is rebuilt, and each board's `CHANGELOG.md`, `RELEASE_NOTES.md` and `THIRD_PARTY_NOTICES.md` are updated. List-only updates keep the file names of the current release (the web flasher manifest `version` says `<date> signature update`), and a one-page `HUNTR-SEEKR_Detection_Update_<date>.pdf` in `docs/` says what changed. The ready-made images are attached to the GitHub Releases and are not committed to the repository.

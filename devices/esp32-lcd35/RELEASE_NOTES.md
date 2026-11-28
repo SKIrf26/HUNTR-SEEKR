@@ -13,6 +13,9 @@ First build for the **Waveshare ESP32-Touch-LCD-3.5** (320 x 480 rounded-corner 
 - Tracker "following" alert, possible card-skimmer tags, session report, logs on a TF card, ignore list
 - Phone page over the board's own Wi-Fi (live view, clock sync, boot sound)
 
+## Detection list update (28 Nov 2026)
+The lists in this build were refreshed: dashcam and fleet-camera makers (BlackVue, 70mai, Thinkware, Lytx, Samsara) and their set-up network names, common hidden Wi-Fi camera set-up names, Rokid glasses, the PLAUD NotePin AI recorder pendant, more plate-reader and speed-camera makers, and tool names such as Pwnagotchi and Pineapple. Entries found to belong to someone else (Apple, Hewlett Packard Enterprise, Espressif, Samsung, Intel) were removed. See `CHANGELOG.md` and the one-page `HUNTR-SEEKR_Detection_Update_2026-11-28.pdf` in `docs/`. Compiled and linked; not yet run on a real board with these lists.
+
 ## Install
 Download a `.bin` below and write it at `0x0`:
 
