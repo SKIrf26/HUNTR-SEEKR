@@ -10,7 +10,7 @@
 
 </div>
 
-> **Test release of a port.** This is the current HUNTR/SEEKR firmware adapted to this board. It has been **run on the real board for months** and is still being tuned, so some things may need adjusting (touch direction, screen corners, sound). The 28 Nov 2026 detection-list update has only been compiled so far. Reports are welcome.
+> **Test release of a port.** This is the current HUNTR/SEEKR firmware adapted to this board. It has been **run on the real board for months** and is still being tuned, so some things may need adjusting (touch direction, screen corners, sound). The 28 Nov 2026 detection-list update has been running on the board since the day it was built, with no problems so far. Reports are welcome.
 
 ## What it is
 
@@ -76,7 +76,7 @@ The user guide covers set-up, flashing, the five pages, the eight groups, tracki
 
 ## Status - what to expect
 
-- **Hardware status.** Run on the board for months; still a test release. The newest detection-list update (28 Nov 2026) has been compiled but not yet run. Please report what you see, good or bad, with the Bug report form and the Serial Monitor output (115200 baud).
+- **Hardware status.** Run on the board for months; still a test release. The newest detection-list update (28 Nov 2026) has been running on the board since the day it was built, with no problems so far (only a short time, so the new entries are not yet proven). Please report what you see, good or bad, with the Bug report form and the Serial Monitor output (115200 baud).
 - Signal strength is only a rough guide to distance, and one antenna cannot tell which direction a signal comes from. Use the warmer / colder reading and walk around.
 - The board listens on the 2.4 GHz band only. A device on 5 GHz Wi-Fi is not heard.
 - The board has one radio shared by Wi-Fi and Bluetooth, so with both armed each hears a little less than it would alone. Turn on SETUP > Bluetooth share if Bluetooth finds are slow.

@@ -2,7 +2,7 @@
 
 First build for the **Waveshare ESP32-Touch-LCD-3.5** (320 x 480 rounded-corner touch screen). It is the current HUNTR/SEEKR firmware adapted to this board.
 
-> **Test release.** The port has been run on the real board for months and is still being tuned. The detection-list update of 28 Nov 2026 has only been compiled so far, not run on the board.
+> **Test release.** The port has been run on the real board for months and is still being tuned. The detection-list update of 28 Nov 2026 has been running on the board since it was built, with no problems so far.
 
 ## Highlights
 - Passive scanning of Wi-Fi, Bluetooth LE, and Drone Remote ID
@@ -14,7 +14,7 @@ First build for the **Waveshare ESP32-Touch-LCD-3.5** (320 x 480 rounded-corner 
 - Phone page over the board's own Wi-Fi (live view, clock sync, boot sound)
 
 ## Detection list update (28 Nov 2026)
-The lists in this build were refreshed: dashcam and fleet-camera makers (BlackVue, 70mai, Thinkware, Lytx, Samsara) and their set-up network names, common hidden Wi-Fi camera set-up names, Rokid glasses, the PLAUD NotePin AI recorder pendant, more plate-reader and speed-camera makers, and tool names such as Pwnagotchi and Pineapple. Entries found to belong to someone else (Apple, Hewlett Packard Enterprise, Espressif, Samsung, Intel) were removed. See `CHANGELOG.md` and the one-page `HUNTR-SEEKR_Detection_Update_2026-11-28.pdf` in `docs/`. Compiled and linked; not yet run on a real board with these lists.
+The lists in this build were refreshed: dashcam and fleet-camera makers (BlackVue, 70mai, Thinkware, Lytx, Samsara) and their set-up network names, common hidden Wi-Fi camera set-up names, Rokid glasses, the PLAUD NotePin AI recorder pendant, more plate-reader and speed-camera makers, and tool names such as Pwnagotchi and Pineapple. Entries found to belong to someone else (Apple, Hewlett Packard Enterprise, Espressif, Samsung, Intel) were removed. See `CHANGELOG.md` and the one-page `HUNTR-SEEKR_Detection_Update_2026-11-28.pdf` in `docs/`. Running on the board since it was built, no problems so far (a short time, so the new entries are not yet proven).
 
 ## Install
 Download a `.bin` below and write it at `0x0`:

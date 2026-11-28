@@ -3,7 +3,7 @@
 
 Is this tested on the real board?
   Yes. "Port Test 6" is a port of the current firmware that has been run on the real board for months and is still
-  being tuned. The detection-list update of 28 Nov 2026 has only been compiled so far. Please report what you find.
+  being tuned. The detection-list update of 28 Nov 2026 has been running on the board since it was built, with no problems so far. Please report what you find.
 
 Does it transmit anything?
   No. It only listens. The board's own Wi-Fi hotspot is used only when you press SHARE, to show the live view on your phone.
