@@ -2,7 +2,7 @@
 
 First build for the **Waveshare ESP32-Touch-LCD-3.5** (320 x 480 rounded-corner touch screen). It is the current HUNTR/SEEKR firmware adapted to this board.
 
-> **Not yet tried on the real board.** It compiles and follows Waveshare's pin map and examples, but nobody has run it on the hardware yet.
+> **Test release.** The port has been run on the real board for months and is still being tuned. The detection-list update of 28 Nov 2026 has only been compiled so far, not run on the board.
 
 ## Highlights
 - Passive scanning of Wi-Fi, Bluetooth LE, and Drone Remote ID

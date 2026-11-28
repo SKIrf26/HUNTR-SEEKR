@@ -1,9 +1,10 @@
 HUNTR/SEEKR  -  Waveshare ESP32-Touch-LCD-3.5  -  PORT TEST 6
 ===========================================================
 
-THIS IS A PORT THAT HAS NOT YET BEEN TRIED ON THE REAL BOARD. It is the current HUNTR/SEEKR firmware
-adapted to this board and it compiles, but no one has run it on the hardware yet. Expect to find things that
-need adjusting (touch direction, screen corners, sound). Please report what you see, good or bad.
+THIS IS A TEST RELEASE OF A PORT. It is the current HUNTR/SEEKR firmware adapted to this board. It has been run
+on the real board for months and is still being tuned, so some things may need adjusting (touch direction,
+screen corners, sound). The detection-list update of 28 Nov 2026 has only been compiled so far. Please report
+what you see, good or bad.
 
 HUNTR/SEEKR turns your Waveshare ESP32-Touch-LCD-3.5 (320 x 480 rounded-corner touch screen) into a pocket radio scanner. It
 listens for the Wi-Fi, Bluetooth and Drone Remote ID signals that cameras, trackers, smart glasses, drones and
