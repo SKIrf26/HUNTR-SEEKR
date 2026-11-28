@@ -1,4 +1,4 @@
-HUNTR/SEEKR  -  Waveshare ESP32-Touch-LCD-3.5  -  PORT TEST 1
+HUNTR/SEEKR  -  Waveshare ESP32-Touch-LCD-3.5  -  PORT TEST 6
 ===========================================================
 
 THIS IS A PORT THAT HAS NOT YET BEEN TRIED ON THE REAL BOARD. It is the current HUNTR/SEEKR firmware
@@ -37,7 +37,7 @@ WHAT IS IN THIS FOLDER
   HELP.txt                a one-page "I have this problem" finder
   README.md               the project page (shown on GitHub)
   help/                   plain-text help files (getting started, flashing, troubleshooting, FAQ)
-  docs/                   build notes
+  docs/                   user guide (PDF), build notes, code map
   firmware/               how to flash and check the release .bin
   src/                    the firmware source code
   config/                 pin map and the few settings you may want to change

@@ -4,7 +4,7 @@
 
 **Counter-surveillance signal scanner for the Waveshare ESP32-Touch-LCD-3.5**
 
-![Status](https://img.shields.io/badge/status-Port%20Test%201-orange)
+![Status](https://img.shields.io/badge/status-Port%20Test%206-orange)
 ![Board](https://img.shields.io/badge/board-Waveshare%20ESP32--Touch--LCD--3.5-blue)
 ![Licence](https://img.shields.io/badge/licence-GPL%20v3-green)
 
@@ -66,6 +66,15 @@ Writing the image resets saved settings; logs on a TF card stay. Step-by-step he
 
 The complete source is in [`src/`](src/). [docs/BUILDING.md](docs/BUILDING.md) lists the libraries, the Arduino IDE settings (including **PSRAM: Enabled**) and the command-line build; the pin map and the few settings you may want to change are in [`config/`](config/).
 
+## Documentation
+
+The user guide covers set-up, flashing, the five pages, the eight groups, tracking a signal, the phone page, limits and troubleshooting:
+
+- [User guide (PDF)](docs/HUNTR-SEEKR_ESP32_LCD35_Port_Test_6_User_Guide.pdf)
+- Plain-text help: [help/](help/) (getting started, flashing, troubleshooting, FAQ)
+- What changed in the last detection-list update: [one-page PDF](docs/HUNTR-SEEKR_Detection_Update_2026-11-28.pdf)
+- For developers: [docs/BUILDING.md](docs/BUILDING.md) and [docs/CODE_MAP.md](docs/CODE_MAP.md)
+
 ## Status - what to expect
 
 - **Hardware status.** Not yet tried on the board. Please report what you see, good or bad, with the Bug report form and the Serial Monitor output (115200 baud).
@@ -99,7 +108,7 @@ Waveshare, Espressif, Arduino and all brand and product names that appear in the
 | `config/` | Pin map and the few settings you may want to change |
 | `help/` | Plain-text help: getting started, flashing, troubleshooting, FAQ |
 | `firmware/` | How the release `.bin` is flashed and checked |
-| `docs/` | Build notes |
+| `docs/` | User guide (PDF), build notes, code map, detection-update summary |
 | `tools/` | Script that turns a build into the release `.bin` and checksum |
 | `licenses/` | Licence texts of the third-party components |
 | `CHANGELOG.md`, `RELEASE_NOTES.md` | What is in each release |
