@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **SETUP > Screen colors**: corrects a board whose display shows the wrong colours. It steps through Normal, Swap R/B (red and blue traded), Invert (photo negative) and Swap + invert; the picture changes at once and the choice is kept.
 
 ### Fixed
+- Detection lists brought in line across boards (2026-11-29): the S3, C6 and CYD boards were missing about 130 camera hardware-address rows (Hikvision, Dahua, Axis, Amcrest, Hanwha, Lorex, Vivotek and others) and the MeshCore- name that the Watch, LCD35 and C5 had; the CYD also lacked seven tracker names (Nutale, eufy SmartTrack, Orbit Track, TrackR, Jiobit, Cube Tracker, Galaxy SmartTag). All eight boards now carry the same rows. Not yet run on hardware.
+- Bluetooth failed to start ("bluetooth failed to start" on the boot screen, no Bluetooth tags): the sketch asked for a memory-release header under a name that the current board package (3.3.5 to 3.3.8) no longer uses, so the Bluetooth library was not marked as in use and the board package gave its Bluetooth memory back at start-up. Both header names are now tried. Images built on 2026-11-28 had this fault; rebuild or use the 2026-11-29 images. Found from a serial log on the board.
 - Bluetooth scanning failed to start ("Bluetooth failed to start") with Arduino core 3.3.9, because the core freed the Bluetooth memory at start-up. The sketch now tells the core that it uses Bluetooth LE.
 
 ### Changed

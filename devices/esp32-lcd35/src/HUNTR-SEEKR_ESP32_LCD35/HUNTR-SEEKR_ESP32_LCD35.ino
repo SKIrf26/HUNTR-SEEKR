@@ -1,7 +1,7 @@
 /*
  * HUNTR/SEEKR  -  Waveshare ESP32-Touch-LCD-3.5 (320x480, rounded corners)
  * Passive radio scanner for cameras, trackers, drones and other gadgets. Receive only.
- * Version: Public Beta 1
+ * Version: Port Test 6
  *
  * Copyright (C) 2026 SKIrf Labs   (SPDX-License-Identifier: GPL-3.0-or-later)
  *
@@ -64,7 +64,10 @@
 #include <esp_bt.h>
 // Tell the Arduino core that this sketch uses Bluetooth LE. Newer cores free the Bluetooth memory at start-up
 // unless a library says it is in use, and NimBLE no longer does, so Bluetooth then fails to start.
-#if __has_include("esp32-hal-alloc-ble-mem.h")
+// The header has had different names in different board-package versions: both are tried (3.3.5 to 3.3.8 use esp32-hal-bt-mem.h).
+#if __has_include("esp32-hal-bt-mem.h")
+#include "esp32-hal-bt-mem.h"
+#elif __has_include("esp32-hal-alloc-ble-mem.h")
 #include "esp32-hal-alloc-ble-mem.h"
 #endif
 #include <Preferences.h>

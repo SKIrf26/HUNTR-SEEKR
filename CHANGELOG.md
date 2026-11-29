@@ -21,6 +21,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The Groups page cards now name the makers each group covers (ALPR: Flock, Raven, ShotSpotter, Penguin; CAMS: Ring, Wyze, Arlo, Blink, Hikvision, Dahua and more; AXON: the body-camera makers above).
 
 ### Fixed
+- Bluetooth failed to start on the LCD35 and CYD 2.8 builds made on 2026-11-28 (board package 3.3.5 to 3.3.8 renamed the memory-release header that the sketches included). Fixed in both sketches; use the 2026-11-29 images.
+- Detection lists brought in line across all eight boards (2026-11-29): the S3, C6 and CYD boards were missing about 130 camera hardware-address rows and a few names that the Watch, LCD35 and C5 had.
 - Spontaneous restarts and slowdowns in busy areas, on every board: Bluetooth now reports each device once per scan cycle instead of every advertisement, which flooded the Bluetooth task (small stack) and starved the rest of the firmware. The scan restarts briefly (every 2 s, every 0.5 s while tracking a Bluetooth device) so signal strength and "still here" keep updating. Found and fixed by Alfa ([@AlfaBeta2000](https://github.com/AlfaBeta2000), [#4](https://github.com/SKIrf26/HUNTR-SEEKR/issues/4)); run on the Watch for more than 5 hours with every group armed and no restart. The other boards have the same change and have not been run with it yet.
 - Watch: the Report and Ignored pages scroll, with a scroll bar.
 
