@@ -10089,9 +10089,9 @@ static void portalPlusRoutes() {
   web.on("/live", handleLive);
   web.on("/api/finds", handleApiFinds);
   web.on("/api/settime", handleApiSetTime);
-  web.on("/sigs", handleSigsForm);
+  web.on("/sigs", HTTP_GET, handleSigsForm);
   web.on("/sigs", HTTP_POST, handleSigsSave);
-  web.on("/update", handleUpdateForm);
+  web.on("/update", HTTP_GET, handleUpdateForm);
   web.on("/update", HTTP_POST, handleUpdateDone, handleUpdateUpload);
   web.on("/bootlogo", handleLogoForm);
   web.on("/bootlogoup", HTTP_POST, handleLogoDone, handleLogoUpload);
