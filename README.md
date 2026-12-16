@@ -23,7 +23,7 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 
 ## What it scans for
 
-*Detection lists last updated 28 Nov 2026 (see [CHANGELOG.md](CHANGELOG.md)).*
+*Detection lists last updated 15 Dec 2026 (see [CHANGELOG.md](CHANGELOG.md)).*
 
 Everything it hears is sorted into groups. Arm any mix of them on the board; each group has its own colour on screen.
 
