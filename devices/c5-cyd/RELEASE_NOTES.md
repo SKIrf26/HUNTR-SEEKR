@@ -16,6 +16,9 @@ First public release for the **NM-CYD-C5** board (ESP32-C5, 2.8 inch touch scree
 - **SETUP > Screen colors** corrects a board whose display shows swapped or inverted colours (Normal, Swap R/B, Invert, Swap + invert)
 - Illustrated user guide included (PDF, normal and booklet), plain-text help and the full source code
 
+## List sync (18 Dec 2026)
+All eight boards now carry identical detection tables, and the Bluetooth company list has the 54 newest Bluetooth SIG numbers (4,076 names in all). No detection results change. The C5 image on this page was rebuilt: the earlier one still had the October lists. See `CHANGELOG.md` and the one-page `HUNTR-SEEKR_List_Sync_2026-12-18.pdf` in `docs/`. Compiled and linked; not yet run on a real board with these lists.
+
 ## Detection list update (15 Dec 2026)
 The lists in this build were refreshed again: 64 more camera, drone, fleet-router and radar address blocks (GoPro, Insta360, Verkada, Cambium, Mimosa, Inseego, Imilab, Lantronix, Selex, Bosch, Genetec, FLIR, Autel and others), Adaptive Recognition plate readers, Snap glasses, Shield AI drones, the PLAUD recorder pendant, camera Bluetooth service IDs (Verkada, GoPro, Insta360) and the WardriveESP tool names. Teal Drones and Redflex are now medium confidence. See `CHANGELOG.md` and the one-page `HUNTR-SEEKR_Detection_Update_2026-12-15.pdf` in `docs/`. The source has the new lists, but this board could not be rebuilt here (the board maker's display library was not reachable), so the C5 download still carries the 30 Oct 2026 lists. Not compiled with these lists.
 

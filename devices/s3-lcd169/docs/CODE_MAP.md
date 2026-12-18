@@ -27,70 +27,70 @@ The sections below are the `// ----` headings in the sketch, in file order.
 | 2298 | GPS + log writer (loop context only) |
 | 2421 | Detection callbacks |
 | 2424 | Bluetooth / Wi-Fi device recognition |
-| 7002 | Rogue Wi-Fi checks (only the sniffer touches these tables) |
-| 7103 | Sweep tools (walkthrough marks, baseline-then-sweep) and hunt upgrades |
-| 7758 | 802.15.4 (Zigbee + Thread) receive path |
-| 7985 | Radio control |
-| 8403 | Share portal state |
-| 8408 | Share portal (WPA2) |
-| 8571 | Storage / sessions |
-| 8648 | Preferences |
-| 8747 | I2C helpers |
-| 8773 | Touch controller (CST816T: 6 bytes from register 0x01) |
-| 8875 | Battery (GPIO0 through a 200k/100k divider: VBAT = VADC x 3). No power-management chip on this board. |
-| 8910 | Sound (optional buzzer on PIN_BUZZER; silent when PIN_BUZZER < 0) |
-| 9033 | Core logic (no screen state in here) |
-| 9036 | Ignore list (survives reboots: /ignore2.bin; the old MAC-only /ignore.bin is migrated) |
-| 9154 | Session statistics + 60-minute timeline |
-| 9228 | Real-time clock (PCF85063 @0x51) |
-| 9348 | Custom signatures (/sigs.txt: one rule per line) |
-| 9512 | Drone Remote ID decoding (ASTM F3411 / OpenDroneID) |
-| 9571 | What the alert is about (captured under the mux by upsert) |
-| 9582 | A different tune for each group (3 notes: tone, tone/gap, tone) |
-| 9613 | Tracker "following you": seen continuously for followMin minutes |
-| 9641 | Scenes (one tap arms a useful set of groups) |
-| 9658 | Label shown in lists: a type tag (WEARABLE, LIGHT, IBEACON...) for generic BT / Wi-Fi finds, else the family |
-| 9665 | 4-bar signal strength icon (logical px), rssi in dBm; -127 = nothing heard |
-| 9677 | Share-portal extras (open http://192.168.4.1 on the phone that joined the hotspot) |
-| 9935 | Findings record (what was found this session, saved on demand) |
-| 10191 | Boot sound (WATCH): your own short sound on the boot screen |
-| 10426 | Boot logo (all boards): your own picture on the boot screen |
-| 10772 | UI |
-| 10924 | Pill (status; tap = pause / resume) + battery |
-| 11034 | Bottom bars |
-| 11166 | Tiles (ARM page) |
-| 11272 | Find list (FINDS page + pushed filtered list) |
-| 11536 | Pushed, filtered list (long-press a tile) |
-| 11545 | Hunt |
-| 11548 | Terminal theme: the motion-tracker view of Track |
-| 11783 | HUD theme: the blue HUD tracker of the Track screen |
-| 12104 | Shared bits for text pages |
-| 12165 | LOG page |
-| 12166 | Groups panel: each group, live status, and what it searches for |
-| 12417 | SETUP page |
-| 12617 | Help |
-| 12676 | Storage (internal flash) |
-| 12808 | Share portal |
-| 12832 | Boot: radar ping + wordmark |
-| 12834 | Terminal theme: boot screen (a terminal start-up with the scope) |
-| 12944 | Features that need screen / UI state |
-| 12952 | Find / tracker banner (slides in under the header, tap = track it) |
-| 12991 | Alerts (find + tracker + battery) |
-| 13062 | Scenes (one tap arms a useful set of groups) |
-| 13081 | Discreet mode + power saver (display timers, brightness, BLE duty) |
-| 13145 | Motion sensor (QMI8658 @0x6B): raise-to-wake and shake-to-pause |
-| 13148 | Motion sensor: start-up retries, a plain-words reason when it is missing, and a retry later |
-| 13236 | Sensor mounting: which sensor axes are 'up the screen', 'right' and 'out of the screen' |
-| 13469 | DIRECTION SWEEP (experimental) |
-| 15270 | One call from the main loop |
-| 15285 | Banner, session report, self-test drawing |
-| 15309 | Session report: totals, per-group bars, last-60-minutes chart |
-| 15411 | Self-test: every subsystem at a glance, live |
-| 15546 | Auto-rotate calibration wizard |
-| 15596 | Touch calibration (4 corner points: 3 define the map, the 4th checks it) |
-| 15897 | Render driver (strip by strip) |
-| 15945 | Sweep screen, baseline files, walkthrough rooms, hunt upgrades |
-| 16536 | BOOT button (GPIO0) |
-| 17177 | Actions |
-| 17629 | Touch state machine |
-| 17979 | Setup / loop |
+| 7007 | Rogue Wi-Fi checks (only the sniffer touches these tables) |
+| 7154 | Sweep tools (walkthrough marks, baseline-then-sweep) and hunt upgrades |
+| 7202 | 802.15.4 (Zigbee + Thread) receive path |
+| 8044 | Radio control |
+| 8462 | Share portal state |
+| 8467 | Share portal (WPA2) |
+| 8630 | Storage / sessions |
+| 8707 | Preferences |
+| 8806 | I2C helpers |
+| 8832 | Touch controller (CST816T: 6 bytes from register 0x01) |
+| 8934 | Battery (GPIO0 through a 200k/100k divider: VBAT = VADC x 3). No power-management chip on this board. |
+| 8969 | Sound (optional buzzer on PIN_BUZZER; silent when PIN_BUZZER < 0) |
+| 9092 | Core logic (no screen state in here) |
+| 9095 | Ignore list (survives reboots: /ignore2.bin; the old MAC-only /ignore.bin is migrated) |
+| 9213 | Session statistics + 60-minute timeline |
+| 9287 | Real-time clock (PCF85063 @0x51) |
+| 9407 | Custom signatures (/sigs.txt: one rule per line) |
+| 9571 | Drone Remote ID decoding (ASTM F3411 / OpenDroneID) |
+| 9610 | What the alert is about (captured under the mux by upsert) |
+| 9641 | A different tune for each group (3 notes: tone, tone/gap, tone) |
+| 9672 | Tracker "following you": seen continuously for followMin minutes |
+| 9700 | Scenes (one tap arms a useful set of groups) |
+| 9717 | Label shown in lists: a type tag (WEARABLE, LIGHT, IBEACON...) for generic BT / Wi-Fi finds, else the family |
+| 9724 | 4-bar signal strength icon (logical px), rssi in dBm; -127 = nothing heard |
+| 9736 | Share-portal extras (open http://192.168.4.1 on the phone that joined the hotspot) |
+| 9994 | Findings record (what was found this session, saved on demand) |
+| 10250 | Boot sound (WATCH): your own short sound on the boot screen |
+| 10485 | Boot logo (all boards): your own picture on the boot screen |
+| 10831 | UI |
+| 10983 | Pill (status; tap = pause / resume) + battery |
+| 11009 | Bottom bars |
+| 11225 | Tiles (ARM page) |
+| 11331 | Find list (FINDS page + pushed filtered list) |
+| 11595 | Pushed, filtered list (long-press a tile) |
+| 11604 | Hunt |
+| 11607 | Terminal theme: the motion-tracker view of Track |
+| 11842 | HUD theme: the blue HUD tracker of the Track screen |
+| 12163 | Shared bits for text pages |
+| 12224 | LOG page |
+| 12225 | Groups panel: each group, live status, and what it searches for |
+| 12476 | SETUP page |
+| 12530 | Help |
+| 12735 | Storage (internal flash) |
+| 12867 | Share portal |
+| 12891 | Boot: radar ping + wordmark |
+| 12893 | Terminal theme: boot screen (a terminal start-up with the scope) |
+| 12957 | Features that need screen / UI state |
+| 13011 | Find / tracker banner (slides in under the header, tap = track it) |
+| 13050 | Alerts (find + tracker + battery) |
+| 13121 | Scenes (one tap arms a useful set of groups) |
+| 13140 | Discreet mode + power saver (display timers, brightness, BLE duty) |
+| 13204 | Motion sensor (QMI8658 @0x6B): raise-to-wake and shake-to-pause |
+| 13207 | Motion sensor: start-up retries, a plain-words reason when it is missing, and a retry later |
+| 13295 | Sensor mounting: which sensor axes are 'up the screen', 'right' and 'out of the screen' |
+| 13331 | DIRECTION SWEEP (experimental) |
+| 13774 | One call from the main loop |
+| 15344 | Banner, session report, self-test drawing |
+| 15368 | Session report: totals, per-group bars, last-60-minutes chart |
+| 15470 | Self-test: every subsystem at a glance, live |
+| 15581 | Auto-rotate calibration wizard |
+| 15655 | Touch calibration (4 corner points: 3 define the map, the 4th checks it) |
+| 15956 | Render driver (strip by strip) |
+| 16004 | Sweep screen, baseline files, walkthrough rooms, hunt upgrades |
+| 16595 | BOOT button (GPIO0) |
+| 17236 | Actions |
+| 17688 | Touch state machine |
+| 17798 | Setup / loop |
