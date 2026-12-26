@@ -20,6 +20,7 @@ Pure Python 3, no extra packages.
 import glob
 import hashlib
 import os
+import struct
 import sys
 
 NAME = "HUNTR-SEEKR_ESP32_LCD35_Port_Test_6"
@@ -47,6 +48,17 @@ def sha(path):
     return h.hexdigest()
 
 
+def iram_left(app):
+    """Free bytes at the end of the instruction RAM (0x40080000 to 0x400A0000)."""
+    end, p = 0, 24
+    for _ in range(app[1]):
+        addr, size = struct.unpack_from("<II", app, p)
+        if 0x40080000 <= addr < 0x400A0000:
+            end = max(end, addr + size)
+        p += 8 + size
+    return 0x400A0000 - end
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -67,6 +79,12 @@ def main():
         sys.exit("The application is not at 0x10000 in the merged file. %s" % LAYOUT_HINT)
     if any(b != 0xFF for b in merged[end:]):
         sys.exit("Unexpected data after the application in the merged file.")
+
+    # A few bytes left over at the end of the instruction RAM are too small for the system's memory manager: it stops
+    # before setup() and the screen stays black. Seen on a real board with 212 bytes left.
+    left = iram_left(app)
+    if left < 1024:
+        sys.exit("Only %d bytes of instruction RAM are left. The board may not start. Free at least 1024." % left)
 
     os.makedirs(out, exist_ok=True)
     full = os.path.join(out, NAME + ".bin")

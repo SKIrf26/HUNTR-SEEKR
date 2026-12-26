@@ -11773,6 +11773,53 @@ static void rtcWriteChip(int y, int mo, int d, int h, int mi, int s) {
   Wire.endTransmission();
   i2cUnlock();
 }
+// ---- mktime() and localtime_r() for this board ----
+// With PSRAM on, the classic ESP32 keeps the C library in its instruction RAM (128 KB). The library's own versions of these
+// two bring in all the time zone code, about 4 KB, and that filled the RAM to the last 212 bytes: too little for the system
+// to use as memory, so it stopped before setup() and the screen stayed black. These two know UTC only, which is all that is
+// used here: no time zone is ever set. The linker takes them for the whole firmware (the SD card's file dates as well).
+extern "C" time_t mktime(struct tm* t) {
+  int mon = t->tm_mon, y = t->tm_year + 1900;
+  y += mon / 12;
+  mon %= 12;
+  if (mon < 0) {
+    mon += 12;
+    y--;
+  }
+  // days since 1970-01-01, counted in years that start in March
+  int m = mon + 1, yy = y - (m <= 2 ? 1 : 0);
+  int era = (yy >= 0 ? yy : yy - 399) / 400;
+  int yoe = yy - era * 400, doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5;
+  int64_t days = (int64_t)era * 146097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719468 + (t->tm_mday - 1);
+  time_t r = (time_t)(days * 86400 + (int64_t)t->tm_hour * 3600 + (int64_t)t->tm_min * 60 + t->tm_sec);
+  localtime_r(&r, t);  // puts the fields in range and fills in the weekday
+  return r;
+}
+extern "C" struct tm* localtime_r(const time_t* tp, struct tm* t) {
+  int64_t v = (int64_t)*tp, days = v / 86400;
+  int sec = (int)(v - days * 86400);
+  if (sec < 0) {
+    sec += 86400;
+    days--;
+  }
+  memset(t, 0, sizeof(*t));
+  t->tm_hour = sec / 3600;
+  t->tm_min = sec / 60 % 60;
+  t->tm_sec = sec % 60;
+  int wd = (int)((days + 4) % 7);  // 1970-01-01 was a Thursday
+  t->tm_wday = wd < 0 ? wd + 7 : wd;
+  int64_t z = days + 719468;
+  int64_t era = (z >= 0 ? z : z - 146096) / 146097;
+  int doe = (int)(z - era * 146097), yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+  int doy = doe - (365 * yoe + yoe / 4 - yoe / 100), mp = (5 * doy + 2) / 153, m = mp < 10 ? mp + 3 : mp - 9;
+  int y = (int)(era * 400) + yoe + (m <= 2 ? 1 : 0);
+  t->tm_mday = doy - (153 * mp + 2) / 5 + 1;
+  t->tm_mon = m - 1;
+  t->tm_year = y - 1900;
+  bool leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+  t->tm_yday = m > 2 ? doy + 59 + (leap ? 1 : 0) : doy - 306;
+  return t;
+}
 // the ESP32's own clock, used if the chip does not answer
 static bool softRead() {
   if (!clockSet)
