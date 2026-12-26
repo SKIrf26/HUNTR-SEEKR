@@ -239,6 +239,7 @@ enum Family : uint8_t {
   FAM_154,
   FAM_GUNSHOT,
   FAM_BODYCAM,
+  FAM_POLICE,  // police radios, light bars / sirens, speed radar, car docks (shown in the AXON group)
   FAM_COUNT
 };
 enum Conf : uint8_t { CONF_LOW = 1, CONF_MED = 2, CONF_HIGH = 3 };
@@ -255,7 +256,14 @@ enum Screen : uint8_t {
   SCR_TEST,
   SCR_CAL,
   SCR_TCAL,
-  SCR_IGN
+  SCR_IGN,
+  SCR_TOOLS,
+  SCR_HOUSE,
+  SCR_HOUSEL,
+  SCR_GPS,
+  SCR_MAP,
+  SCR_INSPECT,
+  SCR_CHAN
 };
 enum Cat : uint8_t { CAT_ALPR = 0, CAT_AXON, CAT_CAM, CAT_GLASS, CAT_DRONE, CAT_BT, CAT_TAG, CAT_WIFI, CAT_ZT, CAT_N };
 struct SigOUI {
@@ -292,6 +300,7 @@ struct RidInfo {  // decoded drone Remote ID (ASTM F3411)
   char id[21];
   int32_t lat, lon, opLat, opLon;
   int16_t alt;
+  int16_t hdg, opAlt;  // direction of flight in degrees (-1 = not given), the pilot's height in metres
   uint16_t spd10;  // degrees*1e7, metres, m/s*10
   // 1 = has id, 2 = has drone location, 4 = has operator location
   uint8_t flags;
@@ -327,7 +336,7 @@ struct GroupStat {
   int8_t best;
   uint32_t firstMs;
 };  // per-group session statistics
-// kind: 1 oui, 2 ssid, 3 ble name, 4 ble company id, 5 ble service uuid
+// kind: 1 oui, 2 ssid, 3 ble name, 4 ble company id, 5 ble service uuid, 6 Wi-Fi probe fingerprint
 struct CustomSig {
   uint8_t kind;
   Family fam;
@@ -336,6 +345,7 @@ struct CustomSig {
   char pat[24];
   uint8_t oui[3];
   uint16_t cid;
+  uint32_t fp;
 };
 // One Bluetooth advertisement as queued by the scan callback (defined here, before the IDE adds its function prototypes).
 struct BleU16 {
@@ -345,6 +355,7 @@ struct BleU16 {
 #define BLE_PAY_MAX 62
 #define BLE_Q_N 32
 struct BleAdv {
+  uint8_t atype;  // 0 = public address, else random
   uint8_t mac[6];
   int8_t rssi;
   uint8_t plen;
@@ -438,6 +449,17 @@ struct ZbHit {
   uint8_t ch;
 };
 // ---- Forward declarations --------------------------------------------------
+// ---- The "Tools" features (Extras_*.h, the same files on every board): what this board gets ----
+#define X_PSRAM 0    // 1 = external RAM: big tables
+#define X_SD 1       // 1 = SD card: frame capture
+#ifndef X_MAKERS
+#define X_MAKERS 1   // 1 = the full maker-name tables (about 1 MB of flash)
+#endif
+#define X_BTN_UI 0   // 1 = one-button board
+#define X_BIG_RAM 0  // 0 = little RAM: small tables
+#define X_AIM 0     // AIM needs a motion sensor
+#define X_HAS_BLEADV 1  // struct BleAdv is defined above
+#include "Extras_Decl.h"
 static bool isIgnored(const uint8_t* mac);
 static bool btKindTag(const char* m);
 static void noteFind(const Contact& c);
@@ -481,6 +503,8 @@ static void cycleListView();
 static void pendCapture(const Contact& c);
 static bool customMatchWifi(const uint8_t* mac, const char* ssid, Family* fam, Conf* conf);
 static bool customMatchBle(const uint8_t* mac, const char* name, uint16_t cid, Family* fam, Conf* conf);
+static bool customMatchIe(uint32_t fp, Family* fam, Conf* conf);
+static bool customUuidRule(int i, uint16_t* uuid, Family* fam, Conf* conf);
 static bool ridDecode(const uint8_t* d, int len, RidInfo* out);
 static const char* timeStr();
 static void statReset();
@@ -794,13 +818,54 @@ static void applyTheme(bool a) {
 // ---- HUD: a second look, blue, with a motion-tracker style Track screen. It shares everything else with terminal (terminal fonts, square panels, scan lines).
 // true only in the HUD look (termOn is then true as well)
 static bool hudOn = false;
+// ---- TACTICAL: olive drab, coyote tan and signal orange, optic brackets, a map grid. CYBERDECK: neon on violet black, two corners cut deep.
+// Both ride on the terminal look (termOn is then true as well).
+static bool tacOn = false, deckOn = false;
+static const uint16_t CAT_TAC[] = {RGB(216, 184, 120), RGB(255, 60, 40),  RGB(255, 128, 0),
+                                   RGB(150, 200, 70),  RGB(120, 170, 200), RGB(190, 150, 90),
+                                   RGB(210, 220, 150), RGB(110, 150, 110), RGB(236, 232, 214)};
+static const uint16_t CAT_CYB[] = {RGB(252, 238, 10), RGB(255, 32, 84),  RGB(0, 230, 255),
+                                   RGB(255, 0, 200),  RGB(255, 140, 0),  RGB(150, 90, 255),
+                                   RGB(160, 255, 24), RGB(40, 150, 255), RGB(240, 236, 255)};
 static const uint16_t CAT_ALS[] = {RGB(88, 204, 255),  RGB(64, 150, 255), RGB(130, 120, 255),
                                    RGB(176, 232, 255), RGB(44, 222, 232), RGB(104, 176, 236),
                                    RGB(156, 156, 255), RGB(34, 192, 206), RGB(196, 206, 255)};
-// 0 = normal, 1 = terminal (green), 2 = HUD (blue)
+// 0 = normal, 1 = ALIEN (green), 2 = ALIENS (blue), 3 = TACTICAL, 4 = CYBERDECK
 static void applyThemeMode(int m) {
   applyTheme(m != 0);
   hudOn = (m == 2);
+  tacOn = (m == 3);
+  deckOn = (m == 4);
+  if (tacOn) {
+    C_BG = RGB(5, 7, 4);
+    C_CARD = RGB(14, 18, 11);
+    C_CARD2 = RGB(28, 36, 22);
+    C_LINE = RGB(78, 94, 58);
+    C_INK = RGB(234, 236, 220);
+    C_MUTE = RGB(158, 168, 138);
+    C_ICON = RGB(192, 198, 170);
+    C_DIM = RGB(92, 104, 74);
+    C_AMBER = RGB(255, 128, 0);
+    C_TEAL = RGB(216, 184, 120);
+    C_ALERT = RGB(255, 52, 36);
+    C_OK = RGB(142, 204, 64);
+    memcpy(CAT_COL, CAT_TAC, sizeof(CAT_COL));
+  }
+  if (deckOn) {
+    C_BG = RGB(4, 2, 10);
+    C_CARD = RGB(14, 9, 26);
+    C_CARD2 = RGB(32, 17, 54);
+    C_LINE = RGB(118, 34, 132);
+    C_INK = RGB(246, 244, 255);
+    C_MUTE = RGB(180, 162, 216);
+    C_ICON = RGB(208, 192, 238);
+    C_DIM = RGB(114, 94, 152);
+    C_AMBER = RGB(0, 229, 255);
+    C_TEAL = RGB(252, 238, 10);
+    C_ALERT = RGB(255, 30, 90);
+    C_OK = RGB(0, 255, 170);
+    memcpy(CAT_COL, CAT_CYB, sizeof(CAT_COL));
+  }
   if (hudOn) {
     C_BG = RGB(0, 0, 0);
     C_CARD = RGB(3, 16, 36);
@@ -947,6 +1012,25 @@ static void chamferP(int x, int y, int w, int h, int k, uint16_t c, uint8_t a) {
   if (k * 2 > w)
     k = w / 2;
   int y0 = imax(y, cly0), y1 = imin(y + h, cly1);
+  if (tacOn && k > 3)  // TACTICAL: a small plate cut on all four corners
+    k = 3;
+  if (deckOn) {  // CYBERDECK: top-left and bottom-right cut deep, the other two corners stay sharp
+    int kb = k + (k >> 1) + 1;
+    if (kb * 2 > h)
+      kb = h / 2;
+    if (kb * 2 > w)
+      kb = w / 2;
+    for (int yy = y0; yy < y1; yy++) {
+      int i = yy - y;
+      int il = imax(0, kb - i), ir = imax(0, kb - (h - 1 - i));
+      spanA(yy, x + il, x + w - ir, c, a);
+      if (il > 0)
+        pxA(x + il - 1, yy, c, a >> 1);
+      if (ir > 0)
+        pxA(x + w - ir, yy, c, a >> 1);
+    }
+    return;
+  }
   for (int yy = y0; yy < y1; yy++) {
     int i = yy - y;
     int ins = imax(k - i, k - (h - 1 - i));
@@ -1001,6 +1085,30 @@ static void termPanel(int x, int y, int w, int h, uint16_t c) {
     if (k) {
       chamferP(xp, yp, wp, hp, k, C_LINE, 255);
       chamferP(xp + 1, yp + 1, wp - 2, hp - 2, k - 1, c, 255);
+      if (tacOn && wp >= 70 && hp >= 40 && rowsVisibleP(yp, hp)) {
+        // optic-style brackets in the four corners (8 px arms, 2 px thick)
+        for (int yy = imax(yp, cly0); yy < imin(yp + hp, cly1); yy++) {
+          int i = yy - yp;
+          if (i < 2 || i >= hp - 2) {
+            spanA(yy, xp + 3, xp + 11, C_TEAL, 255);
+            spanA(yy, xp + wp - 11, xp + wp - 3, C_TEAL, 255);
+          } else if (i < 10 || i >= hp - 10) {
+            spanA(yy, xp, xp + 2, C_TEAL, 255);
+            spanA(yy, xp + wp - 2, xp + wp, C_TEAL, 255);
+          }
+        }
+      }
+      if (deckOn && wp >= 70 && hp >= 40 && rowsVisibleP(yp, hp)) {
+        // a yellow tag on the left edge and a cyan notch on the top edge
+        int kb = k + (k >> 1) + 1, ty = yp + kb + 3, tl = imin(hp / 3, 14);
+        for (int yy = imax(ty, cly0); yy < imin(ty + tl, cly1); yy++)
+          spanA(yy, xp, xp + 3, C_TEAL, 255);
+        if (yp >= cly0 && yp < cly1)
+          spanA(yp, xp + wp - 16, xp + wp - 4, C_AMBER, 255);
+        int by2 = yp + hp - 1;
+        if (by2 >= cly0 && by2 < cly1)
+          spanA(by2, xp + 4, xp + 12, C_AMBER, 255);
+      }
       return;
     }
   }
@@ -1019,6 +1127,100 @@ static void termPost(int by, int rows) {
     }
   }
 }
+// CYBERDECK, after each strip: a faint dot grid on the empty background, scan lines, corner brackets, a hazard tab at the top
+static void deckOverlay(int by, int rows) {
+  const uint16_t GRIDC = RGB(34, 18, 58), YEL = RGB(252, 238, 10), BLK = RGB(12, 8, 4);
+  for (int r = 0; r < rows; r++) {
+    int y = by + r;
+    uint16_t* p = fb + (size_t)r * PW;
+    if ((y & 15) == 8) {
+      for (int x = 8; x < PW; x += 16)
+        if (p[x] == C_BG)
+          p[x] = GRIDC;
+    }
+    if (y % 3 == 2) {
+      for (int x = 0; x < PW; x++) {
+        uint16_t c = p[x];
+        p[x] = (uint16_t)(c - ((c >> 3) & 0x18E3) - ((c >> 4) & 0x0861));
+      }
+    }
+    const int A = 16, IN = 10;  // bracket arm, inset from the edge (clears the rounded glass)
+    auto seg = [&](int x0, int x1, uint16_t col) {
+      x0 = imax(x0, 0);
+      x1 = imin(x1, PW);
+      for (int x = x0; x < x1; x++)
+        p[x] = col;
+    };
+    if ((y >= IN && y < IN + 2) || (y >= PH - IN - 2 && y < PH - IN)) {
+      seg(IN, IN + A, YEL);
+      seg(PW - IN - A, PW - IN, YEL);
+    } else if ((y >= IN + 2 && y < IN + A) || (y >= PH - IN - A && y < PH - IN - 2)) {
+      seg(IN, IN + 2, YEL);
+      seg(PW - IN - 2, PW - IN, YEL);
+    }
+    if (y >= 3 && y < 7) {
+      int hx0 = PW / 2 - 30, hx1 = PW / 2 + 30;
+      for (int x = hx0; x < hx1; x++)
+        p[x] = (((x + y) >> 2) & 1) ? YEL : BLK;
+    }
+  }
+}
+// TACTICAL, after each strip: a map grid on the empty background, a light scan texture, edge rulers, corner brackets, a status dot
+static void tacOverlay(int by, int rows) {
+  const uint16_t GRIDC = RGB(22, 31, 15), TICK = RGB(132, 116, 78), BRK = RGB(216, 184, 120), LED = RGB(255, 128, 0);
+  const int G = 32;
+  for (int r = 0; r < rows; r++) {
+    int y = by + r;
+    uint16_t* p = fb + (size_t)r * PW;
+    auto seg = [&](int x0, int x1, uint16_t col) {
+      x0 = imax(x0, 0);
+      x1 = imin(x1, PW);
+      for (int x = x0; x < x1; x++)
+        p[x] = col;
+    };
+    if (y % G == G / 2) {
+      for (int x = 0; x < PW; x++)
+        if (p[x] == C_BG)
+          p[x] = GRIDC;
+    } else {
+      for (int x = G / 2; x < PW; x += G)
+        if (p[x] == C_BG)
+          p[x] = GRIDC;
+    }
+    if ((y & 3) == 3) {
+      for (int x = 0; x < PW; x++) {
+        uint16_t c = p[x];
+        p[x] = (uint16_t)(c - ((c >> 4) & 0x0861));
+      }
+    }
+    // rulers on the left and right edges (ticks every 10 px, longer every 50), kept off the rounded corners
+    if (y % 10 == 0 && y >= 40 && y < PH - 40) {
+      int len = (y % 50 == 0) ? 6 : 3;
+      seg(0, len, TICK);
+      seg(PW - len, PW, TICK);
+    }
+    // corner brackets, 10 px inside the edge (arm 16, 2 px thick) and the status dot
+    if ((y >= 10 && y < 12) || (y >= PH - 12 && y < PH - 10)) {
+      seg(10, 26, BRK);
+      seg(PW - 26, PW - 10, BRK);
+    } else if ((y >= 12 && y < 26) || (y >= PH - 26 && y < PH - 12)) {
+      seg(10, 12, BRK);
+      seg(PW - 12, PW - 10, BRK);
+    }
+    if (y >= 15 && y < 18)
+      seg(PW - 20, PW - 17, LED);
+  }
+}
+// the last pass over a strip in any of the looks
+static void lookPost(int by, int rows) {
+  if (deckOn)
+    deckOverlay(by, rows);
+  else if (tacOn)
+    tacOverlay(by, rows);
+  else
+    termPost(by, rows);
+}
+
 // discs / rings / arcs: Q8 fixed point, distance ≈ (d²-r²)/(2r)
 static inline int covQ(int32_t dist8) {
   int v = 128 - dist8;
@@ -1287,6 +1489,7 @@ static const SigOUI WIFI_OUI[] = {
   {0xB4,0x1E,0x52, FAM_FLOCK, CONF_HIGH,"FLOCK"},
   {0x70,0xC9,0x4E, FAM_FLOCK, CONF_LOW,"FLOCK"},
   {0x3C,0x91,0x80, FAM_FLOCK, CONF_LOW,"FLOCK"},
+  {0xF8,0xA2,0xD6, FAM_FLOCK, CONF_LOW,"FLOCK"},
   {0xD8,0xF3,0xBC, FAM_FLOCK, CONF_LOW,"FLOCK"},
   {0x80,0x30,0x49, FAM_FLOCK, CONF_LOW,"FLOCK"},
   {0x14,0x5A,0xFC, FAM_FLOCK, CONF_LOW,"FLOCK"},
@@ -1334,19 +1537,19 @@ static const SigOUI WIFI_OUI[] = {
   {0xA0,0x14,0x3D, FAM_DRONE, CONF_MED,"PARROT"},
   {0x90,0x03,0xB7, FAM_DRONE, CONF_MED,"PARROT"},
   {0x00,0x12,0x1C, FAM_DRONE, CONF_MED,"PARROT"},
-  {0x00,0x30,0x44, FAM_WIFI, CONF_MED,"CRADLEPOINT"},
-  {0x00,0xE0,0x1C, FAM_WIFI, CONF_MED,"CRADLEPOINT"},
-  {0x00,0xA0,0xD5, FAM_WIFI, CONF_MED,"SIERRA"},
-  {0x00,0x14,0x3E, FAM_WIFI, CONF_MED,"SIERRA"},
-  {0x28,0xA3,0x31, FAM_WIFI, CONF_MED,"SIERRA"},
-  {0x50,0x13,0x9D, FAM_WIFI, CONF_MED,"SIERRA"},
-  {0x64,0xCE,0x6E, FAM_WIFI, CONF_MED,"SIERRA"},
-  {0x84,0xDB,0x2F, FAM_WIFI, CONF_MED,"SIERRA"},
-  {0xCC,0x93,0x4A, FAM_WIFI, CONF_MED,"SIERRA"},
-  {0x00,0x11,0x6E, FAM_WIFI, CONF_MED,"PEPLINK"},
-  {0x10,0x56,0xCA, FAM_WIFI, CONF_MED,"PEPLINK"},
-  {0x6C,0xA3,0xD3, FAM_WIFI, CONF_MED,"PEPLINK"},
-  {0xD4,0x13,0xF8, FAM_WIFI, CONF_MED,"PEPLINK"},
+  {0x00,0x30,0x44, FAM_WIFI, CONF_LOW,"CRADLEPOINT"},
+  {0x00,0xE0,0x1C, FAM_WIFI, CONF_LOW,"CRADLEPOINT"},
+  {0x00,0xA0,0xD5, FAM_WIFI, CONF_LOW,"SIERRA"},
+  {0x00,0x14,0x3E, FAM_WIFI, CONF_LOW,"SIERRA"},
+  {0x28,0xA3,0x31, FAM_WIFI, CONF_LOW,"SIERRA"},
+  {0x50,0x13,0x9D, FAM_WIFI, CONF_LOW,"SIERRA"},
+  {0x64,0xCE,0x6E, FAM_WIFI, CONF_LOW,"SIERRA"},
+  {0x84,0xDB,0x2F, FAM_WIFI, CONF_LOW,"SIERRA"},
+  {0xCC,0x93,0x4A, FAM_WIFI, CONF_LOW,"SIERRA"},
+  {0x00,0x11,0x6E, FAM_WIFI, CONF_LOW,"PEPLINK"},
+  {0x10,0x56,0xCA, FAM_WIFI, CONF_LOW,"PEPLINK"},
+  {0x6C,0xA3,0xD3, FAM_WIFI, CONF_LOW,"PEPLINK"},
+  {0xD4,0x13,0xF8, FAM_WIFI, CONF_LOW,"PEPLINK"},
   {0x00,0x23,0xBD, FAM_BODYCAM, CONF_MED,"DIGITAL ALLY"},
   {0x00,0x1D,0x96, FAM_BODYCAM, CONF_MED,"WATCHGUARD"},
   {0xD4,0x2D,0xC5, FAM_CAM, CONF_MED,"I-PRO"},
@@ -1373,7 +1576,7 @@ static const SigOUI WIFI_OUI[] = {
   {0x00,0x07,0xBE, FAM_WIFI, CONF_LOW,"DATALOGIC"},
   {0x00,0x11,0x83, FAM_WIFI, CONF_LOW,"DATALOGIC"},
   {0x00,0x18,0x67, FAM_WIFI, CONF_LOW,"DATALOGIC"},
-  {0x00,0x1F,0x9C, FAM_WIFI, CONF_LOW,"HAVIS"},
+  {0x00,0x1F,0x9C, FAM_POLICE, CONF_LOW,"HAVIS"},
   {0x94,0x7B,0xBE, FAM_FLOCK, CONF_MED,"UBICQUIA"},
   {0xE0,0xA7,0x00, FAM_CAM, CONF_MED,"VERKADA"},
   {0x00,0xBF,0x15, FAM_FLOCK, CONF_LOW,"GENETEC"},
@@ -1408,6 +1611,15 @@ static const SigOUI WIFI_OUI[] = {
   {0x9C,0x5A,0x8A, FAM_DRONE, CONF_LOW,"DJI-BW"},
   {0xC8,0xA1,0x62, FAM_DRONE, CONF_LOW,"DJI-BW"},
   {0xEC,0x72,0xF7, FAM_DRONE, CONF_LOW,"DJI-BW"},
+  // Beta 2.4: more IEEE-registered drone and drone-gear makers (IEEE registry via oui-data 2.1.75)
+  {0x84,0x83,0x19, FAM_DRONE, CONF_MED,"HOVERAIR"},    // Hangzhou Zero Zero Technology (HOVERAir self-flying cameras)
+  {0x54,0x7D,0x40, FAM_DRONE, CONF_LOW,"POWERVISION"}, // PowerVision Tech (PowerEgg, PowerRay)
+  {0xA4,0x51,0x29, FAM_DRONE, CONF_MED,"XAG"},         // XAG (agricultural spray drones)
+  {0xEC,0x71,0x5E, FAM_DRONE, CONF_MED,"FREEFLY"},     // Freefly Systems (Alta, Astro)
+  {0x9C,0x4B,0x6B, FAM_DRONE, CONF_LOW,"IFLIGHT"},     // iFlight Technology (FPV drones and parts)
+  {0x20,0x1F,0x55, FAM_DRONE, CONF_LOW,"DJI-OSMO"},    // DJI Osmo Technology (handheld cameras, not drones)
+  {0x24,0x91,0x23, FAM_DRONE, CONF_LOW,"DJI-RONIN"},   // SZ DJI Ronin Technology (gimbals, not drones)
+  {0xF8,0x40,0x68, FAM_DRONE, CONF_LOW,"DJI-RONIN"},
 
   // ---- vendor blocks from the IEEE registry (camera, doorbell and gunshot-sensor makers) ----
   {0x3C,0xA0,0x70, FAM_CAM, CONF_MED,"BLINK"},
@@ -1503,6 +1715,10 @@ static const SigOUI WIFI_OUI[] = {
   {0x24,0x52,0x6A, FAM_CAM, CONF_MED,"DAHUA"},
   {0x38,0xAF,0x29, FAM_CAM, CONF_MED,"DAHUA"},
   {0x3C,0xE3,0x6B, FAM_CAM, CONF_MED,"DAHUA"},
+  // 2026-12-05 update: Dahua block newly registered by IEEE (oui-data 2.1.73); Genetec (AutoVu plate readers) and Leonardo (ex-Selex) older blocks, low confidence
+  {0x40,0x12,0x33, FAM_CAM, CONF_MED,"DAHUA"},
+  {0x00,0x0A,0xB1, FAM_FLOCK, CONF_LOW,"GENETEC"},
+  {0x00,0x80,0xE7, FAM_FLOCK, CONF_LOW,"SELEX"},
   {0x3C,0xEF,0x8C, FAM_CAM, CONF_MED,"DAHUA"},
   {0x4C,0x11,0xBF, FAM_CAM, CONF_MED,"DAHUA"},
   {0x5C,0xF5,0x1A, FAM_CAM, CONF_MED,"DAHUA"},
@@ -1547,6 +1763,8 @@ static const SigOUI WIFI_OUI[] = {
   {0xAC,0x1C,0x26, FAM_CAM, CONF_MED,"EZVIZ"},
   {0xEC,0x97,0xE0, FAM_CAM, CONF_MED,"EZVIZ"},
   {0xF4,0x70,0x18, FAM_CAM, CONF_MED,"EZVIZ"},
+  // 2026-12-09 update: Ezviz block newly registered by IEEE (oui-data 2.1.75)
+  {0x08,0x53,0xB1, FAM_CAM, CONF_MED,"EZVIZ"},
   {0x00,0x1F,0x54, FAM_CAM, CONF_MED,"LOREX"},
   {0xBC,0x51,0xFE, FAM_CAM, CONF_MED,"SWANN"},
   {0x00,0x65,0x1E, FAM_CAM, CONF_MED,"AMCREST"},
@@ -1615,43 +1833,6 @@ static const SigOUI WIFI_OUI[] = {
   {0x9C,0x83,0xBF, FAM_BODYCAM, CONF_MED,"PRO-VISION"},
   {0x00,0x1B,0xBE, FAM_BODYCAM, CONF_MED,"ICOP"},
   {0x48,0x46,0x8D, FAM_BODYCAM, CONF_MED,"ZEPCAM"},
-  // 2026-11-28 update: added after IEEE registry / maker-manual check (see CHANGELOG)
-  {0x00,0x22,0xAF, FAM_CAM, CONF_MED,"SAFETY VISION"},
-  {0x00,0x04,0x4C, FAM_FLOCK, CONF_LOW,"JENOPTIK"},
-  {0x48,0xE3,0xC3, FAM_FLOCK, CONF_LOW,"JENOPTIK"},
-  {0x00,0x17,0x28, FAM_FLOCK, CONF_LOW,"SELEX"},
-  {0x00,0x17,0x3D, FAM_FLOCK, CONF_LOW,"NEOLOGY"},
-  {0x00,0xE0,0x6A, FAM_FLOCK, CONF_LOW,"KAPSCH"},
-  {0x00,0x30,0x7E, FAM_FLOCK, CONF_MED,"REDFLEX"},
-  {0xD8,0x1F,0x65, FAM_AXON, CONF_LOW,"AXON"},
-  {0x00,0x1C,0x3C, FAM_CAM, CONF_LOW,"SEON"},
-  {0x00,0x24,0x39, FAM_CAM, CONF_LOW,"DIGITAL BARRIERS"},
-  {0x6C,0x18,0x11, FAM_WIFI, CONF_LOW,"DECATUR RADAR"},
-  {0x60,0x99,0xD1, FAM_GLASS, CONF_MED,"VUZIX"},
-  {0x38,0x47,0x12, FAM_GLASS, CONF_LOW,"LUXOTTICA"},
-  {0x80,0xAA,0x1C, FAM_GLASS, CONF_LOW,"LUXOTTICA"},
-  {0x00,0x04,0x7D, FAM_WIFI, CONF_LOW,"MOTOROLA"},
-  {0x00,0x18,0x85, FAM_WIFI, CONF_LOW,"MOTOROLA"},
-  {0x00,0x1F,0x92, FAM_WIFI, CONF_LOW,"MOTOROLA"},
-  {0x10,0x74,0x6F, FAM_WIFI, CONF_LOW,"MOTOROLA"},
-  {0x4C,0xCC,0x34, FAM_WIFI, CONF_LOW,"MOTOROLA"},
-  {0xB8,0xE2,0x8C, FAM_WIFI, CONF_LOW,"MOTOROLA"},
-  {0x00,0x03,0x7F, FAM_FLOCK, CONF_LOW,"FLOCK-QCA"},
-  {0x02,0xC0,0xCA, FAM_WIFI, CONF_LOW,"PINEAPPLE?"},
-  {0x02,0x13,0x37, FAM_WIFI, CONF_LOW,"PINEAPPLE?"},
-  {0x00,0x25,0x42, FAM_CAM, CONF_MED,"BLACKVUE"},
-  {0x44,0x27,0xF3, FAM_CAM, CONF_MED,"70MAI"},
-  {0xB8,0x59,0xC8, FAM_CAM, CONF_MED,"70MAI"},
-  {0x00,0x1F,0x4F, FAM_CAM, CONF_MED,"THINKWARE"},
-  {0x00,0x16,0xB2, FAM_CAM, CONF_MED,"LYTX"},
-  {0x2C,0x42,0x05, FAM_CAM, CONF_MED,"LYTX"},
-  {0x50,0xDF,0x95, FAM_CAM, CONF_MED,"LYTX"},
-  {0x70,0xE4,0x6E, FAM_CAM, CONF_MED,"LYTX"},
-  {0x58,0xA7,0x48, FAM_CAM, CONF_MED,"LYTX"},
-  {0xFC,0xDB,0x21, FAM_CAM, CONF_LOW,"SAMSARA"},
-  {0x28,0xEA,0x5B, FAM_CAM, CONF_LOW,"SAMSARA"},
-  {0x28,0xE8,0x88, FAM_GLASS, CONF_LOW,"ROKID"},
-  // 2026-11-29 sync: rows the other boards already had
   {0x00,0x65,0x1E, FAM_CAM, CONF_LOW,"AMCREST"},
   {0x9C,0x8E,0xCD, FAM_CAM, CONF_LOW,"AMCREST"},
   {0xA0,0x60,0x32, FAM_CAM, CONF_LOW,"AMCREST"},
@@ -1778,24 +1959,51 @@ static const SigOUI WIFI_OUI[] = {
   {0xAC,0xCC,0x8E, FAM_CAM, CONF_LOW,"AXIS"},
   {0xB8,0xA4,0x4F, FAM_CAM, CONF_LOW,"AXIS"},
   {0xFC,0x01,0x9E, FAM_CAM, CONF_MED,"VIEVU"},
+  {0x00,0x22,0xAF, FAM_CAM, CONF_MED,"SAFETY VISION"},
+  {0x00,0x04,0x4C, FAM_FLOCK, CONF_LOW,"JENOPTIK"},
+  {0x00,0x40,0xDE, FAM_FLOCK, CONF_LOW,"ELSAG"},
+  {0x00,0x17,0x28, FAM_FLOCK, CONF_LOW,"SELEX"},
+  {0x48,0xE3,0xC3, FAM_FLOCK, CONF_LOW,"JENOPTIK"},
+  {0x00,0x17,0x3D, FAM_FLOCK, CONF_LOW,"NEOLOGY"},
+  {0x00,0xE0,0x6A, FAM_FLOCK, CONF_LOW,"KAPSCH"},
+  {0x00,0x30,0x7E, FAM_FLOCK, CONF_MED,"REDFLEX"},
+  {0xD8,0x1F,0x65, FAM_AXON, CONF_LOW,"AXON"},
   {0x48,0x46,0x8D, FAM_CAM, CONF_LOW,"ZEPCAM"},
   {0x9C,0x83,0xBF, FAM_CAM, CONF_LOW,"PRO-VISION"},
-  {0xF8,0xA2,0xD6, FAM_FLOCK, CONF_LOW,"FLOCK"},
-  {0x84,0x83,0x19, FAM_DRONE, CONF_MED,"HOVERAIR"},
-  {0x54,0x7D,0x40, FAM_DRONE, CONF_LOW,"POWERVISION"},
-  {0xA4,0x51,0x29, FAM_DRONE, CONF_MED,"XAG"},
-  {0xEC,0x71,0x5E, FAM_DRONE, CONF_MED,"FREEFLY"},
-  {0x9C,0x4B,0x6B, FAM_DRONE, CONF_LOW,"IFLIGHT"},
-  {0x20,0x1F,0x55, FAM_DRONE, CONF_LOW,"DJI-OSMO"},
-  {0x24,0x91,0x23, FAM_DRONE, CONF_LOW,"DJI-RONIN"},
-  {0xF8,0x40,0x68, FAM_DRONE, CONF_LOW,"DJI-RONIN"},
-  {0x40,0x12,0x33, FAM_CAM, CONF_MED,"DAHUA"},
-  {0x00,0x0A,0xB1, FAM_FLOCK, CONF_LOW,"GENETEC"},
-  {0x00,0x80,0xE7, FAM_FLOCK, CONF_LOW,"SELEX"},
-  {0x08,0x53,0xB1, FAM_CAM, CONF_MED,"EZVIZ"},
+  {0x00,0x1C,0x3C, FAM_CAM, CONF_LOW,"SEON"},
+  {0x00,0x24,0x39, FAM_CAM, CONF_LOW,"DIGITAL BARRIERS"},
+  {0x6C,0x18,0x11, FAM_POLICE, CONF_LOW,"DECATUR RADAR"},
+  // + 8 Nov 2026 extras: IEEE registry (oui-data 2.1.55), valleytechsolutions/Dragon-Detector, colonelpanichacks/flock-you, justcallmekoko/ESP32Marauder (all MIT; identifiers only)
+  {0x60,0x99,0xD1,FAM_GLASS,CONF_MED,"VUZIX"},
+  {0x38,0x47,0x12,FAM_GLASS,CONF_LOW,"LUXOTTICA"},
+  {0x80,0xAA,0x1C,FAM_GLASS,CONF_LOW,"LUXOTTICA"},
+  {0x00,0x04,0x7D,FAM_WIFI,CONF_LOW,"MOTOROLA"},
+  {0x00,0x18,0x85,FAM_WIFI,CONF_LOW,"MOTOROLA"},
+  {0x00,0x1F,0x92,FAM_WIFI,CONF_LOW,"MOTOROLA"},
+  {0x10,0x74,0x6F,FAM_WIFI,CONF_LOW,"MOTOROLA"},
+  {0x4C,0xCC,0x34,FAM_WIFI,CONF_LOW,"MOTOROLA"},
   {0x9C,0x86,0x2B,FAM_WIFI,CONF_LOW,"MOTOROLA"},
+  {0xB8,0xE2,0x8C,FAM_WIFI,CONF_LOW,"MOTOROLA"},
   {0x68,0x37,0xE9,FAM_RING,CONF_LOW,"AMAZON"},
   {0xFC,0x65,0xDE,FAM_RING,CONF_LOW,"AMAZON"},
+  {0x00,0x03,0x7F,FAM_FLOCK,CONF_LOW,"FLOCK-QCA"},
+  {0x02,0xC0,0xCA,FAM_WIFI,CONF_LOW,"PINEAPPLE?"},
+  {0x02,0x13,0x37,FAM_WIFI,CONF_LOW,"PINEAPPLE?"},
+  // 2026-11-28 update: added after IEEE registry / maker-manual check (see CHANGELOG)
+  {0x00,0x25,0x42, FAM_CAM, CONF_MED,"BLACKVUE"},
+  {0x44,0x27,0xF3, FAM_CAM, CONF_MED,"70MAI"},
+  {0xB8,0x59,0xC8, FAM_CAM, CONF_MED,"70MAI"},
+  {0x00,0x1F,0x4F, FAM_CAM, CONF_MED,"THINKWARE"},
+  {0x00,0x16,0xB2, FAM_CAM, CONF_MED,"LYTX"},
+  {0x2C,0x42,0x05, FAM_CAM, CONF_MED,"LYTX"},
+  {0x50,0xDF,0x95, FAM_CAM, CONF_MED,"LYTX"},
+  {0x70,0xE4,0x6E, FAM_CAM, CONF_MED,"LYTX"},
+  {0x58,0xA7,0x48, FAM_CAM, CONF_MED,"LYTX"},
+  {0xFC,0xDB,0x21, FAM_CAM, CONF_LOW,"SAMSARA"},
+  {0x28,0xEA,0x5B, FAM_CAM, CONF_LOW,"SAMSARA"},
+  {0x28,0xE8,0x88, FAM_GLASS, CONF_LOW,"ROKID"},
+  // + 8 Dec 2026: camera makers from skizzophrenic/SquachWatch-CYD (MaxIntel Scout, MIT; identifiers only), each registered to the brand in the IEEE list;
+  //   Lantronix = embedded Wi-Fi gateways (PremierWave), kept LOW like the other gateway makers
   {0x70,0xB9,0xBB, FAM_CAM, CONF_MED,"HANKVISION"},
   {0x00,0x01,0x31, FAM_CAM, CONF_MED,"BOSCH"},
   {0x00,0x04,0x63, FAM_CAM, CONF_MED,"BOSCH"},
@@ -1818,6 +2026,7 @@ static const SigOUI WIFI_OUI[] = {
   {0x00,0xC0,0xF2, FAM_WIFI, CONF_LOW,"LANTRONIX"},
   {0x00,0x0D,0x2C, FAM_WIFI, CONF_LOW,"LANTRONIX"},
   {0x00,0x0F,0x2C, FAM_WIFI, CONF_LOW,"LANTRONIX"},
+  // ---- Beta 2.7: field / backhaul radios and drone makers (IEEE registry, oui-data 2.1.75); mostly 5 GHz gear the optional C5 can now hear. All LOW: a block says who made the radio, not what it is used for ----
   {0xB0,0x30,0xC8, FAM_DRONE, CONF_MED,"TEAL"},
   {0x84,0x8D,0x84, FAM_WIFI, CONF_LOW,"RAJANT"},
   {0x00,0x18,0xA6, FAM_WIFI, CONF_LOW,"PERSISTENT"},
@@ -1849,6 +2058,13 @@ static const SigOUI WIFI_OUI[] = {
   {0x98,0xA4,0x0E, FAM_GLASS, CONF_MED,"SNAP"},
   {0x14,0xDD,0x48, FAM_DRONE, CONF_MED,"SHIELDAI"},
   {0x9C,0x06,0xCF, FAM_WIFI, CONF_LOW,"PLAUD"},
+  // police radio makers, IEEE registry (oui-data 2.1.83). LOW: a block names the maker, not the user
+  {0x00,0x0D,0xCA, FAM_POLICE, CONF_LOW,"TAIT"},
+  {0x00,0x1E,0x96, FAM_POLICE, CONF_LOW,"SEPURA"},
+  {0x00,0xE1,0xF8, FAM_POLICE, CONF_LOW,"BK RADIO"},
+  {0x00,0x0A,0xC7, FAM_POLICE, CONF_LOW,"UNICATION"},
+  {0x00,0x17,0xF3, FAM_POLICE, CONF_LOW,"L3HARRIS"},
+  {0x00,0x06,0xEC, FAM_POLICE, CONF_LOW,"L3HARRIS"},
 };
 // clang-format on
 static const int WIFI_OUI_N = sizeof(WIFI_OUI) / sizeof(WIFI_OUI[0]);
@@ -1903,32 +2119,32 @@ static const SigOUI BLE_OUI[] = {
   {0x98,0xDA,0x92,FAM_GLASS,CONF_MED,"VUZIX"},
   {0x60,0x60,0x1F,FAM_DRONE,CONF_HIGH,"DJI"},
   {0x34,0xD2,0x62,FAM_DRONE,CONF_HIGH,"DJI"},
-  {0x00,0x30,0x44, FAM_BT, CONF_MED,"CRADLEPOINT"},
-  {0x00,0xE0,0x1C, FAM_BT, CONF_MED,"CRADLEPOINT"},
-  {0x00,0xA0,0xD5, FAM_BT, CONF_MED,"SIERRA"},
-  {0x28,0xA3,0x31, FAM_BT, CONF_MED,"SIERRA"},
-  {0x50,0x13,0x9D, FAM_BT, CONF_MED,"SIERRA"},
-  {0x64,0xCE,0x6E, FAM_BT, CONF_MED,"SIERRA"},
-  {0x84,0xDB,0x2F, FAM_BT, CONF_MED,"SIERRA"},
-  {0xCC,0x93,0x4A, FAM_BT, CONF_MED,"SIERRA"},
-  {0x00,0x11,0x6E, FAM_BT, CONF_MED,"PEPLINK"},
-  {0x10,0x56,0xCA, FAM_BT, CONF_MED,"PEPLINK"},
-  {0x6C,0xA3,0xD3, FAM_BT, CONF_MED,"PEPLINK"},
-  {0xD4,0x13,0xF8, FAM_BT, CONF_MED,"PEPLINK"},
+  {0x00,0x30,0x44, FAM_BT, CONF_LOW,"CRADLEPOINT"},
+  {0x00,0xE0,0x1C, FAM_BT, CONF_LOW,"CRADLEPOINT"},
+  {0x00,0xA0,0xD5, FAM_BT, CONF_LOW,"SIERRA"},
+  {0x28,0xA3,0x31, FAM_BT, CONF_LOW,"SIERRA"},
+  {0x50,0x13,0x9D, FAM_BT, CONF_LOW,"SIERRA"},
+  {0x64,0xCE,0x6E, FAM_BT, CONF_LOW,"SIERRA"},
+  {0x84,0xDB,0x2F, FAM_BT, CONF_LOW,"SIERRA"},
+  {0xCC,0x93,0x4A, FAM_BT, CONF_LOW,"SIERRA"},
+  {0x00,0x11,0x6E, FAM_BT, CONF_LOW,"PEPLINK"},
+  {0x10,0x56,0xCA, FAM_BT, CONF_LOW,"PEPLINK"},
+  {0x6C,0xA3,0xD3, FAM_BT, CONF_LOW,"PEPLINK"},
+  {0xD4,0x13,0xF8, FAM_BT, CONF_LOW,"PEPLINK"},
   {0x00,0x23,0xBD, FAM_BODYCAM, CONF_MED,"DIGITAL ALLY"},
   {0x00,0x1D,0x96, FAM_BODYCAM, CONF_MED,"WATCHGUARD"},
   {0xD4,0x2D,0xC5, FAM_CAM, CONF_MED,"I-PRO"},
   {0x00,0x09,0xBC, FAM_BODYCAM, CONF_MED,"UTILITY"},
   {0x00,0x16,0xED, FAM_BODYCAM, CONF_MED,"UTILITY"},
-  {0x00,0x04,0x7D, FAM_BT, CONF_LOW,"MOTOROLA"},
-  {0x00,0x18,0x85, FAM_BT, CONF_LOW,"MOTOROLA"},
-  {0x00,0x1F,0x92, FAM_BT, CONF_LOW,"MOTOROLA"},
-  {0x4C,0xCC,0x34, FAM_BT, CONF_LOW,"MOTOROLA"},
-  {0x10,0x74,0x6F, FAM_BT, CONF_MED,"MOTOROLA"},
-  {0xB8,0xE2,0x8C, FAM_BT, CONF_MED,"MOTOROLA"},
-  {0x9C,0x86,0x2B, FAM_BT, CONF_MED,"MOTOROLA"},
-  {0x9C,0x06,0x6E, FAM_BT, CONF_LOW,"HYTERA"},
-  {0x64,0x69,0xBC, FAM_BT, CONF_LOW,"HYTERA"},
+  {0x00,0x04,0x7D, FAM_POLICE, CONF_LOW,"MOTOROLA"},
+  {0x00,0x18,0x85, FAM_POLICE, CONF_LOW,"MOTOROLA"},
+  {0x00,0x1F,0x92, FAM_POLICE, CONF_LOW,"MOTOROLA"},
+  {0x4C,0xCC,0x34, FAM_POLICE, CONF_LOW,"MOTOROLA"},
+  {0x10,0x74,0x6F, FAM_POLICE, CONF_MED,"MOTOROLA"},
+  {0xB8,0xE2,0x8C, FAM_POLICE, CONF_MED,"MOTOROLA"},
+  {0x9C,0x86,0x2B, FAM_POLICE, CONF_MED,"MOTOROLA"},
+  {0x9C,0x06,0x6E, FAM_POLICE, CONF_LOW,"HYTERA"},
+  {0x64,0x69,0xBC, FAM_POLICE, CONF_LOW,"HYTERA"},
   {0x4C,0x36,0x4E, FAM_BT, CONF_LOW,"TOUGHBOOK"},
   {0xB8,0x20,0x8E, FAM_BT, CONF_LOW,"TOUGHBOOK"},
   {0xBC,0x3E,0x0B, FAM_BT, CONF_LOW,"TOUGHBOOK"},
@@ -1968,15 +2184,23 @@ static const SigOUI BLE_OUI[] = {
   {0xC4,0xDB,0xAD, FAM_CAM, CONF_LOW,"RING"},
   {0xCC,0x3B,0xFB, FAM_CAM, CONF_LOW,"RING"},
   {0x64,0x74,0xF6, FAM_GUNSHOT, CONF_MED,"SDS"},
+  // + 8 Nov 2026 extras: IEEE registry (oui-data 2.1.55), valleytechsolutions/Dragon-Detector, colonelpanichacks/flock-you, justcallmekoko/ESP32Marauder (all MIT; identifiers only)
+  {0x60,0x99,0xD1,FAM_GLASS,CONF_MED,"VUZIX"},
+  {0x98,0xD3,0x31,FAM_BT,CONF_LOW,"SKIMMER?"},
+  {0x00,0x1A,0x7D,FAM_BT,CONF_LOW,"SKIMMER?"},
   // 2026-11-28 update: added after IEEE registry / maker-manual check (see CHANGELOG)
-  {0x60,0x99,0xD1, FAM_GLASS, CONF_MED,"VUZIX"},
-  {0x98,0xD3,0x31, FAM_BT, CONF_LOW,"SKIMMER?"},
-  {0x00,0x1A,0x7D, FAM_BT, CONF_LOW,"SKIMMER?"},
   {0x20,0x13,0x00, FAM_BT, CONF_LOW,"SKIMMER?"},
   {0x28,0xE8,0x88, FAM_GLASS, CONF_LOW,"ROKID"},
   {0x98,0xA4,0x0E, FAM_GLASS, CONF_MED,"SNAP"},
   {0xF0,0x55,0x82, FAM_CAM, CONF_MED,"INSTA360"},
   {0x9C,0x06,0xCF, FAM_BT, CONF_LOW,"PLAUD"},
+  // police radio makers, IEEE registry (oui-data 2.1.83)
+  {0x00,0x0D,0xCA, FAM_POLICE, CONF_LOW,"TAIT"},
+  {0x00,0x1E,0x96, FAM_POLICE, CONF_LOW,"SEPURA"},
+  {0x00,0xE1,0xF8, FAM_POLICE, CONF_LOW,"BK RADIO"},
+  {0x00,0x0A,0xC7, FAM_POLICE, CONF_LOW,"UNICATION"},
+  {0x00,0x17,0xF3, FAM_POLICE, CONF_LOW,"L3HARRIS"},
+  {0x00,0x06,0xEC, FAM_POLICE, CONF_LOW,"L3HARRIS"},
 };
 // clang-format on
 static const int BLE_OUI_N = sizeof(BLE_OUI) / sizeof(BLE_OUI[0]);
@@ -1997,16 +2221,13 @@ static const SigText BLE_NAME[] = {
   {"Wayfarer",FAM_GLASS,CONF_MED},
   {"Oakley Meta",FAM_GLASS,CONF_MED},
   {"FS Ext",FAM_FLOCK,CONF_HIGH},
-  // 2026-11-29 sync: rows the other boards already had
+  {"Penguin",FAM_FLOCK,CONF_MED},{"Flock",FAM_FLOCK,CONF_MED},{"Pigvision",FAM_FLOCK,CONF_MED},  // Beta 2.7: flock-you matches these anywhere in the name; "Penguin-" above stays HIGH
   {"MeshCore-",FAM_BT,CONF_LOW},
-  {"Penguin",FAM_FLOCK,CONF_MED},
-  {"Flock",FAM_FLOCK,CONF_MED},
-  {"Pigvision",FAM_FLOCK,CONF_MED},
 };
 // clang-format on
 static const int BLE_NAME_N = sizeof(BLE_NAME) / sizeof(BLE_NAME[0]);
 static const char* FAM_NAME[] = {"UNK", "FLOCK", "AXON",  "RING", "WYZE", "TAPO", "REOLINK", "EUFY",   "NEST",
-                                 "CAM", "GLASS", "DRONE", "BT",   "TAG",  "WIFI", "ZIGBEE",  "THREAD", "802.15.4", "GUNSHOT", "BODYCAM"};
+                                 "CAM", "GLASS", "DRONE", "BT",   "TAG",  "WIFI", "ZIGBEE",  "THREAD", "802.15.4", "GUNSHOT", "BODYCAM", "POLICE"};
 // clang-format off
 static const SigCid BLE_CID[] = {
   {0x01AB,FAM_GLASS,CONF_HIGH,"META"},{0x0D53,FAM_GLASS,CONF_HIGH,"LUXOTTICA"},
@@ -2014,12 +2235,14 @@ static const SigCid BLE_CID[] = {
   {0x058E,FAM_GLASS,CONF_MED,"META-TECH"},{0x0BC6,FAM_GLASS,CONF_MED,"RAYNEO"},
   {0x067C,FAM_TAG,CONF_HIGH,"TILE"},
   {0x034D,FAM_AXON,CONF_MED,"AXON"},
-  {0x04EC,FAM_BT,CONF_LOW,"MOTOROLA"},
+  {0x04EC,FAM_POLICE,CONF_LOW,"MOTOROLA"},  // Motorola Solutions (Bluetooth SIG)
+  {0x088F,FAM_POLICE,CONF_LOW,"TAIT"},  // Tait International (Bluetooth SIG)
   {0x0008,FAM_BT,CONF_LOW,"MOTOROLA"},
   {0x09C8,FAM_FLOCK,CONF_HIGH,"FLOCK"},
   {0x0C19,FAM_CAM,CONF_MED,"ARLO"},{0x0E25,FAM_CAM,CONF_MED,"HIKVISION"},
   {0x06B1,FAM_CAM,CONF_MED,"SIMPLISAFE"},{0x0DE8,FAM_CAM,CONF_MED,"VIVINT"},
   {0x0870,FAM_WYZE,CONF_LOW,"WYZE"},{0x0CC2,FAM_EUFY,CONF_LOW,"ANKER"},
+  // + 8 Nov 2026 extras: IEEE registry (oui-data 2.1.55), valleytechsolutions/Dragon-Detector, colonelpanichacks/flock-you, justcallmekoko/ESP32Marauder (all MIT; identifiers only)
   {0x08C3,FAM_TAG,CONF_MED,"CHIPOLO"},
   {0x10D7,FAM_CAM,CONF_MED,"INSTA360"},
   {0x0D5B,FAM_CAM,CONF_LOW,"AXIS"},
@@ -2031,31 +2254,7 @@ static const uint8_t CHANS[] = {1, 6, 11, 2, 7, 3, 8, 4, 9, 5, 10, 12, 13};  // 
 static const int CHANS_N = sizeof(CHANS) / sizeof(CHANS[0]);
 // ---- Signatures from the LE signature files: longer prefixes, anchored patterns, Bluetooth service UUIDs ----
 static const SigOUIX WIFI_OUIX[] = {
-    {{0x08, 0x3C, 0x03, 0x00, 0x00}, 28, FAM_WIFI, CONF_LOW, "FEDSIGNAL"},
-    {{0x00, 0x50, 0xC2, 0xE8, 0x20}, 36, FAM_WIFI, CONF_LOW, "XPLORE"},
-    {{0xA4, 0xDA, 0x22, 0x20, 0x00}, 28, FAM_WYZE, CONF_MED, "WYZE"},
-    {{0x34, 0x46, 0x63, 0x20, 0x00}, 28, FAM_CAM, CONF_MED, "AMCREST"},
-    {{0x7C, 0x70, 0xBC, 0x50, 0x00}, 28, FAM_CAM, CONF_MED, "CANARY"},
-    {{0x70, 0xB3, 0xD5, 0xEB, 0x20}, 36, FAM_GUNSHOT, CONF_MED, "SDS"},
-    {{0x64, 0x33, 0xB5, 0x40, 0x00}, 28, FAM_CAM, CONF_MED, "EAGLEEYE"},
-    {{0x18, 0x74, 0xE2, 0xB0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0x74, 0x33, 0x36, 0xA0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0xA0, 0x24, 0x90, 0xA0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0x4C, 0x81, 0xBE, 0x90, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0xCC, 0xE7, 0xDE, 0x00, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0x0C, 0x0E, 0xC1, 0x40, 0x00}, 28, FAM_CAM, CONF_MED, "SWANN"},
-    {{0x0C, 0xCC, 0x47, 0x00, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0xB0, 0xC5, 0xCA, 0x30, 0x00}, 28, FAM_CAM, CONF_MED, "ABODE"},
-    {{0x9C, 0xE5, 0x49, 0x30, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0x5C, 0x5C, 0x75, 0xD0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0x2C, 0x69, 0x1D, 0x20, 0x00}, 28, FAM_CAM, CONF_MED, "ABODE"},
-    {{0x34, 0xC8, 0xD6, 0xA0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0x4C, 0x6E, 0x44, 0xE0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
-    {{0x70, 0xB3, 0xD5, 0xC4, 0xB0}, 36, FAM_EUFY, CONF_LOW, "EUFY"},
-    {{0x8C, 0x1F, 0x64, 0xB1, 0x30}, 36, FAM_CAM, CONF_MED, "ABODE"},
-    {{0x70, 0xB3, 0xD5, 0x1C, 0x50}, 36, FAM_FLOCK, CONF_LOW, "ELSAG"},
-    {{0x38, 0x73, 0xEA, 0x00, 0x00}, 28, FAM_BODYCAM, CONF_MED, "L3-MOBILEVISION"},
-      {{0x70,0xB3,0xD5,0x98,0x70}, 36, FAM_CAM, CONF_LOW,"AXIS"},
+  {{0x70,0xB3,0xD5,0x98,0x70}, 36, FAM_CAM, CONF_LOW,"AXIS"},
   {{0x00,0x50,0xC2,0xBE,0x70}, 36, FAM_FLOCK, CONF_LOW,"GENETEC"},
   {{0x70,0xB3,0xD5,0x52,0x10}, 36, FAM_FLOCK, CONF_LOW,"SELEX"},
   {{0x70,0xB3,0xD5,0xF5,0xE0}, 36, FAM_FLOCK, CONF_LOW,"SELEX"},
@@ -2063,22 +2262,52 @@ static const SigOUIX WIFI_OUIX[] = {
   {{0x04,0xC3,0xE6,0x90,0x00}, 28, FAM_FLOCK, CONF_LOW,"EKIN"},
   {{0xE4,0x1E,0x0A,0xB0,0x00}, 28, FAM_CAM, CONF_LOW,"SAFETY VISION"},
   {{0xF4,0x69,0xD5,0x70,0x00}, 28, FAM_CAM, CONF_LOW,"ROSCO"},
-  {{0x1C,0x82,0x59,0xD0,0x00}, 28, FAM_WIFI, CONF_LOW,"STALKER RADAR"},
-  {{0x58,0xE8,0x76,0xC0,0x00}, 28, FAM_WIFI, CONF_LOW,"KUSTOM SIGNALS"},
+  {{0x1C,0x82,0x59,0xD0,0x00}, 28, FAM_POLICE, CONF_LOW,"STALKER RADAR"},
+  {{0x58,0xE8,0x76,0xC0,0x00}, 28, FAM_POLICE, CONF_LOW,"KUSTOM SIGNALS"},
+  {{0x08, 0x3C, 0x03, 0x00, 0x00}, 28, FAM_POLICE, CONF_LOW, "FEDSIGNAL"},
+  {{0x00, 0x50, 0xC2, 0xE8, 0x20}, 36, FAM_WIFI, CONF_LOW, "XPLORE"},
+  {{0xA4, 0xDA, 0x22, 0x20, 0x00}, 28, FAM_WYZE, CONF_MED, "WYZE"},
+  {{0x34, 0x46, 0x63, 0x20, 0x00}, 28, FAM_CAM, CONF_MED, "AMCREST"},
+  {{0x7C, 0x70, 0xBC, 0x50, 0x00}, 28, FAM_CAM, CONF_MED, "CANARY"},
+  {{0x70, 0xB3, 0xD5, 0xEB, 0x20}, 36, FAM_GUNSHOT, CONF_MED, "SDS"},
+  {{0x64, 0x33, 0xB5, 0x40, 0x00}, 28, FAM_CAM, CONF_MED, "EAGLEEYE"},
+  {{0x18, 0x74, 0xE2, 0xB0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0x74, 0x33, 0x36, 0xA0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0xA0, 0x24, 0x90, 0xA0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0x4C, 0x81, 0xBE, 0x90, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0xCC, 0xE7, 0xDE, 0x00, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0x0C, 0x0E, 0xC1, 0x40, 0x00}, 28, FAM_CAM, CONF_MED, "SWANN"},
+  {{0x0C, 0xCC, 0x47, 0x00, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0xB0, 0xC5, 0xCA, 0x30, 0x00}, 28, FAM_CAM, CONF_MED, "ABODE"},
+  {{0x9C, 0xE5, 0x49, 0x30, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0x5C, 0x5C, 0x75, 0xD0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0x2C, 0x69, 0x1D, 0x20, 0x00}, 28, FAM_CAM, CONF_MED, "ABODE"},
+  {{0x34, 0xC8, 0xD6, 0xA0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0x4C, 0x6E, 0x44, 0xE0, 0x00}, 28, FAM_CAM, CONF_MED, "JOOAN"},
+  {{0x70, 0xB3, 0xD5, 0xC4, 0xB0}, 36, FAM_EUFY, CONF_LOW, "EUFY"},
+  {{0x8C, 0x1F, 0x64, 0xB1, 0x30}, 36, FAM_CAM, CONF_MED, "ABODE"},
+  {{0x70, 0xB3, 0xD5, 0x1C, 0x50}, 36, FAM_FLOCK, CONF_LOW, "ELSAG"},
+  {{0x38, 0x73, 0xEA, 0x00, 0x00}, 28, FAM_BODYCAM, CONF_MED, "L3-MOBILEVISION"},
+  // + 8 Nov 2026 extras: IEEE registry (oui-data 2.1.55), valleytechsolutions/Dragon-Detector, colonelpanichacks/flock-you, justcallmekoko/ESP32Marauder (all MIT; identifiers only)
   {{0xDE, 0xAD, 0xBE, 0xEF, 0xD0}, 36, FAM_WIFI, CONF_HIGH, "PWNAGOTCHI"},
+  // ---- Beta 2.7: longer IEEE blocks (28 bit) of drone makers and a tactical-radio maker ----
   {{0xEC, 0x5B, 0xCD, 0xE0, 0x00}, 28, FAM_DRONE, CONF_MED, "AUTEL"},
   {{0x18, 0xD7, 0x93, 0x60, 0x00}, 28, FAM_DRONE, CONF_MED, "AUTEL"},
   {{0xE0, 0xB6, 0xF5, 0x80, 0x00}, 28, FAM_DRONE, CONF_MED, "YUNEEC"},
   {{0x98, 0xAA, 0xFC, 0x70, 0x00}, 28, FAM_DRONE, CONF_MED, "HUBSAN"},
   {{0x6C, 0xDF, 0xFB, 0xE0, 0x00}, 28, FAM_DRONE, CONF_MED, "FIMI"},
   {{0xC4, 0x7C, 0x8D, 0xA0, 0x00}, 28, FAM_WIFI, CONF_LOW, "SILVUS"},
-{{0, 0, 0, 0, 0}, 0, FAM_UNKNOWN, CONF_LOW, ""},
+  // IEEE registry (oui-data 2.1.83)
+  {{0x8C, 0x1F, 0x64, 0xA7, 0x80}, 36, FAM_POLICE, CONF_LOW, "TAIT"},
+  {{0x70, 0xB3, 0xD5, 0x98, 0x30}, 36, FAM_POLICE, CONF_LOW, "HAVIS"},
+  {{0,0,0,0,0}, 0, FAM_UNKNOWN, CONF_LOW, ""},
 };
 static const int WIFI_OUIX_N = sizeof(WIFI_OUIX) / sizeof(WIFI_OUIX[0]) - 1;
 static const SigOUIX BLE_OUIX[] = {
-    {{0x08, 0x3C, 0x03, 0x00, 0x00}, 28, FAM_BT, CONF_LOW, "FEDSIGNAL"},
+    {{0x08, 0x3C, 0x03, 0x00, 0x00}, 28, FAM_POLICE, CONF_LOW, "FEDSIGNAL"},
     {{0x00, 0x50, 0xC2, 0xE8, 0x20}, 36, FAM_BT, CONF_LOW, "XPLORE"},
     {{0x70, 0xB3, 0xD5, 0xEB, 0x20}, 36, FAM_GUNSHOT, CONF_MED, "SDS"},
+    {{0x8C, 0x1F, 0x64, 0xA7, 0x80}, 36, FAM_POLICE, CONF_LOW, "TAIT"},
     {{0, 0, 0, 0, 0}, 0, FAM_UNKNOWN, CONF_LOW, ""},
 };
 static const int BLE_OUIX_N = sizeof(BLE_OUIX) / sizeof(BLE_OUIX[0]) - 1;
@@ -2108,14 +2337,15 @@ static const SigPat SSID_PAT[] = {
   {"^P2P[-_ ]?[0-9A-Za-z]{4,}$",FAM_CAM,CONF_LOW,"CAMHINT"},
   {"^PD[- _]?[A-Z]{2,4}$",FAM_WIFI,CONF_LOW,"LE NETWORK"},
   {"^SO[- _]?[A-Z]{2,4}$",FAM_WIFI,CONF_LOW,"LE NETWORK"},
-  // 2026-11-28 update: added after IEEE registry / maker-manual check (see CHANGELOG)
-  {"^MV[0-9]{6,}",FAM_CAM,CONF_LOW,"CAMHINT"},
+  // + 8 Nov 2026 extras: IEEE registry (oui-data 2.1.55), valleytechsolutions/Dragon-Detector, colonelpanichacks/flock-you, justcallmekoko/ESP32Marauder (all MIT; identifiers only)
   {"pwnagotchi",FAM_WIFI,CONF_MED,"PWNAGOTCHI"},
   {"^pineapple",FAM_WIFI,CONF_MED,"PINEAPPLE"},
   {"^hak5",FAM_WIFI,CONF_MED,"PINEAPPLE"},
   {"^pwned$",FAM_WIFI,CONF_LOW,"DEAUTHER"},
   {"nyanbox",FAM_WIFI,CONF_LOW,"NYANBOX"},
   {"halehound",FAM_WIFI,CONF_LOW,"HALEHOUND"},
+  // 2026-11-28 update: added after IEEE registry / maker-manual check (see CHANGELOG)
+  {"^MV[0-9]{6,}",FAM_CAM,CONF_LOW,"CAMHINT"},
   {"^VIOFO[-_]",FAM_CAM,CONF_MED,"VIOFO"},
   {"^BlackVue",FAM_CAM,CONF_MED,"BLACKVUE"},
   {"^70mai[-_ ]",FAM_CAM,CONF_MED,"70MAI"},
@@ -2139,17 +2369,17 @@ static const int SSID_PAT_N = sizeof(SSID_PAT) / sizeof(SSID_PAT[0]) - 1;
 // clang-format off
 static const SigPat BLE_PAT[] = {
   {"^[0-9]{10}$",FAM_FLOCK,CONF_LOW,"FS-BATT"},
-  {"^XL200-[0-9A-Z]+$",FAM_BT,CONF_LOW,"L3HARRIS"},
-  {"^APX[- ]?[0-9]{3,4}",FAM_BT,CONF_LOW,"MOTOROLA"},
-  {"^TAIT-[0-9A-Z]+$",FAM_BT,CONF_LOW,"TAIT"},
-  {"^Feniex 4200$",FAM_BT,CONF_HIGH,"FENIEX"},
-  {"^ConfigureIT",FAM_BT,CONF_LOW,"SOUNDOFF"},
-  {"^ECTBM",FAM_BT,CONF_LOW,"SOUNDOFF"},
-  {"^SOS-",FAM_BT,CONF_LOW,"SOUNDOFF"},
-  {"^SL\\+",FAM_BT,CONF_LOW,"WHELEN"},
-  {"^ScanLock",FAM_BT,CONF_LOW,"WHELEN"},
-  {"^PROGRAM2",FAM_BT,CONF_LOW,"WHELEN"},
-  // 2026-11-28 update: added after IEEE registry / maker-manual check (see CHANGELOG)
+  {"^XL200-[0-9A-Z]+$",FAM_POLICE,CONF_LOW,"L3HARRIS"},
+  {"^APX[- ]?[0-9]{3,4}",FAM_POLICE,CONF_LOW,"MOTOROLA"},
+  {"^TAIT-[0-9A-Z]+$",FAM_POLICE,CONF_LOW,"TAIT"},
+  {"^Feniex 4200$",FAM_POLICE,CONF_HIGH,"FENIEX"},
+  {"^ConfigureIT",FAM_POLICE,CONF_LOW,"SOUNDOFF"},
+  {"^ECTBM",FAM_POLICE,CONF_LOW,"SOUNDOFF"},
+  {"^SOS-",FAM_POLICE,CONF_LOW,"SOUNDOFF"},
+  {"^SL\\+",FAM_POLICE,CONF_LOW,"WHELEN"},
+  {"^ScanLock",FAM_POLICE,CONF_LOW,"WHELEN"},
+  {"^PROGRAM2",FAM_POLICE,CONF_LOW,"WHELEN"},
+  // + 8 Nov 2026 extras: IEEE registry (oui-data 2.1.55), valleytechsolutions/Dragon-Detector, colonelpanichacks/flock-you, justcallmekoko/ESP32Marauder (all MIT; identifiers only)
   {"pwnagotchi",FAM_BT,CONF_MED,"PWNAGOTCHI"},
   {"pineapple",FAM_BT,CONF_LOW,"PINEAPPLE"},
   {"hak5",FAM_BT,CONF_LOW,"PINEAPPLE"},
@@ -2160,9 +2390,9 @@ static const SigPat BLE_PAT[] = {
   // 2026-11-28 update: added after IEEE registry / maker-manual check (see CHANGELOG)
   {"^PLAUD",FAM_BT,CONF_LOW,"PLAUD"},
   {"NotePin",FAM_BT,CONF_LOW,"PLAUD"},
-  {"", FAM_UNKNOWN, CONF_LOW, ""},
   {"^WardriveESP",FAM_BT,CONF_LOW,"WARDRIVE"},
   {"^iosESP",FAM_BT,CONF_LOW,"WARDRIVE"},
+  {"", FAM_UNKNOWN, CONF_LOW, ""},  // end marker moved to the end (it sat above the Wardrive rows and matched every named device)
 };
 // clang-format on
 static const int BLE_PAT_N = sizeof(BLE_PAT) / sizeof(BLE_PAT[0]) - 1;
@@ -2276,6 +2506,7 @@ static uint16_t famColor(Family f) {
       return CAT_COL[CAT_ALPR];
     case FAM_AXON:
     case FAM_BODYCAM:
+    case FAM_POLICE:
       return CAT_COL[CAT_AXON];
     case FAM_GLASS:
       return CAT_COL[CAT_GLASS];
@@ -2316,12 +2547,13 @@ static int armedCount() {
       n++;
   return n;
 }
+static bool sweepLearn = false, sweepCompare = false;
 static void syncArmed() {
   uint16_t m = 0;
   for (int i = 0; i < CAT_N; i++)
     if (catOn[i])
       m |= (1 << i);
-  armedMask = m;
+  armedMask = m | ((sweepLearn || sweepCompare) ? (uint16_t)((1 << CAT_WIFI) | (1 << CAT_BT)) : (uint16_t)0);
   for (int i = 0; i < CAT_N; i++)
     if (!catOn[i])
       catSeen[i] = false;
@@ -2333,6 +2565,7 @@ static bool famWanted(Family f) {
       return catOn[CAT_ALPR];
     case FAM_AXON:
     case FAM_BODYCAM:
+    case FAM_POLICE:
       return catOn[CAT_AXON];
     case FAM_GLASS:
       return catOn[CAT_GLASS];
@@ -2361,7 +2594,7 @@ static bool famInCat(Family f, int cat) {
     case CAT_ALPR:
       return f == FAM_FLOCK || f == FAM_GUNSHOT;
     case CAT_AXON:
-      return f == FAM_AXON || f == FAM_BODYCAM;
+      return f == FAM_AXON || f == FAM_BODYCAM || f == FAM_POLICE;
     case CAT_CAM:
       return f == FAM_RING || f == FAM_WYZE || f == FAM_TAPO || f == FAM_REOLINK || f == FAM_EUFY || f == FAM_NEST ||
              f == FAM_CAM;
@@ -2668,6 +2901,10 @@ static void skimNote(int idx) {
 static bool skimPresent() {
   return skimSeenAt && (int32_t)(millis() - skimSeenAt) < 180000;
 }
+static bool rogueWatch = true;  // SETUP > Rogue Wi-Fi alert
+static bool rogueMethod(const char* m) {
+  return m && (!strcmp(m, "DEAUTH") || !strcmp(m, "TWIN") || !strcmp(m, "KARMA"));
+}
 static void upsert(const uint8_t* mac, Family fam, Conf conf, Radio radio, int8_t rssi, uint8_t ch, const char* label,
                    const char* method, const RidInfo* rid = nullptr) {
   if (!mac)
@@ -2680,7 +2917,9 @@ static void upsert(const uint8_t* mac, Family fam, Conf conf, Radio radio, int8_
     return;
   // a possible skimmer is recorded whichever groups are armed
   bool skimTag = skimWatch && method && strcmp(method, "SKIMMER") == 0;
-  if (!famWanted(fam) && !skimTag)
+  // a rogue Wi-Fi sign is recorded whichever groups are armed
+  bool rogueTag = rogueWatch && rogueMethod(method);
+  if (!famWanted(fam) && !(hunting && macEq(mac, huntMac)) && !skimTag && !rogueTag)
     return;
   // PAUSE freezes the list (tracking keeps updating its target)
   if (!scanning && !hunting)
@@ -2723,6 +2962,18 @@ static void upsert(const uint8_t* mac, Family fam, Conf conf, Radio radio, int8_
     newborn = true;
   } else {
     bumpConf(contacts[idx], conf);
+    // an access point already in the list is now behaving badly: mark it
+    if (rogueTag && strcmp(contacts[idx].method, method)) {
+      strncpy(contacts[idx].method, method, 15);
+      contacts[idx].method[15] = 0;
+      strncpy(contacts[idx].label, method, 19);
+      contacts[idx].label[19] = 0;
+      if (label && label[0]) {
+        strncpy(contacts[idx].nick, label, 23);
+        contacts[idx].nick[23] = 0;
+      }
+      newborn = true;
+    }
     if (fam != FAM_UNKNOWN && contacts[idx].fam == FAM_UNKNOWN)
       contacts[idx].fam = fam;
     if (fam == FAM_TAG && contacts[idx].fam == FAM_BT)
@@ -2749,11 +3000,13 @@ static void upsert(const uint8_t* mac, Family fam, Conf conf, Radio radio, int8_
       r.lon = rid->lon;
       r.alt = rid->alt;
       r.spd10 = rid->spd10;
+      r.hdg = rid->hdg;
       r.flags |= 2;
     }
     if (rid->flags & 4) {
       r.opLat = rid->opLat;
       r.opLon = rid->opLon;
+      r.opAlt = rid->opAlt;
       r.flags |= 4;
     }
   }
@@ -2777,7 +3030,7 @@ static void upsert(const uint8_t* mac, Family fam, Conf conf, Radio radio, int8_
       noteFind(contacts[idx]);  // session statistics + timeline
     // find alert: default = only the FIRST find of each armed group
     if (newborn && alertMode) {
-      bool fire = (alertMode == 2);
+      bool fire = (alertMode == 2) || rogueTag;
       for (int k = 0; k < CAT_N; k++)
         if (catOn[k] && famInCat(fam, k) && !catSeen[k]) {
           catSeen[k] = true;
@@ -2816,15 +3069,19 @@ static void panelSleep(bool off) {
 // last fix, kept as plain numbers for the radio callbacks
 static bool gpsHave = false;
 static int32_t gpsLat = 0, gpsLon = 0;
+static uint32_t epochFromCivil(int y, unsigned m, unsigned d, unsigned hh, unsigned mm, unsigned ss);
+static void civilFromEpoch(uint32_t t, int* y, unsigned* m, unsigned* d, unsigned* hh, unsigned* mm, unsigned* ss);
+#include "Extras_Gps.h"
 static void serviceGps() {
   while (GPS.available())
-    gps.encode(GPS.read());
+    gpsFeed((char)GPS.read());
   gpsOn = gps.location.isValid() && gps.location.age() < 3000;
   gpsHave = gpsOn;
   if (gpsOn) {
     gpsLat = (int32_t)(gps.location.lat() * 1e6);
     gpsLon = (int32_t)(gps.location.lng() * 1e6);
   }
+  gpsTick(millis());
 }
 // bytes used / total on whichever storage the logs go to
 static bool fsSpace(uint64_t* used, uint64_t* total) {
@@ -2850,7 +3107,7 @@ static bool ensureLogFile(bool hunt) {
   if (!f)
     return false;
   f.println(hunt ? "name,mac,ema,rssi,lat,lon"
-                 : "time,name,mac,family,radio,method,rssi,ch,lat,lon,sats,rid_lat,rid_lon,rid_alt");
+                 : "time,name,mac,family,radio,method,rssi,ch,lat,lon,sats,rid_lat,rid_lon,rid_alt,gps_alt_m,gps_hdop,gps_fix,gps_utc");
   f.close();
   made = true;
   return true;
@@ -2887,16 +3144,17 @@ static void logContact(const Contact& c) {
   macStr(c.mac, mac);
   const char* nm = (c.nick[0]) ? c.nick : famName(c.fam);
   const char* rd = c.radio == RAD_BLE ? "BLE" : (c.radio == RAD_ZB ? "ZB" : "WIFI");
-  char line[256], rid[48] = ",,";
+  char line[340], rid[48] = ",,", gx[64];
+  gpsExtraCols(gx, sizeof(gx));
   if (c.rid.flags & 2)
     snprintf(rid, sizeof(rid), "%.6f,%.6f,%d", c.rid.lat / 1e7, c.rid.lon / 1e7, (int)c.rid.alt);
   if (gps.location.isValid())
-    snprintf(line, sizeof(line), "%s,%s,%s,%s,%s,%s,%d,%u,%.6f,%.6f,%u,%s\n", timeStr(), nm, mac, famName(c.fam), rd,
+    snprintf(line, sizeof(line), "%s,%s,%s,%s,%s,%s,%d,%u,%.6f,%.6f,%u,%s%s\n", timeStr(), nm, mac, famName(c.fam), rd,
              c.method, (int)c.rssi, c.ch, gps.location.lat(), gps.location.lng(), (unsigned)gps.satellites.value(),
-             rid);
+             rid, gx);
   else
-    snprintf(line, sizeof(line), "%s,%s,%s,%s,%s,%s,%d,%u,,,%u,%s\n", timeStr(), nm, mac, famName(c.fam), rd, c.method,
-             (int)c.rssi, c.ch, (unsigned)gps.satellites.value(), rid);
+    snprintf(line, sizeof(line), "%s,%s,%s,%s,%s,%s,%d,%u,,,%u,%s%s\n", timeStr(), nm, mac, famName(c.fam), rd, c.method,
+             (int)c.rssi, c.ch, (unsigned)gps.satellites.value(), rid, gx);
   f.print(line);
   f.close();
   logCount++;
@@ -7521,11 +7779,11 @@ static bool btClassify(const uint8_t* pl, int pn, const uint8_t* md, int mn, uin
 }
 // the extra type tags that replace the plain "BT" / "WIFI" label in lists
 static bool btKindTag(const char* m) {
-  static const char* const K[] = {"IBEACON", "EDDYSTONE", "ALTBEACON", "FASTPAIR",
-                                  "MESH",    "LIGHT",     "WEARABLE",  "SKIMMER", "FLIPPER"};
+  static const char* const K[] = {"IBEACON",  "EDDYSTONE", "ALTBEACON", "FASTPAIR", "MESH",  "LIGHT",
+                                  "WEARABLE", "SKIMMER",   "DEAUTH",    "TWIN",     "KARMA", "PROBE", "FLIPPER"};
   if (!m)
     return false;
-  for (int i = 0; i < 9; i++)
+  for (int i = 0; i < 13; i++)
     if (strcmp(m, K[i]) == 0)
       return true;
   return false;
@@ -7569,6 +7827,344 @@ static bool wifiLightSsid(const char* s) {
       return true;
   return false;
 }
+// ---- Rogue Wi-Fi checks (only the sniffer touches these tables) ------------
+//   DEAUTH  one transmitter sending 15+ deauthentication / disassociation frames within a second (a de-auth attack)
+//   TWIN    a network name heard on an open access point and also on a password-protected one from a different maker (evil twin)
+//   KARMA   one transmitter answering probes for 5+ different network names within 30 s (it says yes to every name)
+struct RogRate {
+  uint8_t used;
+  uint8_t mac[6];
+  uint8_t dn, kn;
+  uint32_t dt0, kt0;
+  uint32_t kh[6];
+};
+static RogRate rogRate[4];
+static uint8_t rogRateW = 0;
+struct RogAp {
+  uint32_t h;
+  uint8_t mac[6];
+  uint8_t open;
+};
+static RogAp rogAp[24];
+static uint8_t rogApN = 0, rogApW = 0;
+static uint32_t rogHash(const char* s) {
+  uint32_t h = 2166136261u;
+  for (; *s; s++) {
+    h ^= (uint8_t)*s;
+    h *= 16777619u;
+  }
+  return h;
+}
+static int rogRec(const uint8_t* mac) {
+  for (int i = 0; i < 4; i++)
+    if (rogRate[i].used && macEq(rogRate[i].mac, mac))
+      return i;
+  int k = rogRateW;
+  rogRateW = (rogRateW + 1) & 3;
+  memset(&rogRate[k], 0, sizeof(RogRate));
+  rogRate[k].used = 1;
+  memcpy(rogRate[k].mac, mac, 6);
+  return k;
+}
+static void rogDeauth(const uint8_t* src, int8_t rssi, uint8_t ch) {
+  if ((src[0] & 0x01))
+    return;
+  uint32_t now = millis();
+  RogRate* r = &rogRate[rogRec(src)];
+  if (now - r->dt0 > 1000) {
+    r->dt0 = now;
+    r->dn = 0;
+  }
+  if (r->dn < 255)
+    r->dn++;
+  if (r->dn >= 15)
+    upsert(src, FAM_WIFI, CONF_MED, RAD_WIFI, rssi, ch, "Deauth flood", "DEAUTH");
+}
+static void rogProbeResp(const uint8_t* src, const char* ssid, int8_t rssi, uint8_t ch) {
+  if ((src[0] & 0x01))
+    return;
+  uint32_t now = millis();
+  RogRate* r = &rogRate[rogRec(src)];
+  if (now - r->kt0 > 30000) {
+    r->kt0 = now;
+    r->kn = 0;
+  }
+  uint32_t h = rogHash(ssid);
+  for (int i = 0; i < r->kn; i++)
+    if (r->kh[i] == h)
+      return;
+  if (r->kn < 6)
+    r->kh[r->kn++] = h;
+  if (r->kn >= 5)
+    upsert(src, FAM_WIFI, CONF_MED, RAD_WIFI, rssi, ch, "Answers any name", "KARMA");
+}
+// virtual access points differ only in the 'locally administered' bit
+static bool rogSameMaker(const uint8_t* a, const uint8_t* b) {
+  return (a[0] & 0xFD) == (b[0] & 0xFD) && a[1] == b[1] && a[2] == b[2];
+}
+static void rogBeacon(const uint8_t* bssid, const char* ssid, bool open, int8_t rssi, uint8_t ch) {
+  if (!ssid[0] || (bssid[0] & 0x01))
+    return;
+  uint32_t h = rogHash(ssid);
+  bool known = false;
+  for (int i = 0; i < rogApN; i++)
+    if (rogAp[i].h == h && macEq(rogAp[i].mac, bssid)) {
+      rogAp[i].open = open;
+      known = true;
+    }
+  if (!known) {
+    int k = rogApN < 24 ? rogApN++ : (rogApW = (uint8_t)((rogApW + 1) % 24));
+    rogAp[k].h = h;
+    memcpy(rogAp[k].mac, bssid, 6);
+    rogAp[k].open = open;
+  }
+  if (!open)
+    return;
+  for (int i = 0; i < rogApN; i++)
+    if (rogAp[i].h == h && !rogAp[i].open && !macEq(rogAp[i].mac, bssid) && !rogSameMaker(rogAp[i].mac, bssid)) {
+      upsert(bssid, FAM_WIFI, CONF_MED, RAD_WIFI, rssi, ch, ssid, "TWIN");
+      return;
+    }
+}
+// ---- SWEEP: walk-through marks and baseline-then-compare ----
+#define SW_ZONES 12  // rooms in a walkthrough
+#define SW_ROWS 20   // finds followed room by room
+#define SW_NEW 16    // new devices listed
+// baseline table (a power of two); it stops taking devices at 70% full
+#define BL_SLOTS 512
+static uint32_t* blTab = nullptr;  // taken when a baseline is learned or loaded
+static uint16_t blCount = 0;
+static bool blLoaded = false, blFull = false;
+static uint32_t blLearnStart = 0;
+static uint8_t blLearnMin = 5;  // minutes
+static char blStamp[16] = "";   // when the baseline was learned
+struct SwNew {
+  uint8_t mac[6];
+  uint8_t radio;
+  int8_t best;
+  uint16_t hits;
+  uint32_t firstMs, lastMs;
+  char name[18];
+  int8_t zpk[SW_ZONES];
+};
+static SwNew swNew[SW_NEW];
+static int swNewN = 0;
+struct SwZone {
+  uint8_t mac[6];
+  int8_t pk[SW_ZONES];
+};
+static SwZone swZone[SW_ROWS];
+static int swZoneN = 0;
+static bool swRec = false;
+static uint8_t swRoom = 0;
+static uint32_t swRecStart = 0;
+// new devices weaker than this are not listed
+static int8_t swMinSig = -78;
+static uint8_t swView = 0;  // 0 = finds by room, 1 = new devices
+static void sweepService(uint32_t now);
+static uint32_t swHash(const uint8_t* mac, uint8_t radio) {
+  uint32_t h = 2166136261u ^ radio;
+  for (int i = 0; i < 6; i++) {
+    h ^= mac[i];
+    h *= 16777619u;
+  }
+  return h ? h : 1;
+}
+static bool blReady() {
+  if (!blTab)
+    blTab = (uint32_t*)calloc(BL_SLOTS, sizeof(uint32_t));
+  return blTab != nullptr;
+}
+static bool blHas(uint32_t h) {
+  if (!blTab)
+    return false;
+  uint32_t i = h & (BL_SLOTS - 1);
+  for (int n = 0; n < BL_SLOTS; n++, i = (i + 1) & (BL_SLOTS - 1)) {
+    if (blTab[i] == h)
+      return true;
+    if (!blTab[i])
+      return false;
+  }
+  return false;
+}
+static bool blAdd(uint32_t h) {  // true if it was new
+  if (!blTab)
+    return false;
+  if (blCount >= (BL_SLOTS * 7) / 10) {
+    blFull = true;
+    return false;
+  }
+  uint32_t i = h & (BL_SLOTS - 1);
+  for (int n = 0; n < BL_SLOTS; n++, i = (i + 1) & (BL_SLOTS - 1)) {
+    if (blTab[i] == h)
+      return false;
+    if (!blTab[i]) {
+      blTab[i] = h;
+      blCount++;
+      return true;
+    }
+  }
+  return false;
+}
+// a public or static random address stays the same; a private one changes every few minutes
+static bool swBleStable(uint8_t type, const uint8_t* mac) {
+  return type == 0 || (type == 1 && (mac[0] & 0xC0) == 0xC0);
+}
+// (mux held) a device that is not in the baseline
+static void swNote(const uint8_t* mac, uint8_t radio, int8_t rssi, const char* name) {
+  uint32_t now = millis();
+  int k = -1;
+  for (int i = 0; i < swNewN; i++)
+    if (swNew[i].radio == radio && memcmp(swNew[i].mac, mac, 6) == 0) {
+      k = i;
+      break;
+    }
+  if (k < 0) {
+    if (swNewN < SW_NEW)
+      k = swNewN++;
+    else {
+      int w = 0;
+      for (int i = 1; i < SW_NEW; i++)
+        if (swNew[i].best < swNew[w].best)
+          w = i;
+      if (rssi <= swNew[w].best)
+        return;
+      k = w;
+    }
+    memset(&swNew[k], 0, sizeof(SwNew));
+    memcpy(swNew[k].mac, mac, 6);
+    swNew[k].radio = radio;
+    swNew[k].best = rssi;
+    swNew[k].firstMs = now;
+    for (int q = 0; q < SW_ZONES; q++)
+      swNew[k].zpk[q] = -127;
+  }
+  SwNew& d = swNew[k];
+  d.hits++;
+  d.lastMs = now;
+  if (rssi > d.best)
+    d.best = rssi;
+  if (!d.name[0] && name && name[0]) {
+    strncpy(d.name, name, sizeof(d.name) - 1);
+    d.name[sizeof(d.name) - 1] = 0;
+  }
+  if (swRec && rssi > d.zpk[swRoom])
+    d.zpk[swRoom] = rssi;
+}
+// called from the Wi-Fi and Bluetooth callbacks for EVERY device heard (only while learning or comparing)
+static void sweepSeen(const uint8_t* mac, uint8_t radio, int8_t rssi, const char* name, bool stable) {
+  if (!(sweepLearn || sweepCompare))
+    return;
+  // bit 0: multicast / broadcast; bit 1: a random (locally administered) address, which can never be recognised again
+  if (radio == RAD_WIFI) {
+    if (mac[0] & 3)
+      return;
+  }
+  // (these bits mean nothing for Bluetooth: a private address is told apart by its type)
+  else if (!stable)
+    return;
+  uint32_t h = swHash(mac, radio);
+  if (sweepLearn) {
+    portENTER_CRITICAL(&mux);
+    blAdd(h);
+    portEXIT_CRITICAL(&mux);
+    return;
+  }
+  if (!blLoaded || blHas(h) || rssi < swMinSig - 12 || isIgnored(mac))
+    return;
+  portENTER_CRITICAL(&mux);
+  swNote(mac, radio, rssi, name);
+  portEXIT_CRITICAL(&mux);
+}
+// ---- More Wi-Fi and Bluetooth checks ----
+// a device sending probe requests is recognised by their shape, even when its address changes
+static uint32_t ieFingerprint(const uint8_t* ie, int n) {
+  uint32_t h = 2166136261u;
+  int k = 0;
+  for (int i = 0; i + 2 <= n;) {
+    uint8_t id = ie[i], l = ie[i + 1];
+    if (i + 2 + l > n)
+      break;
+    if (id != 0 && id != 3) {
+      h ^= id;
+      h *= 16777619u;
+      h ^= l;
+      h *= 16777619u;
+      k++;
+      if (id == 221 && l >= 4)
+        for (int j = 0; j < 4; j++) {
+          h ^= ie[i + 2 + j];
+          h *= 16777619u;
+        }
+    }
+    i += 2 + l;
+  }
+  return k >= 2 ? h : 0;
+}
+static void ieNote(const uint8_t* mac, uint32_t fp) {
+  portENTER_CRITICAL(&mux);
+  int i = findContact(mac);
+  if (i >= 0 && !strstr(contacts[i].nick, "IE-fp")) {
+    size_t L = strlen(contacts[i].nick);
+    if (!L)
+      snprintf(contacts[i].nick, sizeof(contacts[i].nick), "IE-fp %08X", (unsigned)fp);
+    else if (L + 15 < sizeof(contacts[i].nick))
+      snprintf(contacts[i].nick + L, sizeof(contacts[i].nick) - L, " IE-fp %08X", (unsigned)fp);
+  }
+  portEXIT_CRITICAL(&mux);
+}
+// drone Remote ID sent as a Wi-Fi Aware (NAN) action frame
+static const uint8_t NAN_DST[6] = {0x51, 0x6F, 0x9A, 0x01, 0x00, 0x00};
+static void nanRid(const uint8_t* p, int len, const uint8_t* src, int8_t rssi, uint8_t ch) {
+  if (src[0] & 0x01)
+    return;
+  int end = len - 4;
+  for (int i = 24; i + 28 <= end; i++) {
+    if ((p[i] >> 4) == 0xF && (p[i] & 0x0F) <= 2 && p[i + 1] == 25 && p[i + 2] >= 1 && p[i + 2] <= 9) {
+      RidInfo rid;
+      memset(&rid, 0, sizeof rid);
+      if (ridDecode(p + i, end - i, &rid) && rid.flags) {
+        upsert(src, FAM_DRONE, CONF_HIGH, RAD_WIFI, rssi, (uint8_t)(ch >= 36 ? ch : (ch | 0x80)),
+               rid.id[0] ? rid.id : "RemoteID", "RID", &rid);
+        return;
+      }
+    }
+  }
+}
+// 10 new addresses with the same advert shape within 3 s: a Bluetooth spammer, shown as one entry
+#define BLE_SPAM_N 10
+static uint32_t spamWin[3] = {0, 0, 0}, spamHot[3] = {0, 0, 0};
+static uint32_t spamSeen[3][16];
+static uint8_t spamCnt[3];
+static bool bleSpamNote(int cls, const uint8_t* mac, int8_t rssi) {
+  static const char* const NM[3] = {"BLE SPAM (Apple)", "BLE SPAM (Fast Pair)", "BLE SPAM (Swift Pair)"};
+  uint32_t now = millis();
+  if ((int32_t)(now - spamWin[cls]) > 3000) {
+    spamWin[cls] = now;
+    spamCnt[cls] = 0;
+  }
+  uint32_t h = 2166136261u;
+  for (int k = 0; k < 6; k++) {
+    h ^= mac[k];
+    h *= 16777619u;
+  }
+  bool seen = false;
+  for (int k = 0; k < spamCnt[cls]; k++)
+    if (spamSeen[cls][k] == h) {
+      seen = true;
+      break;
+    }
+  if (!seen && spamCnt[cls] < 16) {
+    spamSeen[cls][spamCnt[cls]++] = h;
+    if (spamCnt[cls] == BLE_SPAM_N) {
+      spamHot[cls] = now + 8000;
+      uint8_t m[6] = {0x02, 0xB5, 0x50, (uint8_t)(0x41 + cls), 0, 0};
+      upsert(m, FAM_BT, CONF_MED, RAD_BLE, rssi, 0, NM[cls], "BLESPAM");
+    }
+  }
+  return (int32_t)(spamHot[cls] - now) > 0 && spamCnt[cls] >= BLE_SPAM_N;
+}
+#include "Extras_Radio.h"
 static void IRAM_ATTR sniffCb(void* buf, wifi_promiscuous_pkt_type_t type) {
   if (type != WIFI_PKT_MGMT && type != WIFI_PKT_DATA)
     return;
@@ -7586,6 +8182,7 @@ static void IRAM_ATTR sniffCb(void* buf, wifi_promiscuous_pkt_type_t type) {
   const uint8_t* a2 = p + 10;
   int8_t rssi = pkt->rx_ctrl.rssi;
   uint8_t ch = pkt->rx_ctrl.channel;
+  xWifiFrame(pkt, p, len, rssi, ch);
   char ssid[33] = {0};
   bool wild = false;
   if (ftype == 0x40 && len >= 26) {
@@ -7604,6 +8201,8 @@ static void IRAM_ATTR sniffCb(void* buf, wifi_promiscuous_pkt_type_t type) {
     }
   }
   // a beacon / probe response states the channel the network REALLY uses (DS Parameter Set);
+  if (sweepLearn || sweepCompare)
+    sweepSeen(a2, RAD_WIFI, rssi, ssid, true);
   uint8_t chTrust = 0;
   // the radio's own channel is only where we happened to be listening: a strong network is also heard 1-2 channels away
   if ((ftype == 0x80 || ftype == 0x50) && len >= 44) {
@@ -7662,14 +8261,20 @@ static void IRAM_ATTR sniffCb(void* buf, wifi_promiscuous_pkt_type_t type) {
       conf = CONF_LOW;
       hit = true;
       tag = wifiLightSsid(ssid) ? "LIGHT" : "AP";
+      // a device with a fixed address asking for a named network
+    } else if (!hit && catOn[CAT_WIFI] && ssid[0] && ftype == 0x40 && !(mac[0] & 0x02)) {
+      fam = FAM_WIFI;
+      conf = CONF_LOW;
+      hit = true;
+      tag = "PROBE";
     }
     if (!hit)
       return;
-    if (localAdmin(mac) && fam != FAM_FLOCK && fam != FAM_GUNSHOT && fam != FAM_AXON && fam != FAM_BODYCAM && fam != FAM_GLASS && fam != FAM_DRONE &&
+    if (localAdmin(mac) && fam != FAM_FLOCK && fam != FAM_GUNSHOT && fam != FAM_AXON && fam != FAM_BODYCAM && fam != FAM_POLICE && fam != FAM_GLASS && fam != FAM_DRONE &&
         fam != FAM_WIFI)
       return;
     upsert(mac, fam, conf, RAD_WIFI, rssi, (mac == a2 && chTrust) ? chTrust : ch, ssid[0] ? ssid : tag,
-           (fam == FAM_WIFI && wifiLightSsid(ssid)) ? "LIGHT" : how);
+           !strcmp(tag, "PROBE") ? "PROBE" : ((fam == FAM_WIFI && wifiLightSsid(ssid)) ? "LIGHT" : how));
   };
   // Remote ID over Wi-Fi: vendor element FA-0B-BC type 0x0D in a beacon
   if (ftype == 0x80 && len >= 44) {
@@ -7689,7 +8294,33 @@ static void IRAM_ATTR sniffCb(void* buf, wifi_promiscuous_pkt_type_t type) {
       i += 2 + l;
     }
   }
+  if (rogueWatch) {
+    uint8_t rch = chTrust ? chTrust : ch;
+    if (ftype == 0xC0 || ftype == 0xA0)
+      rogDeauth(a2, rssi, ch);
+    else if (ftype == 0x50 && ssid[0])
+      rogProbeResp(a2, ssid, rssi, rch);
+    else if (ftype == 0x80 && ssid[0] && len >= 36)
+      rogBeacon(a2, ssid, !(p[34] & 0x10), rssi, rch);
+  }
+  // Remote ID sent as a Wi-Fi Aware action frame
+  if (ftype == 0xD0 && len >= 40 && memcmp(a1, NAN_DST, 6) == 0) {
+    nanRid(p, len, a2, rssi, ch);
+    return;
+  }
   consider(a2, wild ? "WILDPROBE" : ((ftype == 0x80 || ftype == 0x50) ? "AP" : "TX"));
+
+  // device fingerprint: the shape of the probe request is the same for a given device type
+  if (ftype == 0x40 && len >= 30 && !(a2[0] & 0x01)) {
+    uint32_t fp = ieFingerprint(p + 24, len - 4 - 24);
+    if (fp) {
+      Family ff;
+      Conf fc;
+      if (customMatchIe(fp, &ff, &fc))
+        upsert(a2, ff, fc, RAD_WIFI, rssi, (uint8_t)(ch >= 36 ? ch : (ch | 0x80)), "IE-FP", "IE-FP");
+      ieNote(a2, fp);
+    }
+  }
   if (ftype != 0x80 && ftype != 0x50)
     consider(a1, "RX");
 }
@@ -7758,6 +8389,7 @@ class BleCb : public NimBLEScanCallbacks {
     const uint8_t* v = d->getAddress().getVal();
     for (int i = 0; i < 6; i++)
       a.mac[i] = v[5 - i];
+    a.atype = d->getAddress().getType();
     a.rssi = d->getRSSI();
     const std::vector<uint8_t>& p = d->getPayload();
     size_t n = p.size();
@@ -7773,6 +8405,7 @@ class BleCb : public NimBLEScanCallbacks {
 static void bleProcess(const BleAdv& adv) {
   uint8_t mac[6];
   memcpy(mac, adv.mac, 6);
+  xBleAdv(mac, adv.atype, adv.rssi, adv.pay, adv.plen);
   Family fam = FAM_UNKNOWN;
   Conf conf = CONF_LOW;
   const char* tag = "BLE";
@@ -7808,6 +8441,18 @@ static void bleProcess(const BleAdv& adv) {
         vend = "Tile";
     }
   }
+  // Bluetooth spam: the same advert shape from many changing addresses within seconds
+  {
+    int sc = -1;
+    if (cid == 0x004C && (mtype == 0x07 || mtype == 0x0F))
+      sc = 0;
+    else if (adv.isAdvertisingService(BleU16(0xFE2C)))
+      sc = 1;
+    else if (cid == 0x0006 && mtype == 0x03)
+      sc = 2;
+    if (sc >= 0 && bleSpamNote(sc, mac, (int8_t)adv.getRSSI()))
+      return;
+  }
   char shown[20] = {0};
   const char* coName = cid ? btCompanyName(cid) : nullptr;  // maker name from the Bluetooth SIG list
   if (name.length() > 0)
@@ -7820,6 +8465,8 @@ static void bleProcess(const BleAdv& adv) {
     snprintf(shown, 19, "CID %04X", cid);
   else
     snprintf(shown, 19, "%02X%02X%02X", mac[3], mac[4], mac[5]);
+  if (sweepLearn || sweepCompare)
+    sweepSeen(mac, RAD_BLE, (int8_t)adv.getRSSI(), shown, swBleStable((uint8_t)adv.atype, mac));
   Family nf;
   Conf nc;
   const char* ntag = nullptr;
@@ -8019,6 +8666,19 @@ static void bleProcess(const BleAdv& adv) {
       hit = true;
       tag = "CUSTOM";
     }
+  }
+  if (!hit) {
+    uint16_t cu;
+    Family cf;
+    Conf cc;
+    for (int i = 0; customUuidRule(i, &cu, &cf, &cc); i++)
+      if (cu && adv.isAdvertisingService(BleU16(cu))) {
+        fam = cf;
+        conf = cc;
+        hit = true;
+        tag = "CUSTOM";
+        break;
+      }
   }
   const char* btKind = nullptr;
   char btShown[20] = {0};
@@ -8406,8 +9066,10 @@ static void bleHousekeeping() {
 static bool sliceWifi = true;
 static uint32_t sliceAt = 0;
 static bool wantWifiNow() {
+  if (hunting && xHuntBle && huntFocus)
+    return false;
   return catOn[CAT_ALPR] || catOn[CAT_AXON] || catOn[CAT_CAM] || catOn[CAT_GLASS] || catOn[CAT_DRONE] ||
-         catOn[CAT_WIFI];
+         catOn[CAT_WIFI] || sweepLearn || sweepCompare;
 }
 static bool bothArmed() {
   return wantWifiNow() && catOn[CAT_ZT] && zbOn;
@@ -8624,7 +9286,7 @@ static void ingestAp(const uint8_t* bssid, const char* ssid, int8_t rssi, uint8_
   }
   if (!hit)
     return;
-  if (localAdmin(bssid) && fam != FAM_FLOCK && fam != FAM_GUNSHOT && fam != FAM_AXON && fam != FAM_BODYCAM && fam != FAM_GLASS && fam != FAM_DRONE &&
+  if (localAdmin(bssid) && fam != FAM_FLOCK && fam != FAM_GUNSHOT && fam != FAM_AXON && fam != FAM_BODYCAM && fam != FAM_POLICE && fam != FAM_GLASS && fam != FAM_DRONE &&
       fam != FAM_WIFI)
     return;
   upsert(bssid, fam, conf, RAD_WIFI, rssi, (uint8_t)(ch | 0x80), ssid[0] ? ssid : tag,
@@ -8953,6 +9615,7 @@ static void savePrefs() {
   prefs.putUChar("pmode", powerMode);
   prefs.putUChar("follow", followMin);
   prefs.putBool("skim", skimWatch);
+  prefs.putBool("rogue", rogueWatch);
   prefs.putUChar("stor", storMode);
   prefs.putUChar("ori", orient);
   prefs.putUChar("oriOff", autoOff);
@@ -8963,7 +9626,11 @@ static void savePrefs() {
   prefs.putUChar("lview", listView);
   prefs.putUChar("bsnd", bootSoundMode);
   prefs.putUChar("blg", bootLogoMode);
-  prefs.putBool("alien", termOn && !hudOn);
+  prefs.putBool("alien", termOn && !hudOn && !tacOn && !deckOn);
+  prefs.putBool("tac", tacOn);
+  prefs.putBool("deck", deckOn);
+  prefs.putBool("ridtrk", ridTrackOn);
+  prefs.putBool("hfocus", huntFocus);
   prefs.putBool("aliens", hudOn);
   // "dim2": a new key, so the new default (off) applies to boards that saved the old one
   prefs.putBool("dim2", autoDim);
@@ -9007,6 +9674,7 @@ static void loadPrefs() {
   if (followMin != 0 && followMin != 5 && followMin != 10 && followMin != 20)
     followMin = 10;
   skimWatch = prefs.getBool("skim", true);
+  rogueWatch = prefs.getBool("rogue", true);
   storMode = prefs.getUChar("stor", 0);
   if (storMode > 2)
     storMode = 0;
@@ -9022,7 +9690,13 @@ static void loadPrefs() {
   bootLogoMode = prefs.getUChar("blg", 0);
   if (bootLogoMode > 1)
     bootLogoMode = 0;
-  applyThemeMode(prefs.getBool("aliens", false) ? 2 : (prefs.getBool("alien", false) ? 1 : 0));
+  ridTrackOn = prefs.getBool("ridtrk", false);
+  huntFocus = prefs.getBool("hfocus", false);
+  applyThemeMode(prefs.getBool("deck", false)     ? 4
+                 : prefs.getBool("tac", false)    ? 3
+                 : prefs.getBool("aliens", false) ? 2
+                 : prefs.getBool("alien", false)  ? 1
+                                                  : 0);
   autoDim = prefs.getBool("dim2", false);
   colorMode = prefs.getUChar("colr", 0) & 3;
   BOARD_PREFS_LOAD
@@ -9639,9 +10313,7 @@ static bool containsCI(const char* hay, const char* needle) {
       return true;
   return false;
 }
-static void sigsParse(const char* text) {
-  ncsig = 0;
-  csigErrors = 0;
+static void sigsParseMore(const char* text) {
   const char* p = text;
   while (*p && ncsig < 64) {
     char line[96];
@@ -9694,14 +10366,22 @@ static void sigsParse(const char* text) {
         csigErrors++;
         continue;
       }
-    } else if (!strcasecmp(kind, "cid")) {
+    } else if (!strcasecmp(kind, "cid") || !strcasecmp(kind, "uuid")) {
       unsigned v;
-      if (sscanf(pat, "%x", &v) != 1 || v > 0xFFFF) {
+      if (sscanf(pat, "%x", &v) != 1 || v > 0xFFFF || v == 0) {
         csigErrors++;
         continue;
       }
-      s.kind = 4;
+      s.kind = !strcasecmp(kind, "cid") ? 4 : 5;
       s.cid = (uint16_t)v;
+    } else if (!strcasecmp(kind, "ie")) {
+      unsigned v;
+      if (strlen(pat) != 8 || sscanf(pat, "%x", &v) != 1) {
+        csigErrors++;
+        continue;
+      }
+      s.kind = 6;
+      s.fp = (uint32_t)v;
     } else {
       csigErrors++;
       continue;
@@ -9710,17 +10390,20 @@ static void sigsParse(const char* text) {
     ncsig++;
   }
 }
-static void sigsLoad() {
+static void sigsParse(const char* text) {
   ncsig = 0;
   csigErrors = 0;
-  if (!fsOk || !fsStore || !fsStore->exists("/sigs.txt"))
+  sigsParseMore(text);
+}
+static void sigsLoadFile(const char* path) {
+  if (!fsOk || !fsStore || !fsStore->exists(path))
     return;
-  File f = fsStore->open("/sigs.txt", FILE_READ);
+  File f = fsStore->open(path, FILE_READ);
   if (!f)
     return;
   size_t sz = f.size();
-  if (sz > 6000)
-    sz = 6000;
+  if (sz > 12000)
+    sz = 12000;
   char* buf = (char*)malloc(sz + 1);
   if (!buf) {
     f.close();
@@ -9731,8 +10414,16 @@ static void sigsLoad() {
     got = 0;
   buf[got] = 0;
   f.close();
-  sigsParse(buf);
+  sigsParseMore(buf);
   free(buf);
+}
+static void sigsLoad() {
+  ncsig = 0;
+  csigErrors = 0;
+  // your own rules (editable on the phone page)
+  sigsLoadFile("/sigs.txt");
+  // a signature update dropped onto the card: added after your own rules
+  sigsLoadFile("/sigs_update.txt");
   Serial.printf("custom signatures: %d rules (%d bad lines)\n", ncsig, csigErrors);
 }
 static bool customMatchWifi(const uint8_t* mac, const char* ssid, Family* fam, Conf* conf) {
@@ -9753,6 +10444,27 @@ static bool customMatchBle(const uint8_t* mac, const char* name, uint16_t cid, F
     const CustomSig& s = csig[i];
     if ((s.kind == 1 && memcmp(mac, s.oui, 3) == 0) || (s.kind == 3 && name && name[0] && containsCI(name, s.pat)) ||
         (s.kind == 4 && cid && cid == s.cid)) {
+      *fam = s.fam;
+      *conf = s.conf;
+      return true;
+    }
+  }
+  return false;
+}
+// the i-th custom rule: uuid = 0 unless it is a Bluetooth service id rule; false past the last rule
+static bool customUuidRule(int i, uint16_t* uuid, Family* fam, Conf* conf) {
+  if (i < 0 || i >= (int)ncsig)
+    return false;
+  *uuid = csig[i].kind == 5 ? csig[i].cid : 0;
+  *fam = csig[i].fam;
+  *conf = csig[i].conf;
+  return true;
+}
+static bool customMatchIe(uint32_t fp, Family* fam, Conf* conf) {
+  int n = ncsig;
+  for (int i = 0; i < n; i++) {
+    const CustomSig& s = csig[i];
+    if (s.kind == 6 && s.fp == fp) {
       *fam = s.fam;
       *conf = s.conf;
       return true;
@@ -9790,6 +10502,9 @@ static void ridMsg(const uint8_t* m, RidInfo* o) {
       // speed multiplier flag
       uint16_t sp10 = (m[1] & 1) ? (uint16_t)((m[3] * 3 + 255) * 10 / 4) : (uint16_t)(m[3] * 10 / 4);
       o->spd10 = sp10;
+      // direction: byte 2 = 0..179, +180 when the east/west flag (byte1 bit1) is set; 361 = unknown
+      int dir = m[2] + ((m[1] & 2) ? 180 : 0);
+      o->hdg = dir <= 359 ? (int16_t)dir : (int16_t)-1;
     }
   } else if (type == 4) {
     int32_t lat = (int32_t)((uint32_t)m[2] | (uint32_t)m[3] << 8 | (uint32_t)m[4] << 16 | (uint32_t)m[5] << 24);
@@ -9798,6 +10513,8 @@ static void ridMsg(const uint8_t* m, RidInfo* o) {
       o->opLat = lat;
       o->opLon = lon;
       o->flags |= 4;
+      uint16_t oa = (uint16_t)(m[19] | (m[20] << 8));
+      o->opAlt = oa == 0xFFFF ? 0 : (int16_t)(oa / 2 - 1000);
     }
   }
 }
@@ -10053,7 +10770,7 @@ static void handleSigsForm() {
   }
   if (!cur.length())
     cur =
-        "# kind    pattern      group   [confidence]\n# oui   B4:1E:52    ALPR    high     (Wi-Fi or Bluetooth address prefix)\n# ssid  MyCamNet    CAMS             (Wi-Fi name contains)\n# ble   MyTag       TAGS             (Bluetooth name contains)\n# cid   0x0171      GLASS            (Bluetooth company id)\n";
+        "# kind    pattern      group   [confidence]\n# oui   B4:1E:52    ALPR    high     (Wi-Fi or Bluetooth address prefix)\n# ssid  MyCamNet    CAMS             (Wi-Fi name contains)\n# ble   MyTag       TAGS             (Bluetooth name contains)\n# cid   0x0171      GLASS            (Bluetooth company id)\n# uuid  0xFE65      TAGS             (Bluetooth service id)\n# ie    F4F2BD3B    ALPR     high    (Wi-Fi probe fingerprint shown on a find)\n";
   cur.replace("<", "&lt;");
   h += cur;
   h +=
@@ -10173,7 +10890,7 @@ static void portalPlusBle() {
 // Every network / device found this session is kept in a compact ledger in RAM (bounded: 192 entries). It is written to ONE file when you
 // tap SAVE LOG (or automatically, see SETUP > Save log). The file is rewritten, never appended to, so it cannot grow without limit.
 struct LedgerEntry {
-  // flags: 1 = has GPS fix, 2 = already written to the live log, 4 = has drone position
+  // flags: 1 = has GPS fix, 2 = already written to the live log, 4 = has drone position, 16 = has a strongest-signal position
   uint8_t mac[6];
   uint8_t fam, conf, radio, ch, flags;
   int8_t best, last;
@@ -10182,6 +10899,12 @@ struct LedgerEntry {
   // degrees * 1e6 (position of this device), drone position * 1e7
   int32_t lat, lon, rlat, rlon;
   int16_t ralt;
+  // where the signal was strongest (flag 16), and the GPS details of the first position
+  int32_t blat, blon;
+  uint32_t gutc;
+  int16_t galt;
+  uint8_t ghd10, gsat;
+  int8_t brssi;
   char name[22];
   char method[12];
 };
@@ -10195,8 +10918,10 @@ enum { SAVE_OK = 0, SAVE_NONE = 1, SAVE_NOFS = 2, SAVE_FULL = 3, SAVE_FAIL = 4 }
 static bool ledgerUnsaved() {
   return ledgerN && ledgerDirty;
 }
+static void xLedgerReset();
 static void ledgerReset() {
   ledgerN = 0;
+  xLedgerReset();
   ledgerDropped = 0;
   ledgerSavedN = 0;
   ledgerDirty = false;
@@ -10246,6 +10971,7 @@ static void ledgerNote(const Contact& c) {
       ledger[i].lat = gpsLat;
       ledger[i].lon = gpsLon;
       ledger[i].flags |= 1;
+      xLedgerFix(ledger[i]);
     }
     fresh = true;
   }
@@ -10270,6 +10996,7 @@ static void ledgerNote(const Contact& c) {
     e.ralt = c.rid.alt;
     e.flags |= 4;
   }
+  xLedgerSeen(i, c);
 }
 static uint32_t epochFromCivil(int y, int mo, int d, int h, int mi, int s) {
   y -= mo <= 2;
@@ -10312,6 +11039,7 @@ static void csvField(char* out, size_t n, const char* s) {
   out[o] = 0;
 }
 // writes (replaces) the session's log file; returns a SAVE_* code
+#include "Extras_Export.h"
 static int ledgerSave() {
   if (!ledgerN)
     return SAVE_NONE;
@@ -10324,7 +11052,7 @@ static int ledgerSave() {
   if (!f)
     return SAVE_FAIL;
   f.println(
-      "first_seen,last_seen,name,mac,family,type,radio,channel,best_rssi,last_rssi,hits,confidence,lat,lon,rid_lat,rid_lon,rid_alt");
+      "first_seen,last_seen,name,mac,family,type,radio,channel,best_rssi,last_rssi,hits,confidence,lat,lon,rid_lat,rid_lon,rid_alt" X_CSV_HEAD);
   static uint8_t order[LEDGER_N];
   for (int i = 0; i < ledgerN; i++)
     order[i] = (uint8_t)i;
@@ -10353,13 +11081,15 @@ static int ledgerSave() {
       snprintf(rn, sizeof(rn), "%.6f", e.rlon / 1e7);
       snprintf(ra, sizeof(ra), "%d", (int)e.ralt);
     }
-    snprintf(line, sizeof(line), "%s,%s,%s,%s,%s,%s,%s,%u,%d,%d,%u,%s,%s,%s,%s,%s,%s\n", t1, t2, nm, mc,
+    snprintf(line, sizeof(line), "%s,%s,%s,%s,%s,%s,%s,%u,%d,%d,%u,%s,%s,%s,%s,%s,%s", t1, t2, nm, mc,
              famName((Family)e.fam), e.method, e.radio == RAD_BLE ? "BLE" : (e.radio == RAD_ZB ? "ZB" : "WIFI"),
              (unsigned)e.ch, (int)e.best, (int)e.last, (unsigned)e.hits,
              e.conf >= CONF_HIGH ? "HIGH" : (e.conf == CONF_MED ? "MED" : "LOW"), la, lo, rl, rn, ra);
     f.print(line);
+    xLedgerCsv(f, order[k]);
   }
   f.close();
+  xLedgerExport();
   ledgerSavedN = ledgerN;
   ledgerDirty = false;
   ledgerEverSaved = true;
@@ -10390,6 +11120,7 @@ static void ledgerService(uint32_t now) {
 static int logDeleteAll() {
   if (!fsOk || !fsStore)
     return 0;
+  pcapPause();
   static char names[48][40];
   int n = 0;
   File root = fsStore->open("/");
@@ -11031,9 +11762,11 @@ enum BtnId : uint8_t {
   B_IGN,
   B_IGNCHIP,
   B_SAVE,
-  B_SORT
+  B_SORT,
+  B_SWEEP,
+  B_X  // a button of the Tools screens (see Extras_Screens.h)
 };
-static Btn btns[24];
+static Btn btns[40];
 static int nBtn = 0;
 static uint8_t pressId = B_NONE;
 static int8_t pressArg = 0;
@@ -11042,7 +11775,7 @@ static void addBtn(uint8_t id, int8_t arg, int x, int y, int w, int h) {
   if (!regBtns || gOx != 0)
     return;
   int x0 = imax(x, ucx0), y0 = imax(y, ucy0), x1 = imin(x + w, ucx1), y1 = imin(y + h, ucy1);
-  if (x1 <= x0 || y1 <= y0 || nBtn >= 24)
+  if (x1 <= x0 || y1 <= y0 || nBtn >= 40)
     return;
   btns[nBtn++] = {(int16_t)x0, (int16_t)y0, (int16_t)(x1 - x0), (int16_t)(y1 - y0), id, arg};
 }
@@ -11105,7 +11838,7 @@ struct Scroller {
   float y = 0, v = 0, max = 0;
   bool drag = false;
 };
-#define N_PAGES_MAX 5
+#define N_PAGES_MAX 6
 // 0..N_PAGES-1 = pager pages, then one per pushed screen
 static Scroller scArr[N_PAGES_MAX + 8];
 static Scroller* scp = &scArr[0];
@@ -11116,12 +11849,12 @@ static uint32_t toastUntil = 0;  // short message above the tab bar
 static int shakeIdx = -1;
 static uint32_t shakeAt = 0;  // tile shake when a blocked tile is tapped
 // pager: 0 ARM, 1 FINDS, 2 GROUPS, 3 LOG, 4 SETUP
-#define N_PAGES 5
+#define N_PAGES 6
 static float pagePos = 0;  // continuous page position (0..3)
 static int pageTarget = 0;
 static bool pageDragging = false;
 static float pageVel = 0;
-static const char* PAGE_TAB[N_PAGES] = {"ARM", "FINDS", "GROUPS", "LOG", "SETUP"};
+static const char* PAGE_TAB[N_PAGES] = {"ARM", "FINDS", "SWEEP", "GROUPS", "LOG", "SETUP"};
 static inline int curPage() {
   int p = pageTarget;
   return p < 0 ? 0 : (p > N_PAGES - 1 ? N_PAGES - 1 : p);
@@ -11268,7 +12001,7 @@ static void tabLayout(float pos, int* tx, int* tw) {
   int m = barMargin(navY(), navH(), navH() / 2), pad = 3, avail = W - 2 * m - 2 * pad;
   // narrow screen: icon-only tabs, all the same width
   bool nar = W < 230;
-  int base = nar ? avail / N_PAGES : imin(64, (avail - 68) / N_PAGES);
+  int base = nar ? avail / N_PAGES : imin(64, (avail - 66) / N_PAGES);
   int extra = nar ? 0 : avail - N_PAGES * base;
   int x = m + pad;
   for (int i = 0; i < N_PAGES; i++) {
@@ -11295,12 +12028,18 @@ static void drawTabIcon(int i, float cx, float cy, uint16_t col, uint16_t bg) {
       rrFill((int)cx - 7, (int)cy + 4, 14, 2, 1, col);
       break;
     case 2:  // radar sweep (sweep)
+      ring(cx, cy, 7.0f, 1.4f, col);
+      lineAA(cx, cy, cx + 4.8f, cy - 4.8f, 1.6f, col);
+      disc(cx, cy, 1.6f, col);
+      disc(cx - 3.0f, cy + 2.6f, 1.3f, col);
+      break;
+    case 3:  // 2x2 grid (groups)
       rrFill((int)cx - 7, (int)cy - 7, 6, 6, 2, col);
       rrFill((int)cx + 1, (int)cy - 7, 6, 6, 2, col);
       rrFill((int)cx - 7, (int)cy + 1, 6, 6, 2, col);
       rrFill((int)cx + 1, (int)cy + 1, 6, 6, 2, col);
       break;
-    case 3:  // document (log)
+    case 4:  // document (log)
       rrFill((int)cx - 6, (int)cy - 8, 12, 16, 3, col);
       rrFill((int)cx - 5, (int)cy - 7, 10, 14, 2, bg);
       rrFill((int)cx - 3, (int)cy - 3, 6, 1, 0, col);
@@ -11942,13 +12681,7 @@ static void drawHuntTerm() {
     textR(&SKI_SM, "RANGE ONLY", W - mg, by0, C_DIM);
   }
   drawHeader("Track", false);
-  if (HAS_SOUND) {
-    const char* n[2] = {"BACK", muted ? "SOUND" : "QUIET"};
-    drawNav(2, n, -1);
-  } else {
-    const char* n[1] = {"BACK"};
-    drawNav(1, n, -1);
-  }
+  xTrackNav();
 }
 // ---- HUD theme: the blue HUD tracker of the Track screen -------------------
 // A half-circle HUD (arcs, spokes, brackets) on a dark navy glass. Every ping a soft ring spreads out from the bottom centre; where it passes the contact an echo smudge lights up and fades.
@@ -12273,13 +13006,7 @@ static void drawHuntHud() {
     drawText(&SKI_SM, mac, mg, by0, C_DIM);
   }
   drawHeader("Track", false);
-  if (HAS_SOUND) {
-    const char* n[2] = {"BACK", muted ? "SOUND" : "QUIET"};
-    drawNav(2, n, -1);
-  } else {
-    const char* n[1] = {"BACK"};
-    drawNav(1, n, -1);
-  }
+  xTrackNav();
 }
 static void drawHunt() {
   if (hudOn) {
@@ -12337,6 +13064,7 @@ static void drawHunt() {
     if (ridShow) {
       int rw = W - ix - 12, ry = top + 66,
           ln = ((c.rid.flags & 1) ? 1 : 0) + ((c.rid.flags & 2) ? 2 : 0) + ((c.rid.flags & 4) ? 1 : 0);
+      ry = imax(top, imin(ry, bot - 8 - ln * 13));  // (a low panel: over the address and peak lines)
       rrFill(ix, ry, rw, 8 + ln * 13, 8, C_CARD);
       int ty2 = ry + 5;
       char rb[44];
@@ -12360,7 +13088,7 @@ static void drawHunt() {
       }
     }
     int sx = ix, sw = W - ix - 12, sh = imin(34, bot - (top + 68)), sy = bot - sh;
-    if (sh >= 20) {
+    if (sh >= 20 && !(ridShow && sy < top + 126)) {  // (the drone card needs the room)
       rrFill(sx, sy, sw, sh, 8, C_CARD);
       if (histN > 1) {
         float px = 0, py = 0;
@@ -12395,18 +13123,18 @@ static void drawHunt() {
       int ty2 = sy + 5;
       char rb[44];
       if (c.rid.flags & 1) {
-        snprintf(rb, sizeof(rb), "ID  %s", c.rid.id);
+        snprintf(rb, sizeof(rb), W < 200 ? "%.17s.." : "ID  %s", c.rid.id);
         drawText(&SKI_SM, rb, sx + 8, ty2, C_INK);
         ty2 += 13;
       }
       if (c.rid.flags & 2) {
-        snprintf(rb, sizeof(rb), "%.5f, %.5f  %dm  %.1fm/s", c.rid.lat / 1e7, c.rid.lon / 1e7, (int)c.rid.alt,
+        snprintf(rb, sizeof(rb), W < 200 ? "%.4f, %.4f" : "%.4f, %.4f %dm %.0fm/s", c.rid.lat / 1e7, c.rid.lon / 1e7, (int)c.rid.alt,
                  c.rid.spd10 / 10.0f);
         drawText(&SKI_SM, rb, sx + 8, ty2, C_MUTE);
         ty2 += 13;
       }
       if (c.rid.flags & 4) {
-        snprintf(rb, sizeof(rb), "pilot  %.5f, %.5f", c.rid.opLat / 1e7, c.rid.opLon / 1e7);
+        snprintf(rb, sizeof(rb), W < 200 ? "pilot %.4f,%.4f" : "pilot  %.5f, %.5f", c.rid.opLat / 1e7, c.rid.opLon / 1e7);
         drawText(&SKI_SM, rb, sx + 8, ty2, C_AMBER);
       }
     } else
@@ -12425,13 +13153,7 @@ static void drawHunt() {
     }
   }
   drawHeader("Track", false);
-  if (HAS_SOUND) {
-    const char* n[2] = {"BACK", muted ? "SOUND" : "QUIET"};
-    drawNav(2, n, -1);
-  } else {
-    const char* n[1] = {"BACK"};
-    drawNav(1, n, -1);
-  }
+  xTrackNav();
 }
 // ---- Shared bits for text pages --------------------------------------------
 static void fmtCount(uint32_t n, char* out, size_t sz) {
@@ -12547,7 +13269,7 @@ struct GroupRow {
 // clang-format off
 static const GroupRow GROUPS[] = {
   {CAT_ALPR, "Flock, Raven, ShotSpotter, Penguin"},
-  {CAT_AXON, "Police body and in-car cameras. Axon: bodycams, docks, TASER, AB2-AB4, ABX, AF3. Other makers (shown as BODYCAM): Motorola Solutions and WatchGuard (V300, 4RE, VB and SI500 series), Digital Ally (FirstVu), COBAN, Utility, VIEVU, Pro-Vision, ICOP, L3 Mobile-Vision and Zepcam. Most are found by address block or set-up network name only, so their confidence is lower than Axon's"},
+  {CAT_AXON, "Police body and in-car cameras. Axon: bodycams, docks, TASER, AB2-AB4, ABX, AF3. Other makers (shown as BODYCAM): Motorola Solutions and WatchGuard (V300, 4RE, VB and SI500 series), Digital Ally (FirstVu), COBAN, Utility, VIEVU, Pro-Vision, ICOP, L3 Mobile-Vision and Zepcam. Most are found by address block or set-up network name only, so their confidence is lower than Axon's. Shown as POLICE: radios (Motorola APX, L3Harris, Tait, Hytera, Sepura, BK, Unication), light bars and sirens (Whelen, SoundOff, Feniex, Federal Signal), speed radar (Stalker, Kustom, Decatur) and Havis car docks. Light bars mostly show only while being set up."},
   {CAT_CAM, "Ring, Wyze, Arlo, Blink, Hikvision, Dahua +more"},
   {CAT_GLASS, "Ray-Ban Meta, Spectacles, Vuzix"},
   {CAT_DRONE, "DJI, Autel, Skydio, Parrot, Remote ID beacons"},
@@ -12759,7 +13481,7 @@ static void drawPageSetup() {
   int x = 12, w = W - 24, top = contentTop(), bot = contentBot(), viewH = bot - top;
   const int H1 = 56, HR = 44, G = 6;
   int rows =
-      17 + (HAS_IMU_BOARD ? 2 : 0) + (HAS_TOUCH_CAL ? 1 : 0) + (HAS_BOOTSOUND ? 1 : 0) + 1 + (orient == 4 ? 2 : 0);
+      21 + (HAS_IMU_BOARD ? 2 : 0) + (HAS_TOUCH_CAL ? 1 : 0) + (HAS_BOOTSOUND ? 1 : 0) + 1 + (orient == 4 ? 2 : 0);
   int total = 2 * (H1 + G) + rows * (HR + G);
   sc.max = total > viewH ? (float)(total - viewH) : 0;
   clipSet(0, top, W, viewH);
@@ -12794,6 +13516,13 @@ static void drawPageSetup() {
   }
   addBtn(B_VOL, 0, x, y + 20, w, H1 - 20);
   y += H1 + G;
+  {  // everything that is not about finding: GPS, map, BT house, channels ...
+    rrFill(x, y, w, HR, 12, isPressed(B_SETROW, 40) ? C_CARD2 : C_CARD);
+    drawText(&SKI_MD, "Tools", x + 14, y + (HR - SKI_MD.capH) / 2, C_AMBER);
+    drawChev(x + w - 14, y + HR / 2);
+    addBtn(B_SETROW, 40, x, y, w, HR);
+    y += HR + G;
+  }
   // orientation: Portrait / Landscape / Portrait flipped / Landscape flipped / Auto
   {
     bool po = isPressed(B_SETROW, 7);
@@ -12863,6 +13592,7 @@ static void drawPageSetup() {
     valueRow(4, "Tracker alert", fv, followMin ? C_ON : C_MUTE);
   }
   valueRow(15, "Skimmer alert", skimWatch ? "On" : "Off", skimWatch ? C_ON : C_MUTE);
+  valueRow(18, "Rogue Wi-Fi alert", rogueWatch ? "On" : "Off", rogueWatch ? C_ON : C_MUTE);
   card(x, y, w, HR);
   drawText(&SKI_MD, "Auto-dim", x + 14, y + (HR - SKI_MD.capH) / 2, C_INK);
   drawSwitch(x + w - 54, y + (HR - 24) / 2, autoDim);
@@ -12924,7 +13654,7 @@ static void drawPageSetup() {
   {  // the terminal theme
     card(x, y, w, HR);
     drawText(&SKI_MD, "ALIEN", x + 14, y + 7, C_INK);
-    bool gOn = termOn && !hudOn;
+    bool gOn = termOn && !hudOn && !tacOn && !deckOn;
     drawText(&SKI_SM, gOn ? "tracker interface: on" : "green tracker look", x + 14, y + 26, C_MUTE);
     drawSwitch(x + w - 54, y + (HR - 24) / 2, gOn);
     addBtn(B_SETROW, 20, x, y, w, HR);
@@ -12938,6 +13668,22 @@ static void drawPageSetup() {
     addBtn(B_SETROW, 21, x, y, w, HR);
     y += HR + G;
   }
+  {  // the TACTICAL look
+    card(x, y, w, HR);
+    drawText(&SKI_MD, "TACTICAL", x + 14, y + 7, C_INK);
+    drawText(&SKI_SM, "olive and tan look", x + 14, y + 26, C_MUTE);
+    drawSwitch(x + w - 54, y + (HR - 24) / 2, tacOn);
+    addBtn(B_SETROW, 41, x, y, w, HR);
+    y += HR + G;
+  }
+  {  // the CYBERDECK look
+    card(x, y, w, HR);
+    drawText(&SKI_MD, "CYBERDECK", x + 14, y + 7, C_INK);
+    drawText(&SKI_SM, "yellow and cyan neon look", x + 14, y + 26, C_MUTE);
+    drawSwitch(x + w - 54, y + (HR - 24) / 2, deckOn);
+    addBtn(B_SETROW, 42, x, y, w, HR);
+    y += HR + G;
+  }
   clipReset();
 }
 // ---- Help ------------------------------------------------------------------
@@ -12948,7 +13694,7 @@ struct HelpRow {
 // clang-format off
 static const HelpRow HELP[] = {
   {CAT_ALPR, "Flock, Raven, ShotSpotter, Penguin"},
-  {CAT_AXON, "Police body and in-car cameras. Axon: bodycams, docks, TASER, AB2-AB4, ABX, AF3. Other makers (shown as BODYCAM): Motorola Solutions and WatchGuard (V300, 4RE, VB and SI500 series), Digital Ally (FirstVu), COBAN, Utility, VIEVU, Pro-Vision, ICOP, L3 Mobile-Vision and Zepcam. Most are found by address block or set-up network name only, so their confidence is lower than Axon's"},
+  {CAT_AXON, "Police body and in-car cameras. Axon: bodycams, docks, TASER, AB2-AB4, ABX, AF3. Other makers (shown as BODYCAM): Motorola Solutions and WatchGuard (V300, 4RE, VB and SI500 series), Digital Ally (FirstVu), COBAN, Utility, VIEVU, Pro-Vision, ICOP, L3 Mobile-Vision and Zepcam. Most are found by address block or set-up network name only, so their confidence is lower than Axon's. Shown as POLICE: radios (Motorola APX, L3Harris, Tait, Hytera, Sepura, BK, Unication), light bars and sirens (Whelen, SoundOff, Feniex, Federal Signal), speed radar (Stalker, Kustom, Decatur) and Havis car docks. Light bars mostly show only while being set up."},
   {CAT_CAM, "Ring, Wyze, Arlo, Blink, Hikvision, Dahua +more"},
   {CAT_GLASS, "Ray-Ban Meta, Spectacles, Vuzix"},
   {CAT_DRONE, "DJI, Autel, Skydio, Parrot, Remote ID beacons"},
@@ -13189,7 +13935,7 @@ static void drawBootTerm(int32_t t, bool customLogo) {
   }
   static const char* const L[4] = {"SCANNER ARRAY", "TOUCH PANEL", "STORAGE", "INTERFACE"};
   bool okv[4] = {true, touchOk, fsOk, true};
-  const char* res[4] = {"STANDBY", touchOk ? "OK" : "NOT FOUND", fsOk ? "OK" : "NONE", hudOn ? "ALIENS" : "ALIEN"};
+  const char* res[4] = {"STANDBY", touchOk ? "OK" : "NOT FOUND", fsOk ? "OK" : "NONE", hudOn ? "ALIENS" : (tacOn ? "TACTICAL" : (deckOn ? "CYBERDECK" : "ALIEN"))};
   int ly = H - 100 + (customLogo ? 20 : 0);
   for (int i = 0; i < 4; i++) {
     int32_t at = 250 + i * 330;
@@ -13721,6 +14467,7 @@ static void plusService(uint32_t now) {
   calService(now);
   imuService(now);
   powerService(now);
+  sweepService(now);
   if (banOn && !bannerActive())
     bannerHide();
 }
@@ -14321,6 +15068,7 @@ static void drawTcal() {
   }
 }
 // ---- Render driver (strip by strip) ----------------------------------------
+static void drawSweep();
 static void drawPage(int i) {
   switch (i) {
     case 0:
@@ -14330,9 +15078,12 @@ static void drawPage(int i) {
       drawPageFinds();
       break;
     case 2:
-      drawPageGroups();
+      drawSweep();
       break;
     case 3:
+      drawPageGroups();
+      break;
+    case 4:
       drawPageSaved();
       break;
     default:
@@ -14364,6 +15115,539 @@ static void drawMain() {
   drawTabBar(pos);
   regBtns = reg;
 }
+// ---- Sweep screen, baseline files, walkthrough rooms --------
+static void startHunt(const Contact& c);
+static bool swFileOk() {
+  return fsOk && fsStore;
+}
+static void baselineSave() {
+  if (!swFileOk() || !blTab)
+    return;
+  File f = fsStore->open("/baseline.bin", FILE_WRITE);
+  if (!f)
+    return;
+  uint8_t hd[8] = {'B', 'L', 'N', '1', (uint8_t)(blCount & 255), (uint8_t)(blCount >> 8), blLearnMin, 0};
+  f.write(hd, 8);
+  f.write((const uint8_t*)blStamp, 16);
+  for (int i = 0; i < BL_SLOTS; i++)
+    if (blTab[i])
+      f.write((const uint8_t*)&blTab[i], 4);
+  f.close();
+}
+static void baselineLoad() {
+  if (!swFileOk() || !fsStore->exists("/baseline.bin"))
+    return;
+  if (!blReady())
+    return;
+  File f = fsStore->open("/baseline.bin", FILE_READ);
+  if (!f)
+    return;
+  uint8_t hd[8];
+  char st[16];
+  if (f.read(hd, 8) != 8 || hd[0] != 'B' || hd[1] != 'L' || hd[2] != 'N' || hd[3] != '1' ||
+      f.read((uint8_t*)st, 16) != 16) {
+    f.close();
+    return;
+  }
+  uint16_t n = (uint16_t)(hd[4] | (hd[5] << 8));
+  if (n > (BL_SLOTS * 7) / 10)
+    n = (BL_SLOTS * 7) / 10;
+  memset(blTab, 0, sizeof(uint32_t) * BL_SLOTS);
+  blCount = 0;
+  blFull = false;
+  for (uint16_t i = 0; i < n; i++) {
+    uint32_t h;
+    if (f.read((uint8_t*)&h, 4) != 4)
+      break;
+    if (h)
+      blAdd(h);
+  }
+  memcpy(blStamp, st, 16);
+  blStamp[15] = 0;
+  if (hd[6] >= 1 && hd[6] <= 30)
+    blLearnMin = hd[6];
+  f.close();
+}
+static void swRadiosChanged() {
+  syncArmed();
+  radioDirty = true;
+  radioDirtyAt = millis() - 300;
+  needRender = true;
+}
+static void learnStart() {
+  if (!blReady()) {
+    showToast("Not enough memory");
+    return;
+  }
+  memset(blTab, 0, sizeof(uint32_t) * BL_SLOTS);
+  blCount = 0;
+  blFull = false;
+  blStamp[0] = 0;
+  sweepCompare = false;
+  sweepLearn = true;
+  blLearnStart = millis();
+  scanning = true;
+  swRadiosChanged();
+  showToast("Learning this place");
+}
+static void learnStop(bool finished) {
+  sweepLearn = false;
+  blLoaded = true;
+  if (rtcOk)
+    snprintf(blStamp, sizeof(blStamp), "%02u-%02u %02u:%02u", (unsigned)clk.mo, (unsigned)clk.d, (unsigned)clk.h,
+             (unsigned)clk.mi);
+  baselineSave();
+  swRadiosChanged();
+  char m[40];
+  snprintf(m, sizeof(m), "%s: %u devices", finished ? "Baseline learned" : "Baseline stopped", (unsigned)blCount);
+  showToast(m);
+}
+static void compareSet(bool on) {
+  if (on && (blCount == 0 || sweepLearn)) {
+    showToast("Learn a baseline first");
+    return;
+  }
+  sweepCompare = on;
+  if (on) {
+    swNewN = 0;
+    scanning = true;
+  }
+  swRadiosChanged();
+}
+static void swStart() {
+  swRec = true;
+  swRoom = 0;
+  swRecStart = millis();
+  swZoneN = 0;
+  for (int i = 0; i < swNewN; i++)
+    for (int q = 0; q < SW_ZONES; q++)
+      swNew[i].zpk[q] = -127;
+  needRender = true;
+}
+static void swNext() {
+  if (!swRec)
+    return;
+  if (swRoom < SW_ZONES - 1) {
+    swRoom++;
+    tapBlip();
+  } else
+    showToast("That is the last room");
+  needRender = true;
+}
+static void swEnd() {
+  swRec = false;
+  needRender = true;
+}
+// every 250 ms while a walkthrough runs: each find's best signal in the current room
+static void zoneSample(uint32_t now) {
+  uint8_t m[48][6];
+  int8_t e[48];
+  int n = 0;
+  portENTER_CRITICAL(&mux);
+  for (int i = 0; i < nContacts && n < 48; i++)
+    if ((int32_t)(now - contacts[i].lastMs) <= 1500) {
+      memcpy(m[n], contacts[i].mac, 6);
+      e[n] = (int8_t)lroundf(contacts[i].ema);
+      n++;
+    }
+  portEXIT_CRITICAL(&mux);
+  for (int k = 0; k < n; k++) {
+    int zi = -1;
+    for (int j = 0; j < swZoneN; j++)
+      if (macEq(swZone[j].mac, m[k])) {
+        zi = j;
+        break;
+      }
+    if (zi < 0) {
+      if (swZoneN >= SW_ROWS)
+        continue;
+      zi = swZoneN++;
+      memcpy(swZone[zi].mac, m[k], 6);
+      for (int q = 0; q < SW_ZONES; q++)
+        swZone[zi].pk[q] = -127;
+    }
+    if (e[k] > swZone[zi].pk[swRoom])
+      swZone[zi].pk[swRoom] = e[k];
+  }
+}
+static int swBest(const int8_t* pk) {
+  int b = -1;
+  for (int q = 0; q < SW_ZONES; q++)
+    if (pk[q] > -126 && (b < 0 || pk[q] > pk[b]))
+      b = q;
+  return b;
+}
+static void sweepService(uint32_t now) {
+  static uint32_t lastZ = 0;
+  if (!blLoaded && swFileOk()) {
+    blLoaded = true;
+    baselineLoad();
+  }
+  if (sweepLearn && (int32_t)(now - blLearnStart) >= (int32_t)blLearnMin * 60000)
+    learnStop(true);
+  if (swRec && (int32_t)(now - lastZ) >= 250) {
+    lastZ = now;
+    zoneSample(now);
+  }
+}
+static void swSaveCsv() {
+  if (!swFileOk()) {
+    showToast("No storage");
+    return;
+  }
+  char path[40];
+  if (rtcOk)
+    snprintf(path, sizeof(path), "/sweep_%04u%02u%02u_%02u%02u.csv", (unsigned)clk.y, (unsigned)clk.mo, (unsigned)clk.d,
+             (unsigned)clk.h, (unsigned)clk.mi);
+  else
+    snprintf(path, sizeof(path), "/sweep_%lu.csv", (unsigned long)(millis() / 1000));
+  File f = fsStore->open(path, FILE_WRITE);
+  if (!f) {
+    showToast("Could not save");
+    return;
+  }
+  f.print("section,mac,name,radio,best_room,best_dbm");
+  for (int q = 1; q <= SW_ZONES; q++) {
+    char h[10];
+    snprintf(h, sizeof(h), ",room%d", q);
+    f.print(h);
+  }
+  f.print("\n");
+  int rows = 0;
+  for (int i = 0; i < swZoneN; i++) {
+    Contact c;
+    char mac[20];
+    macStr(swZone[i].mac, mac);
+    bool ok = getContact(swZone[i].mac, &c);
+    int b = swBest(swZone[i].pk);
+    char ln[160];
+    snprintf(ln, sizeof(ln), "find,%s,\"%s\",%s,%d,%d", mac, ok ? (c.nick[0] ? c.nick : kindLabel(c)) : "",
+             ok && c.radio == RAD_BLE ? "ble" : "wifi", b + 1, b >= 0 ? swZone[i].pk[b] : 0);
+    f.print(ln);
+    for (int q = 0; q < SW_ZONES; q++) {
+      snprintf(ln, sizeof(ln), ",%d", swZone[i].pk[q] > -126 ? swZone[i].pk[q] : 0);
+      f.print(ln);
+    }
+    f.print("\n");
+    rows++;
+  }
+  for (int i = 0; i < swNewN; i++)
+    if (swNew[i].hits >= 3) {
+      char mac[20];
+      macStr(swNew[i].mac, mac);
+      int b = swBest(swNew[i].zpk);
+      char ln[160];
+      snprintf(ln, sizeof(ln), "new,%s,\"%s\",%s,%d,%d", mac, swNew[i].name, swNew[i].radio == RAD_BLE ? "ble" : "wifi",
+               b + 1, b >= 0 ? swNew[i].zpk[b] : swNew[i].best);
+      f.print(ln);
+      for (int q = 0; q < SW_ZONES; q++) {
+        snprintf(ln, sizeof(ln), ",%d", swNew[i].zpk[q] > -126 ? swNew[i].zpk[q] : 0);
+        f.print(ln);
+      }
+      f.print("\n");
+      rows++;
+    }
+  f.close();
+  char m[40];
+  snprintf(m, sizeof(m), "Saved %d rows", rows);
+  showToast(m);
+}
+// new devices worth listing: heard a few times and strong enough, strongest first
+static int swNewShown(int* idx, int cap) {
+  int n = 0;
+  for (int i = 0; i < swNewN && n < cap; i++)
+    if (swNew[i].hits >= 3 && swNew[i].best >= swMinSig)
+      idx[n++] = i;
+  for (int a = 1; a < n; a++) {
+    int v = idx[a], b = a - 1;
+    while (b >= 0 && swNew[idx[b]].best < swNew[v].best) {
+      idx[b + 1] = idx[b];
+      b--;
+    }
+    idx[b + 1] = v;
+  }
+  return n;
+}
+static int swFindsSorted(int* idx, int cap) {
+  int n = 0;
+  for (int i = 0; i < swZoneN && n < cap; i++)
+    idx[n++] = i;
+  for (int a = 1; a < n; a++) {
+    int v = idx[a], b = a - 1;
+    int bv = swBest(swZone[v].pk);
+    int vv = bv >= 0 ? swZone[v].pk[bv] : -127;
+    while (b >= 0) {
+      int bb = swBest(swZone[idx[b]].pk);
+      int bs = bb >= 0 ? swZone[idx[b]].pk[bb] : -127;
+      if (bs >= vv)
+        break;
+      idx[b + 1] = idx[b];
+      b--;
+    }
+    idx[b + 1] = v;
+  }
+  return n;
+}
+static void sweepTap(int arg) {
+  if (arg == 1) {
+    swStart();
+    tapBlip();
+  } else if (arg == 2)
+    swNext();
+  else if (arg == 3) {
+    swEnd();
+    tapBlip();
+  } else if (arg == 4) {
+    if (sweepLearn)
+      learnStop(false);
+    else
+      learnStart();
+    tapBlip();
+  } else if (arg == 5) {
+    compareSet(!sweepCompare);
+    tapBlip();
+  } else if (arg == 6) {
+    blLearnMin = blLearnMin == 3 ? 5 : (blLearnMin == 5 ? 10 : 3);
+    tapBlip();
+    needRender = true;
+  } else if (arg == 7) {
+    swView = 0;
+    tapBlip();
+    needRender = true;
+  } else if (arg == 8) {
+    swView = 1;
+    tapBlip();
+    needRender = true;
+  } else if (arg == 9) {
+    swMinSig =
+        swMinSig == -65 ? -72 : (swMinSig == -72 ? -78 : (swMinSig == -78 ? -85 : (swMinSig == -85 ? -92 : -65)));
+    tapBlip();
+    needRender = true;
+  } else if (arg == 10) {
+    swSaveCsv();
+    tapBlip();
+  } else if (arg == 11) {
+    swView = 2;
+    tapBlip();
+    needRender = true;
+  }
+  // a new device is fine: add it to the baseline
+  else if (arg >= 40 && arg < 40 + SW_NEW) {
+    int i = arg - 40;
+    if (i >= swNewN)
+      return;
+    uint32_t h = swHash(swNew[i].mac, swNew[i].radio);
+    portENTER_CRITICAL(&mux);
+    blAdd(h);
+    for (int k = i; k < swNewN - 1; k++)
+      swNew[k] = swNew[k + 1];
+    swNewN--;
+    portEXIT_CRITICAL(&mux);
+    baselineSave();
+    tapBlip();
+    showToast("Added to the baseline");
+    needRender = true;
+  } else if (arg >= 70 && arg < 70 + SW_ROWS) {  // a find: track it
+    int i = arg - 70;
+    Contact c;
+    if (i < swZoneN && getContact(swZone[i].mac, &c)) {
+      memcpy(selMac, c.mac, 6);
+      selValid = true;
+      startHunt(c);
+      tapBlip();
+      navigate(SCR_HUNT);
+    } else
+      showToast("No longer in range");
+  }
+}
+// one small bar per room: how strong the device was there
+static void swBars(int x, int y, int w, int h, const int8_t* pk, int best) {
+  int cw = w / SW_ZONES;
+  for (int q = 0; q < SW_ZONES; q++) {
+    int bx = x + q * cw;
+    bool has = pk[q] > -126;
+    int bh = has ? imax(2, (int)(h * clamp01((pk[q] + 100.0f) / 60.0f))) : 1;
+    fillRect(bx + 1, y + h - bh, cw - 2, bh, !has ? C_CARD2 : (q == best ? C_AMBER : C_TEAL));
+    if (swRec && q == swRoom)
+      fillRect(bx + 1, y + h + 2, cw - 2, 2, C_INK);
+  }
+}
+static void drawSweep() {
+  int x = 12, w = W - 24, top = contentTop(), bot = contentBot();
+  const int G = 6, HC1 = 46, HT = 28, HR = 56, HC2 = 66;
+  // the room control and the tabs stay put; the rest scrolls
+  int pinH = HC1 + G + HT + G, vy = top + pinH, viewH = bot - vy;
+  int idx[SW_ROWS];
+  int nr = swView == 0 ? swFindsSorted(idx, SW_ROWS) : (swView == 1 ? swNewShown(idx, SW_NEW) : 0);
+  int total = swView == 2 ? HC2 + G + 78 + G + 36
+                          : (swView == 1 ? 34 + G : 0) + (nr ? nr * (HR + G) : 44) + (nr || swView == 0 ? 42 : 0);
+  sc.max = total > viewH ? (float)(total - viewH) : 0;
+  clipSet(0, vy, W, viewH);
+  int y = vy - (int)sc.y;
+  char b[48];
+  if (swView == 2) {  // ---- baseline tab
+    card(x, y, w, HC2);
+    if (sweepLearn) {
+      int left = (int)((int32_t)blLearnMin * 60 - (int32_t)((millis() - blLearnStart) / 1000));
+      if (left < 0)
+        left = 0;
+      snprintf(b, sizeof(b), "Learning  %d:%02d left  %u devices", left / 60, left % 60, (unsigned)blCount);
+      drawText(&SKI_SM, b, x + 14, y + 8, C_AMBER);
+    } else if (blCount) {
+      snprintf(b, sizeof(b), "Baseline %u devices%s%s", (unsigned)blCount, blStamp[0] ? "  " : "", blStamp);
+      drawText(&SKI_SM, b, x + 14, y + 8, sweepCompare ? C_TEAL : C_MUTE);
+    } else
+      drawText(&SKI_SM, "No baseline yet", x + 14, y + 8, C_MUTE);
+    int bw3 = (w - 28 - 12) / 3, bx0 = x + 14, by = y + 28;
+    rrFill(bx0, by, bw3, 30, 9, sweepLearn ? C_ALERT : C_CARD2);
+    textMid(&SKI_SM, sweepLearn ? "STOP" : "LEARN", bx0 + bw3 / 2, by + 15, C_INK);
+    addBtn(B_SWEEP, 4, bx0, by, bw3, 30);
+    rrFill(bx0 + bw3 + 6, by, bw3, 30, 9, sweepCompare ? C_TEAL : C_CARD2);
+    textMid(&SKI_SM, "COMPARE", bx0 + bw3 + 6 + bw3 / 2, by + 15, sweepCompare ? C_BG : C_INK);
+    addBtn(B_SWEEP, 5, bx0 + bw3 + 6, by, bw3, 30);
+    snprintf(b, sizeof(b), "%d min", (int)blLearnMin);
+    rrFill(bx0 + 2 * bw3 + 12, by, bw3, 30, 9, C_CARD2);
+    textMid(&SKI_SM, b, bx0 + 2 * bw3 + 12 + bw3 / 2, by + 15, C_MUTE);
+    addBtn(B_SWEEP, 6, bx0 + 2 * bw3 + 12, by, bw3, 30);
+    y += HC2 + G;
+    card(x, y, w, 78);
+    drawText(&SKI_SM, "Learn where you will sweep.", x + 14, y + 8, C_MUTE);
+    drawText(&SKI_SM, "COMPARE lists what is not in it.", x + 14, y + 26, C_MUTE);
+    drawText(&SKI_SM, "Phones with private addresses", x + 14, y + 44, C_DIM);
+    drawText(&SKI_SM, "change address: not recognised.", x + 14, y + 60, C_DIM);
+    y += 78 + G;
+    snprintf(b, sizeof(b), "New devices stronger than %d dBm", (int)swMinSig);
+    card(x, y, w, 36);
+    drawText(&SKI_SM, b, x + 14, y + 11, C_INK);
+    addBtn(B_SWEEP, 9, x, y, w, 36);
+  } else {  // ---- the lists
+    if (swView == 1) {
+      snprintf(b, sizeof(b), "Stronger than %d dBm  (tap)", (int)swMinSig);
+      card(x, y, w, 34);
+      drawText(&SKI_SM, b, x + 14, y + 9, C_MUTE);
+      addBtn(B_SWEEP, 9, x, y, w, 34);
+      y += 34 + G;
+    }
+    if (!nr) {
+      card(x, y, w, 38);
+      drawText(&SKI_SM,
+               swView == 0 ? (termOn ? "No finds yet: ARM, then START" : "No finds yet: arm a group, then START")
+                           : (sweepCompare ? "Nothing new so far" : "Learn a baseline, then COMPARE"),
+               x + 14, y + 11, C_MUTE);
+      y += 44;
+    }
+    for (int k = 0; k < nr; k++, y += HR + G) {
+      // (before the visibility test: buttons are registered on the first strip pass only)
+      if (swView == 0)
+        addBtn(B_SWEEP, 70 + idx[k], x, y, w, HR);
+      else
+        addBtn(B_SWEEP, 40 + idx[k], x + w - 50, y + 4, 44, 32);
+      if (!rowsVisible(y, HR))
+        continue;
+      card(x, y, w, HR);
+      char lab[32], r1[20];
+      int best;
+      const int8_t* pk;
+      uint16_t col = C_TEAL;
+      if (swView == 0) {
+        int i = idx[k];
+        Contact c;
+        bool ok = getContact(swZone[i].mac, &c);
+        pk = swZone[i].pk;
+        best = swBest(pk);
+        if (ok) {
+          ellipsize(&SKI_MD, c.nick[0] ? c.nick : kindLabel(c), w - 100, lab, sizeof(lab));
+          col = famColor(c.fam);
+        } else {
+          macStr(swZone[i].mac, r1);
+          snprintf(lab, sizeof(lab), "%s", r1 + 9);
+        }
+      } else {
+        int i = idx[k];
+        pk = swNew[i].zpk;
+        best = swBest(pk);
+        col = C_AMBER;
+        if (swNew[i].name[0])
+          ellipsize(&SKI_MD, swNew[i].name, w - 150, lab, sizeof(lab));
+        else {
+          macStr(swNew[i].mac, r1);
+          snprintf(lab, sizeof(lab), "%s %s", swNew[i].radio == RAD_BLE ? "BLE" : "Wi-Fi", r1 + 9);
+        }
+        rrFill(x + w - 50, y + 8, 40, 24, 8, C_CARD2);
+        textMid(&SKI_SM, "OK", x + w - 30, y + 20, C_TEAL);
+      }
+      disc(x + 12, y + 14, 4, col);
+      drawText(&SKI_MD, lab, x + 22, y + 5, C_INK);
+      if (swView == 0) {
+        if (best >= 0)
+          snprintf(r1, sizeof(r1), "R%d  %d", best + 1, (int)pk[best]);
+        else
+          snprintf(r1, sizeof(r1), "--");
+        textR(&SKI_MDB, r1, x + w - 12, y + 6, best >= 0 ? C_AMBER : C_DIM);
+      } else {
+        if (best >= 0)
+          snprintf(r1, sizeof(r1), "R%d %d", best + 1, (int)pk[best]);
+        else
+          snprintf(r1, sizeof(r1), "%d", (int)swNew[idx[k]].best);
+        textR(&SKI_SM, r1, x + w - 60, y + 9, C_MUTE);
+      }
+      swBars(x + 12, y + 28, w - 24, 16, pk, best);
+    }
+    if (swView == 0 || nr) {
+      card(x, y, w, 36);
+      drawText(&SKI_SM, "SAVE results to a file", x + 14, y + 11, C_INK);
+      addBtn(B_SWEEP, 10, x, y, w, 36);
+    }
+  }
+  // ---- pinned: the room control and the tabs
+  clipSet(0, top, W, pinH);
+  y = top;
+  card(x, y, w, HC1);
+  if (!swRec) {
+    drawText(&SKI_MD, "Walkthrough", x + 14, y + 5, C_INK);
+    drawText(&SKI_SM, "mark each room", x + 14, y + 25, C_MUTE);
+    rrFill(x + w - 92, y + 7, 80, 32, 10, C_AMBER);
+    textMid(&SKI_MDB, "START", x + w - 52, y + 23, C_BG);
+    addBtn(B_SWEEP, 1, x + w - 92, y + 7, 80, 32);
+  } else {
+    snprintf(b, sizeof(b), "ROOM %d", swRoom + 1);
+    drawText(&SKI_MDB, b, x + 14, y + 5, C_AMBER);
+    snprintf(b, sizeof(b), "%d followed", swZoneN);
+    drawText(&SKI_SM, b, x + 14, y + 25, C_MUTE);
+    rrFill(x + w - 138, y + 7, 76, 32, 10, C_AMBER);
+    textMid(&SKI_MDB, "NEXT", x + w - 100, y + 23, C_BG);
+    addBtn(B_SWEEP, 2, x + w - 138, y + 7, 76, 32);
+    rrFill(x + w - 56, y + 7, 46, 32, 10, C_CARD2);
+    textMid(&SKI_SM, "END", x + w - 33, y + 23, C_INK);
+    addBtn(B_SWEEP, 3, x + w - 56, y + 7, 46, 32);
+  }
+  y += HC1 + G;
+  {
+    int nn = 0;
+    {
+      int t2[SW_NEW];
+      nn = swNewShown(t2, SW_NEW);
+    }
+    int sw3 = (w - 12) / 3;
+    snprintf(b, sizeof(b), "FINDS %d", swZoneN);
+    rrFill(x, y, sw3, HT, 9, swView == 0 ? C_AMBER : C_CARD2);
+    textMid(&SKI_SM, b, x + sw3 / 2, y + HT / 2, swView == 0 ? C_BG : C_INK);
+    addBtn(B_SWEEP, 7, x, y, sw3, HT);
+    snprintf(b, sizeof(b), "NEW %d", nn);
+    rrFill(x + sw3 + 6, y, sw3, HT, 9, swView == 1 ? C_AMBER : C_CARD2);
+    textMid(&SKI_SM, b, x + sw3 + 6 + sw3 / 2, y + HT / 2, swView == 1 ? C_BG : C_INK);
+    addBtn(B_SWEEP, 8, x + sw3 + 6, y, sw3, HT);
+    rrFill(x + 2 * sw3 + 12, y, sw3, HT, 9, swView == 2 ? C_AMBER : C_CARD2);
+    textMid(&SKI_SM, "BASELINE", x + 2 * sw3 + 12 + sw3 / 2, y + HT / 2,
+            swView == 2 ? C_BG : (sweepLearn || sweepCompare ? C_TEAL : C_INK));
+    addBtn(B_SWEEP, 11, x + 2 * sw3 + 12, y, sw3, HT);
+  }
+  // (a page of the menu: the bar below is the page bar)
+  clipReset();
+  drawTitle("Sweep", false);
+}
+static Screen huntFrom = SCR_MAIN;  // where tracking was started from
+#include "Extras_Screens.h"
 static void drawScreen() {
   switch (screen) {
     case SCR_BOOT:
@@ -14417,12 +15701,15 @@ static void drawScreen() {
     case SCR_TCAL:
       break;
 #endif
+    default:
+      xDraw(screen);
+      break;
   }
   // find / tracker banner (slides in under the header)
   if (bannerActive() && screen != SCR_BOOT && screen != SCR_PORTAL && screen != SCR_TCAL)
     drawBanner();
   // message pill, fades out
-  if ((screen == SCR_MAIN || screen == SCR_IGN || screen == SCR_FILES) && (int32_t)(toastUntil - gNow) > 0) {
+  if ((screen == SCR_MAIN || screen == SCR_IGN || screen == SCR_FILES || xOwns(screen)) && (int32_t)(toastUntil - gNow) > 0) {
     int32_t left = (int32_t)(toastUntil - gNow);
     uint8_t ta = left < 400 ? (uint8_t)(255 * left / 400) : 255;
     gOx = 0;
@@ -14493,6 +15780,7 @@ static void prepareFrame() {
     buildView(filterCat);
   else if (screen == SCR_HUNT)
     hcOk = getContact(huntMac, &hc);
+  xPrepare();
 }
 // scratch for the transposed strip (rotated modes)
 static uint16_t* fbT = nullptr;
@@ -14682,7 +15970,7 @@ static void renderRange(int y0, int y1) {  // PHYSICAL rows
       regBtns = false;
     drawScreen();
     if (termOn)
-      termPost(by, rows);
+      lookPost(by, rows);
     pushStrip(by, rows);
     if (hunting && screen == SCR_HUNT)
       huntPingTick(millis());
@@ -14700,13 +15988,15 @@ static void present() {
   renderRange(a, b);
 }
 static int depthOf(Screen s) {
+  if (xOwns(s))
+    return xDepth(s);
   switch (s) {
     case SCR_BOOT:
       return -1;
     case SCR_MAIN:
       return 0;
     case SCR_HUNT:
-      return 2;
+      return 4;
     default:
       return 1;
   }
@@ -14772,7 +16062,7 @@ static void slideCover(int dir) {
       fillRectP(0, by, PW, rows, C_BG);
       drawScreen();
       if (termOn)
-        termPost(by, rows);
+        lookPost(by, rows);
       if (rot & 1) {
         slideStripLand(by, rows, off, dir);
         continue;
@@ -14794,7 +16084,6 @@ static void slideCover(int dir) {
   }
   regBtns = true;
 }
-static Screen huntFrom = SCR_MAIN;
 static void onLeave(Screen s) {
   if (s == SCR_CAL)
     calLeave();
@@ -14802,7 +16091,7 @@ static void onLeave(Screen s) {
   if (s == SCR_TCAL)
     tcalLeave();
 #endif
-  if (s == SCR_HUNT) {
+  if ((s == SCR_HUNT || s == SCR_INSPECT) && !xKeepHunt) {
     hunting = false;
     bleHold(false);
     sliceWifi = true;
@@ -14840,13 +16129,17 @@ static void navigate(Screen s) {
     return;
   Screen old = screen;
   int dir = (depthOf(s) >= depthOf(old)) ? 1 : -1;
+  // Track and Inspect belong together: the device stays tracked between the two
+  xKeepHunt = (old == SCR_HUNT && s == SCR_INSPECT) || (old == SCR_INSPECT && s == SCR_HUNT);
   onLeave(old);
+  xKeepHunt = false;
   screen = s;
   for (int i = N_PAGES; i < N_PAGES + 8; i++) {
     scArr[i].y = scArr[i].v = 0;
     scArr[i].drag = false;
   }
   pressId = B_NONE;
+  xEnter(s, old);
   if (s == SCR_FILES)
     loadFiles();
   if (s == SCR_SCAN && old != SCR_HUNT)
@@ -14867,6 +16160,9 @@ static void navigate(Screen s) {
 static void startHunt(const Contact& c) {
   memcpy(huntMac, c.mac, 6);
   hunting = true;
+  xHuntBle = (c.radio == RAD_BLE);
+  xTrackRaw = linkTgt = false;
+  inspReset();
   huntEma = huntShown = c.ema;
   huntLastSeen = c.lastMs;
   huntSampleMs = millis();
@@ -14951,9 +16247,11 @@ static void armChanged(bool wasOff) {
   radioDirtyAt = millis();
 }
 static Screen backTarget() {
+  if (xOwns(screen))
+    return xBack(screen);
   switch (screen) {
     case SCR_HUNT:
-      return huntFrom == SCR_SCAN ? SCR_SCAN : SCR_MAIN;
+      return (huntFrom == SCR_SCAN || huntFrom == SCR_HOUSEL || huntFrom == SCR_GPS) ? huntFrom : SCR_MAIN;
     case SCR_SCAN:
     case SCR_INFO:
     case SCR_FILES:
@@ -15019,6 +16317,13 @@ static void setTerm(bool on) {
   needRender = true;
 }
 static const Tone SND_ALS[] = {{2000, 40}, {0, 40}, {260, 30}, {160, 60}};  // the HUD ping, as a confirmation
+static void setLook(int m) {  // 3 = TACTICAL, 4 = CYBERDECK, 0 = off
+  applyThemeMode(m);
+  savePrefs();
+  sndPlay(SND_FIND, 3);
+  showToast(m == 3 ? "TACTICAL look on" : (m == 4 ? "CYBERDECK look on" : "Normal look"));
+  needRender = true;
+}
 static void setHud(bool on) {
   applyThemeMode(on ? 2 : 0);
   savePrefs();
@@ -15029,8 +16334,18 @@ static void setHud(bool on) {
 }
 static void setRowTap(int id) {
   switch (id) {
+    case 40:
+      tapBlip();
+      navigate(SCR_TOOLS);
+      return;
+    case 41:
+      setLook(tacOn ? 0 : 3);
+      return;
+    case 42:
+      setLook(deckOn ? 0 : 4);
+      return;
     case 20:
-      setTerm(!(termOn && !hudOn));
+      setTerm(!(termOn && !hudOn && !tacOn && !deckOn));
       return;
     case 21:
       setHud(!hudOn);
@@ -15051,6 +16366,10 @@ static void setRowTap(int id) {
       return;
     case 4:
       followMin = followMin == 0 ? 5 : (followMin == 5 ? 10 : (followMin == 10 ? 20 : 0));
+      break;
+    case 18:
+      rogueWatch = !rogueWatch;
+      showToast(rogueWatch ? "Rogue Wi-Fi alert on (de-auth, twin, karma)" : "Rogue Wi-Fi alert off");
       break;
     case 15:
       skimWatch = !skimWatch;
@@ -15150,6 +16469,14 @@ static void cycleListView() {
   needRender = true;
 }
 static void onBtn(uint8_t id, int8_t arg) {
+  if (id == B_SWEEP) {
+    sweepTap(arg);
+    return;
+  }
+  if (id == B_X || (id == B_NAV && xOwns(screen))) {
+    xBtn(id, arg);
+    return;
+  }
   if (id == B_BANNER) {
     bannerTapped();
     return;
@@ -15271,6 +16598,8 @@ static void onBtn(uint8_t id, int8_t arg) {
       if (id == B_NAV) {
         if (arg == 0)
           goBack();
+        else if (arg == 3)
+          xInspOpen();
         else {
           muted = !muted;
           tapBlip();
@@ -15373,6 +16702,8 @@ static void onListTap(int x, int y) {
 }
 // ---- Touch state machine ---------------------------------------------------
 static bool screenScrollable() {
+  if (xOwns(screen))
+    return screen != SCR_MAP;
   // (the Self-test is longer than the screen: it could not be scrolled before)
   if (screen == SCR_SCAN || screen == SCR_INFO || screen == SCR_FILES || screen == SCR_TEST)
     return true;
@@ -15482,6 +16813,8 @@ static void touchMove(int x, int y, uint32_t now) {
     setSliderFromX(x);
     return;
   }
+  if (xTouchMove(x, y, tsx, tsy))
+    return;
   int dx = x - tsx, dy = y - tsy;
   if (!tDrag && !tSwipe && !tPager) {
     if (screenScrollable() && abs(dy) > 9 && abs(dy) > abs(dx)) {
@@ -15601,6 +16934,7 @@ static void touchUpImpl(uint32_t now) {
 }
 static void touchUp(uint32_t now) {
   touchUpImpl(now);
+  xTouchDone();
   pressTicked = false;
 }
 static void pollTouch(uint32_t now) {
@@ -15790,12 +17124,13 @@ void loop() {
   if (portalOn)
     web.handleClient();
   serviceHunt(now, dt);
-  if (dimEnabled() && !dimmed && screen != SCR_BOOT && screen != SCR_HUNT && screen != SCR_PORTAL &&
+  xLoop(now);
+  if (dimEnabled() && !dimmed && screen != SCR_BOOT && screen != SCR_HUNT && screen != SCR_INSPECT && screen != SCR_PORTAL &&
       screen != SCR_CAL && screen != SCR_TCAL && (int32_t)(now - lastTouchMs) > (int32_t)dimAfterMs()) {
     dimmed = true;
     blTarget = imax(12, bright / 6);
   }
-  if (dimEnabled() && dimmed && !screenOff && screen != SCR_HUNT && screen != SCR_PORTAL && screen != SCR_CAL &&
+  if (dimEnabled() && dimmed && !screenOff && screen != SCR_HUNT && screen != SCR_INSPECT && screen != SCR_PORTAL && screen != SCR_CAL &&
       screen != SCR_TCAL && (int32_t)(now - lastTouchMs) > (int32_t)sleepAfterMs()) {
     panelSleep(true);
   }  // display OFF: burn-in + battery
@@ -15824,7 +17159,7 @@ void loop() {
     lastList = now;
     needRender = true;
   }
-  if (screen == SCR_MAIN && (curPage() == 2 || curPage() == 3) && now - lastList > 1000) {
+  if (screen == SCR_MAIN && curPage() >= 2 && curPage() <= 4 && now - lastList > 1000) {
     lastList = now;
     needRender = true;
   }
@@ -15916,6 +17251,7 @@ void setup() {
   touchWake();
   pmuInit();
   fsOk = mountFs();
+  xSetup();
   Serial.printf("free heap %u  storage %s\n", (unsigned)ESP.getFreeHeap(),
                 fsOk ? (fsStore == (fs::FS*)&SD ? "SD" : "flash") : "FAIL");
   statReset();

@@ -1,6 +1,6 @@
 # Building from source
 
-The firmware is one Arduino sketch: `src/HUNTR-SEEKR_C5_CYD/HUNTR-SEEKR_C5_CYD.ino`, with two font data files beside it. The folder name must stay the same as the `.ino` name.
+The firmware is one Arduino sketch: `src/HUNTR-SEEKR_C5_CYD/HUNTR-SEEKR_C5_CYD.ino`, with its header files (`.h`) beside it. The folder name must stay the same as the `.ino` name.
 
 ## What you need
 
@@ -23,7 +23,7 @@ Stock TFT_eSPI does not support the ESP32-C5. Follow [../config/README.md](../co
 ## Build in the Arduino IDE
 
 1. Install the board package and the libraries above.
-2. Open `src/HUNTR-SEEKR_C5_CYD/HUNTR-SEEKR_C5_CYD.ino`. The three files in that folder must stay together.
+2. Open `src/HUNTR-SEEKR_C5_CYD/HUNTR-SEEKR_C5_CYD.ino`. All the files in that folder must stay together. The first build is slow because `Vendors.h` holds a large table.
 3. Choose **Tools** settings:
    - Board: "ESP32C5 Dev Module"
    - USB CDC On Boot: "Enabled"

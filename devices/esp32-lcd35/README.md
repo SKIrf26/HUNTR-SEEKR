@@ -44,6 +44,30 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 
 **Differences from the other boards:** eight groups (the chip has no 802.15.4 radio, so no Zigbee/Thread), 2.4 GHz only, and no AIM direction feature (the board has no motion sensor).
 
+## New: the Tools screens (26 Dec 2026)
+
+- **Tools screen** (**SETUP > Tools**): one place for the new screens below.
+- **Drones**: every drone heard by Remote ID with its position, height, speed and heading, and the position its pilot broadcast.
+- **Map**: a plain north-up plot with a scale bar (no map pictures). This board has no GPS input, so it shows the positions that drones and pilots broadcast, not your own.
+- **BT house**: every Bluetooth address heard, sorted by the kind of device (TV, speaker, light, phone, printer and so on). Tap a kind for the list, then a device to track it.
+- **Channels**: how busy each 2.4 GHz Wi-Fi channel is, with a history and the strongest networks. It only listens. Normal scanning pauses while it runs.
+- **Inspect** (INFO on the Track screen): the maker of the tracked device, what its last frame said (security, Wi-Fi generation, country, services), its first bytes, who it is talking to (LINKS), and who is sending de-authentication frames with their reason codes.
+- **Capture**: Wi-Fi frames saved to the microSD card as `skiscan_pcap_<session>_<part>.pcap`, which opens in Wireshark. Off at every start.
+- **Drone log**: every Remote ID position heard, one line each, in `skiscan_rid_<session>.csv`.
+- **Hunt focus**: while you track one device, the radio stays with it instead of scanning everything.
+- **Diagnostics**: writes a short report (`skiscan_diag.txt`) that helps with bug reports. It holds no device addresses.
+- **Power** (sleep or restart) in Tools.
+- **Two new looks**, TACTICAL and CYBERDECK, in SETUP.
+- **Richer session log**: drone speed and heading, and the pilot position and operator ID.
+- **POLICE type**: police radios, light bars and sirens, speed radar and car docks get their own label and are listed under the AXON group. New address blocks for these makers were added.
+- **Detection lists**: the fleet routers from Cradlepoint, Sierra Wireless and Peplink are now low confidence instead of medium, because ordinary businesses use them too. The lists are identical on all eight boards.
+
+> Compiled for this board, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on a real board.**
+
+Not on this board: GPS (no free pins for a module); AIM (no motion sensor).
+
+How to use them: [help/5_TOOLS.txt](help/5_TOOLS.txt). The PDF user guide does not describe them yet.
+
 ## Install
 
 You need the **Waveshare ESP32-Touch-LCD-3.5** board and a USB-C **data** cable. Not sure where to start? Read [READ_ME_FIRST.txt](READ_ME_FIRST.txt) and the [help folder](help/).

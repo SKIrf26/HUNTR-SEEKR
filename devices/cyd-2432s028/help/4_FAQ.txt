@@ -43,7 +43,7 @@ Does it save what it finds?
   Use a FAT32 card, fitted before you switch the board on.
 
 Can I add my own devices to detect?
-  Yes: your own rules ("signatures") can be added, up to 128; see the user guide, section 9.3. A sigs_update.txt file
+  Yes: your own rules ("signatures") can be added, up to 64; see the user guide, section 9.3. A sigs_update.txt file
   on the microSD card is read as well, so a list from someone else can simply be copied onto the card.
 
 How do I update?

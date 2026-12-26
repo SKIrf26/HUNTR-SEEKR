@@ -37,3 +37,19 @@ Hardware-address blocks were read from the public IEEE registry (a registered ad
 
 ## About the 15 Dec 2026 signature update
 Hardware-address blocks were read from the public IEEE registry (a registered address block is a fact, not a creative work). The choice of what to include, what to grade low, and what to leave out was cross-checked against the published lists and audits in [skizzophrenic/SquachWatch-CYD](https://github.com/skizzophrenic/SquachWatch-CYD) (GPL v3, the same licence as this project), [MaxwellDPS/Flock-You-Android](https://github.com/MaxwellDPS/Flock-You-Android) (GPL-3.0; its own audit found that F4:CE:36 belongs to Nordic Semiconductor, not Axon, and that two sightings a few minutes apart is traffic, not a tail), [valleytechsolutions/Dragon-Detector](https://github.com/valleytechsolutions/Dragon-Detector) (MIT), and the WardriveESP tool names from RocketGod's WardriveESP (MIT). Only facts (identifiers) were used; no source code was copied. A match on a hardware address, a name or a service identifier is a hint, never proof.
+
+## About the "what is it" names, maker names and BT HOUSE (26 Dec 2026)
+These tables only name things on the BT HOUSE and Inspect screens. They never raise an alert.
+
+| Source | Used for | Licence |
+|---|---|---|
+| Theengs Decoder | Device conditions and names; the condition check in `names_core.h` is a port of its `checkDeviceMatch` | GPL 3.0, the same licence as this project ([LICENSE](LICENSE)) |
+| Home Assistant | Bluetooth matchers, address prefixes and integration names | Apache 2.0, [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) |
+| Zephyr Project | Names of the Bluetooth appearance values | Apache 2.0, [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) |
+| GhostESP | Model numbers only | GPL 3.0 ([LICENSE](LICENSE)) |
+| zigbee-herdsman | Zigbee and Matter manufacturer codes | MIT, [licenses/MIT-zigbee-herdsman.txt](licenses/MIT-zigbee-herdsman.txt) |
+| oui-data (silverwind) | The IEEE address-block list in machine-readable form | BSD 2-Clause, [licenses/BSD-2-Clause-oui-data.txt](licenses/BSD-2-Clause-oui-data.txt) |
+| Wireshark manufacturer list | Older IEEE address blocks (IAB) that are no longer in the current list | GPL 2.0 or later; used here under GPL 3.0 ([LICENSE](LICENSE)) |
+| bluetooth-numbers-database (Nordic Semiconductor) | Standard Bluetooth service names | BSD 3-Clause, [licenses/BSD-3-Clause-Nordic-bluetooth-numbers-database.txt](licenses/BSD-3-Clause-Nordic-bluetooth-numbers-database.txt) |
+
+The data was converted to C tables, shortened and packed for this project (changed files). The maker of an address block says nothing about who owns or uses a device.

@@ -1,6 +1,6 @@
 # Building from source
 
-The firmware is one Arduino sketch: `src/HUNTR-SEEKR_CYD_2432S028/HUNTR-SEEKR_CYD_2432S028.ino`, with two font data files beside it. The folder name must stay the same as the `.ino` name.
+The firmware is one Arduino sketch: `src/HUNTR-SEEKR_CYD_2432S028/HUNTR-SEEKR_CYD_2432S028.ino`, with its header files (`.h`) beside it. The folder name must stay the same as the `.ino` name.
 
 ## What you need
 
@@ -23,7 +23,7 @@ TFT_eSPI reads its pins and display driver from a file inside the library. Follo
 ## Build in the Arduino IDE
 
 1. Install the board package and the libraries above.
-2. Open `src/HUNTR-SEEKR_CYD_2432S028/HUNTR-SEEKR_CYD_2432S028.ino`. The three files in that folder must stay together.
+2. Open `src/HUNTR-SEEKR_CYD_2432S028/HUNTR-SEEKR_CYD_2432S028.ino`. All the files in that folder must stay together. The first build is slow because `Vendors.h` holds a large table.
 3. Choose **Tools** settings:
    - Board: "ESP32 Dev Module"
    - Flash Size: "4MB (32Mb)"

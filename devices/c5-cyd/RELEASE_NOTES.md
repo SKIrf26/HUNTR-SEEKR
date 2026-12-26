@@ -16,6 +16,31 @@ First public release for the **NM-CYD-C5** board (ESP32-C5, 2.8 inch touch scree
 - **SETUP > Screen colors** corrects a board whose display shows swapped or inverted colours (Normal, Swap R/B, Invert, Swap + invert)
 - Illustrated user guide included (PDF, normal and booklet), plain-text help and the full source code
 
+## Feature update (26 Dec 2026)
+Compiled for this board, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on a real board.** How to use the new screens: `help/5_TOOLS.txt`.
+
+- **Tools screen** (**SETUP > Tools**): one place for the new screens below.
+- **GPS**: fix, position, height, speed, heading, grid square, satellites used and in view, a sky plot and signal bars, and SAVE for a waypoint. It needs a GPS module (optional extra).
+- **Drones and pilots**, on the GPS screen: every drone heard by Remote ID with its position, height, speed and heading, and the position its pilot broadcast.
+- **Map**: a plain north-up plot with a scale bar (no map pictures). You, the track you walked, your finds at the place their signal was strongest, drones and pilots.
+- **BT house**: every Bluetooth address heard, sorted by the kind of device (TV, speaker, light, phone, printer and so on). Tap a kind for the list, then a device to track it.
+- **Channels**: how busy each 2.4 GHz Wi-Fi channel is, with a history and the strongest networks. It only listens. Normal scanning pauses while it runs.
+- **Inspect** (INFO on the Track screen): the maker of the tracked device, what its last frame said (security, Wi-Fi generation, country, services), its first bytes, who it is talking to (LINKS), and who is sending de-authentication frames with their reason codes.
+- **Capture**: Wi-Fi frames saved to the microSD card as `skiscan_pcap_<session>_<part>.pcap`, which opens in Wireshark. Off at every start.
+- **Drone log**: every Remote ID position heard, one line each, in `skiscan_rid_<session>.csv`.
+- **Hunt focus**: while you track one device, the radio stays with it instead of scanning everything.
+- **Diagnostics**: writes a short report (`skiscan_diag.txt`) that helps with bug reports. It holds no device addresses.
+- **Restart** in Tools.
+- **Two new looks**, TACTICAL and CYBERDECK, in SETUP.
+- **SWEEP page**: walk through rooms and mark each one, learn a baseline of what is normally there, and see what is new. This board did not have it before.
+- **Richer session log**: GPS height, accuracy, satellites and time, the place where the signal was strongest, drone speed and heading, and the pilot position and operator ID. With a GPS fix the log is also saved as a WiGLE upload file (`_wigle.csv`), next to the KML and GeoJSON files.
+- **POLICE type**: police radios, light bars and sirens, speed radar and car docks get their own label and are listed under the AXON group. New address blocks for these makers were added.
+- **Detection lists**: the fleet routers from Cradlepoint, Sierra Wireless and Peplink are now low confidence instead of medium, because ordinary businesses use them too. The lists are identical on all eight boards.
+
+Not on this board: AIM (no motion sensor).
+
+The PDF user guide was made before this update and does not describe the new screens.
+
 ## List sync (18 Dec 2026)
 All eight boards now carry identical detection tables, and the Bluetooth company list has the 54 newest Bluetooth SIG numbers (4,076 names in all). No detection results change. The C5 image on this page was rebuilt: the earlier one still had the October lists. See `CHANGELOG.md` and the one-page `HUNTR-SEEKR_List_Sync_2026-12-18.pdf` in `docs/`. Compiled and linked; not yet run on a real board with these lists.
 

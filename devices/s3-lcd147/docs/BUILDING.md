@@ -1,6 +1,6 @@
 # Building from source
 
-The firmware is one Arduino sketch: `src/HUNTR-SEEKR_S3_LCD147/HUNTR-SEEKR_S3_LCD147.ino`, with two font data files beside it. The folder name must stay the same as the `.ino` name.
+The firmware is one Arduino sketch: `src/HUNTR-SEEKR_S3_LCD147/HUNTR-SEEKR_S3_LCD147.ino`, with its header files (`.h`) beside it. The folder name must stay the same as the `.ino` name.
 
 ## What you need
 
@@ -22,7 +22,7 @@ The display is driven by GFX Library for Arduino, which is configured entirely f
 ## Build in the Arduino IDE
 
 1. Install the board package and the libraries above.
-2. Open `src/HUNTR-SEEKR_S3_LCD147/HUNTR-SEEKR_S3_LCD147.ino`. The three files in that folder must stay together.
+2. Open `src/HUNTR-SEEKR_S3_LCD147/HUNTR-SEEKR_S3_LCD147.ino`. All the files in that folder must stay together. The first build is slow because `Vendors.h` holds a large table.
 3. Choose **Tools** settings:
    - Board: "ESP32S3 Dev Module"
    - USB CDC On Boot: "Enabled"

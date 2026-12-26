@@ -1,6 +1,6 @@
 # Building from source
 
-The firmware is one Arduino sketch: `src/HUNTR-SEEKR_ESP32_LCD35/HUNTR-SEEKR_ESP32_LCD35.ino`, with two font data files beside it. The folder name must stay the same as the `.ino` name.
+The firmware is one Arduino sketch: `src/HUNTR-SEEKR_ESP32_LCD35/HUNTR-SEEKR_ESP32_LCD35.ino`, with its header files (`.h`) beside it. The folder name must stay the same as the `.ino` name.
 
 ## What you need
 
@@ -19,7 +19,7 @@ The Wi-Fi, file-system, SD and OTA code come with the board package. No display 
 ## Build in the Arduino IDE
 
 1. Install the board package and the libraries above.
-2. Open `src/HUNTR-SEEKR_ESP32_LCD35/HUNTR-SEEKR_ESP32_LCD35.ino`. The three files in that folder must stay together.
+2. Open `src/HUNTR-SEEKR_ESP32_LCD35/HUNTR-SEEKR_ESP32_LCD35.ino`. All the files in that folder must stay together. The first build is slow because `Vendors.h` holds a large table.
 3. Choose **Tools** settings:
    - Board: "ESP32 Dev Module"
    - Flash Size: "16MB (128Mb)" (or "4MB (32Mb)")

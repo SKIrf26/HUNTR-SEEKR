@@ -13,6 +13,7 @@ Log times are blank or amber.............. Open the Live page from your phone (h
 My phone cannot join the board's Wi-Fi.... help/3_TROUBLESHOOTING.txt, G
 How do I update to a newer release?....... Flash the new .bin again, or use the phone update page
                                            (help/2_FLASHING.txt)
+The Tools screens (GPS, map, BT house ...) ... help/5_TOOLS.txt
 Anything else............................. help/4_FAQ.txt and the user guide (docs folder)
 
 If it is still stuck, open an issue on the project page (Bug report form). Include the release name shown on the

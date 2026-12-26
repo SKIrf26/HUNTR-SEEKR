@@ -38,7 +38,7 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 - Groups can be armed and disarmed in any order; Wi-Fi and Bluetooth groups keep working together, with a **Bluetooth share** option for when Bluetooth finds are slow
 - **Track** screen: a live signal-strength (dBm) display with audible feedback so you can walk toward a source
 - Wide maker lists, including many camera makers (Amcrest, Lorex, Hikvision, Dahua, Axis, Uniview, Vivotek, Hanwha), home-camera and doorbell makers (Ring, Wyze, Arlo, Blink, Eufy, Canary, Swann, Abode), gunshot sensors, device-fingerprint codes and Bluetooth spam detection
-- Custom signatures (oui, ssid, ble, cid, uuid and ie rules, up to 128) and a signature update file (`sigs_update.txt`)
+- Custom signatures (oui, ssid, ble, cid, uuid and ie rules, up to 64) and a signature update file (`sigs_update.txt`)
 - Tracker "following" alert, ignore list, scenes, session report and logs (saved to a microSD card or the board's flash; a GPS module adds your position to the log)
 - Discreet mode, power saver, landscape and portrait screens, touch calibration, and a Screen colors setting that corrects boards whose display shows swapped or inverted colours
 - Phone page over the board's own Wi-Fi hotspot: live view and clock sync
@@ -53,6 +53,33 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 </tr>
 <tr align="center"><td>Groups</td><td>Finds</td><td>Track</td><td>Report</td></tr>
 </table>
+
+## New: the Tools screens (26 Dec 2026)
+
+- **Tools screen** (**SETUP > Tools**): one place for the new screens below.
+- **GPS**: fix, position, height, speed, heading, grid square, satellites used and in view, a sky plot and signal bars, and SAVE for a waypoint. It needs a GPS module (optional extra).
+- **Drones and pilots**, on the GPS screen: every drone heard by Remote ID with its position, height, speed and heading, and the position its pilot broadcast.
+- **Map**: a plain north-up plot with a scale bar (no map pictures). You, the track you walked, your finds at the place their signal was strongest, drones and pilots.
+- **BT house**: every Bluetooth address heard, sorted by the kind of device (TV, speaker, light, phone, printer and so on). Tap a kind for the list, then a device to track it.
+- **Channels**: how busy each 2.4 GHz Wi-Fi channel is, with a history and the strongest networks. It only listens. Normal scanning pauses while it runs.
+- **Inspect** (INFO on the Track screen): the maker of the tracked device, what its last frame said (security, Wi-Fi generation, country, services), its first bytes, who it is talking to (LINKS), and who is sending de-authentication frames with their reason codes.
+- **Capture**: Wi-Fi frames saved to the microSD card as `skiscan_pcap_<session>_<part>.pcap`, which opens in Wireshark. Off at every start.
+- **Drone log**: every Remote ID position heard, one line each, in `skiscan_rid_<session>.csv`.
+- **Hunt focus**: while you track one device, the radio stays with it instead of scanning everything.
+- **Diagnostics**: writes a short report (`skiscan_diag.txt`) that helps with bug reports. It holds no device addresses.
+- **Restart** in Tools.
+- **Two new looks**, TACTICAL and CYBERDECK, in SETUP.
+- **SWEEP page**: walk through rooms and mark each one, learn a baseline of what is normally there, and see what is new. This board did not have it before.
+- **Detection checks this board was missing**: rogue Wi-Fi alerts (DEAUTH, TWIN, KARMA) and fixed-address probe listing (PROBE), device fingerprint codes with `ie` rules for them, Drone Remote ID over Wi-Fi Aware, and Bluetooth spam detection, `uuid` rules and the `sigs_update.txt` file.
+- **Richer session log**: GPS height, accuracy, satellites and time, the place where the signal was strongest, drone speed and heading, and the pilot position. With a GPS fix the log is also saved as a WiGLE upload file (`_wigle.csv`), next to the KML and GeoJSON files.
+- **POLICE type**: police radios, light bars and sirens, speed radar and car docks get their own label and are listed under the AXON group. New address blocks for these makers were added.
+- **Detection lists**: the fleet routers from Cradlepoint, Sierra Wireless and Peplink are now low confidence instead of medium, because ordinary businesses use them too. The lists are identical on all eight boards.
+
+> Compiled for this board, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on a real board.**
+
+Not on this board: AIM (no motion sensor); a drone's operator ID, and room for more than 64 custom rules (this chip has the least memory).
+
+How to use them: [help/5_TOOLS.txt](help/5_TOOLS.txt). The PDF user guide does not describe them yet.
 
 ## Install
 

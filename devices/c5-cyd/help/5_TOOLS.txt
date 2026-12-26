@@ -1,0 +1,66 @@
+5. THE TOOLS SCREENS
+====================
+
+Open them from: SETUP page > Tools.
+They only listen. Nothing is sent, and nothing is connected to.
+
+New on 26 Dec 2026. Compiled and tried in a computer simulation, not yet run on a real board.
+The PDF user guide was made before these screens and does not describe them.
+
+GPS
+---
+  Needs a GPS module (optional), 9600 baud. Its TX goes to IO4 of the board.
+  NO DATA = nothing arrives. SEARCHING = the module works but has no fix yet: go outside and wait.
+  SAVE writes the position to skiscan_waypoints.csv.
+  Further down: every drone heard, with its own and its pilot's position.
+
+MAP
+---
+  A plain plot, north is up, with a scale bar. There are no map pictures.
+  Blue = you. A coloured dot = a find, at the place its signal was strongest.
+  Drag to move, - and + to zoom, FIT shows everything, tap a dot to read it.
+
+BT HOUSE
+--------
+  Counts the Bluetooth devices around you by kind: TV, light, speaker, phone and so on.
+  Tap a kind for its list, then a device to track it. Arm BT or TAGS first.
+  The numbers count addresses. Phones and earbuds change theirs every few minutes, so one phone can count many times.
+  Counting starts when you open this screen for the first time (to save memory).
+
+CHANNELS
+--------
+  START listens to Wi-Fi channels 1 to 13 and names the least crowded of 1, 6 and 11.
+  Normal scanning pauses while it runs, and goes on when you leave.
+
+INSPECT
+-------
+  On the Track screen: INFO.
+  RAW   = what the tracked device last sent: name, security, services, first bytes.
+  LINKS = which addresses it exchanges frames with, on the channel the radio is on.
+  KICK FRAMES IT SENT appears when it sends de-authentication frames: to whom, and the reason it gives.
+
+CAPTURE
+-------
+  Saves the Wi-Fi frames the radio hears to the microSD card (skiscan_pcap_...). Open the file in Wireshark.
+  A Wi-Fi group has to be armed. It is off again after every start.
+  Captured frames can contain other people's data. Check the law where you are before you use it.
+
+DRONE LOG
+---------
+  On: every drone position heard is written to skiscan_rid_... (one line each).
+
+HUNT FOCUS
+----------
+  On: while you track a device the radio stays with it. The reading is steadier, but other finds wait.
+
+DIAGNOSTICS
+-----------
+  Writes skiscan_diag.txt: memory, radio and GPS counters. Attach it to a bug report. It holds no device addresses.
+
+RESTART
+-------
+  Tap twice within 3 seconds.
+
+NOT ON THIS BOARD
+-----------------
+  AIM (no motion sensor).
