@@ -10,6 +10,13 @@ Does it find everything?
   are not in the lists, and a quiet device may be out of range. "Nothing found" never proves nothing is there, and a
   match is a hint, not proof.
 
+Why was something shown as Axon or Flock that is neither?
+  Older builds matched a brand name anywhere inside a longer name, so "Jaxon's iPhone" was shown as Axon. Builds made
+  after the check of 26 Dec 2026 need the whole word. Some hints remain: Flock cameras use radio modules that are also
+  in laptops, so a low or medium Flock find can be a laptop. High means a maker's own address block or a format nobody
+  else is known to use. Every rule is listed on GitHub in docs/device-database. If you still get a wrong one, please
+  report the name, type tag and confidence shown on the Track screen.
+
 What do the GUNSHOT and BODYCAM tags mean?
   GUNSHOT is a gunshot-detection sensor: ShotSpotter (SoundThinking), SDS, or Flock's Raven (found from its Bluetooth
   services). It is listed under the ALPR group. BODYCAM is a police body or in-car camera from a maker other than Axon
@@ -43,7 +50,7 @@ Does it save what it finds?
   Use a FAT32 card, fitted before you switch the board on.
 
 Can I add my own devices to detect?
-  Yes: your own rules ("signatures") can be added, up to 128; see the user guide, section 9.3. A sigs_update.txt file
+  Yes: your own rules ("signatures") can be added, up to 64; see the user guide, section 9.3. A sigs_update.txt file
   on the microSD card is read as well, so a list from someone else can simply be copied onto the card.
 
 How do I update?

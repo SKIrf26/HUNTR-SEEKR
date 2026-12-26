@@ -27,6 +27,7 @@ THE FASTEST WAY TO START
 
 Something not working?  -> open help/3_TROUBLESHOOTING.txt
 Quick answers           -> open help/4_FAQ.txt
+The new Tools screens   -> open help/5_TOOLS.txt
 
 
 WHAT IS IN THIS FOLDER

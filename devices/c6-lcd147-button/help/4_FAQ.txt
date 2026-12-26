@@ -18,6 +18,13 @@ Why one button?
   BOOT is the only button on the board that software can read. TAP moves to the next item, HOLD selects, LONG goes back,
   and the strip along the bottom of every screen shows what each one does.
 
+Why was something shown as Axon or Flock that is neither?
+  Older builds matched a brand name anywhere inside a longer name, so "Jaxon's iPhone" was shown as Axon. Builds made
+  after the check of 26 Dec 2026 need the whole word. Some hints remain: Flock cameras use radio modules that are also
+  in laptops, so a low or medium Flock find can be a laptop. High means a maker's own address block or a format nobody
+  else is known to use. Every rule is listed on GitHub in docs/device-database. If you still get a wrong one, please
+  report the name, type tag and confidence shown on the Track screen.
+
 What do the GUNSHOT and BODYCAM tags mean?
   GUNSHOT is a gunshot-detection sensor: ShotSpotter (SoundThinking), SDS, or Flock's Raven (found from its Bluetooth
   services). It is listed under the ALPR group. BODYCAM is a police body or in-car camera from a maker other than Axon

@@ -13,6 +13,43 @@ First build for the **Waveshare ESP32-Touch-LCD-3.5** (320 x 480 rounded-corner 
 - Tracker "following" alert, possible card-skimmer tags, session report, logs on a TF card, ignore list
 - Phone page over the board's own Wi-Fi (live view, clock sync, boot sound)
 
+## Detection check and device database (26 Dec 2026)
+Compiled for every board and checked on a computer against 91 sample signals. **Not yet run on a real board.** The earlier build of 26 Dec was run on this board; the check of the lists came after it.
+
+- **False Axon and Flock reports.** A brand name now has to stand as a whole word. Before, "Jaxon's iPhone" or "Saxon" was reported as Axon with high confidence, and "Flockhart" as Flock. The same fix covers every name in the lists (Tile in "Textile", Nest in "Honest", Ring- in "Spring-" and so on).
+- **Axon is judged by what it really sends**: its own address block, its service with data, its company number with an Axon serial number, or the `BWCDEVICE` text in either byte order. The bare company number is now only a hint. A Wistron Neweb address block that many other makers share was removed, and `E4:05:40`, which is not in the IEEE registry, went from medium to low. A published Axon imitator is shown as AXON-FAKE.
+- **Flock cameras and ordinary laptops**: Flock uses radio modules that are also in laptops. Such a module looking for any network is now medium instead of high. It is high only with Flock's own address block or the published Flock probe signature, which is now checked.
+- **Confidence no longer leaks between types.** A strong sign of one type used to lend its confidence to a weaker sign of another type on the same device. The strongest sign now decides both, and a device already in the list changes type when a stronger sign arrives.
+- **Bluetooth Remote ID and tags sent as service data are now recognised.** The check only looked at the list of services, so a drone that sends Remote ID over Bluetooth the usual way, and some Tile and SmartTag trackers, were missed.
+- A phone asking for a camera's or drone's network is no longer shown as that camera or drone with high confidence. A Bluetooth serial module (service `0xFFE0`) is no longer called a DJI drone.
+- The access point scan that takes over when listening stalls now uses the same rules as normal listening, your own rules included.
+- 129 doubled rows were removed from the address lists, plus three blocks that belong to others (Sony/Liteon, Wistron Neweb, NEC) and one that is not a real address. No camera maker was dropped.
+
+Every signature, number and rule is listed in the [device database](https://github.com/SKIrf26/HUNTR-SEEKR/blob/main/docs/device-database/README.md).
+
+## Feature update (26 Dec 2026)
+Run on this board by the project on 26 Dec 2026: it flashes, starts, finds devices and runs without trouble. Not every new screen has been tried one by one. How to use the new screens: `help/5_TOOLS.txt`.
+
+- **Tools screen** (**SETUP > Tools**): one place for the new screens below.
+- **Drones**: every drone heard by Remote ID with its position, height, speed and heading, and the position its pilot broadcast.
+- **Map**: a plain north-up plot with a scale bar (no map pictures). This board has no GPS input, so it shows the positions that drones and pilots broadcast, not your own.
+- **BT house**: every Bluetooth address heard, sorted by the kind of device (TV, speaker, light, phone, printer and so on). Tap a kind for the list, then a device to track it.
+- **Channels**: how busy each 2.4 GHz Wi-Fi channel is, with a history and the strongest networks. It only listens. Normal scanning pauses while it runs.
+- **Inspect** (INFO on the Track screen): the maker of the tracked device, what its last frame said (security, Wi-Fi generation, country, services), its first bytes, who it is talking to (LINKS), and who is sending de-authentication frames with their reason codes.
+- **Capture**: Wi-Fi frames saved to the microSD card as `skiscan_pcap_<session>_<part>.pcap`, which opens in Wireshark. Off at every start.
+- **Drone log**: every Remote ID position heard, one line each, in `skiscan_rid_<session>.csv`.
+- **Hunt focus**: while you track one device, the radio stays with it instead of scanning everything.
+- **Diagnostics**: writes a short report (`skiscan_diag.txt`) that helps with bug reports. It holds no device addresses.
+- **Power** (sleep or restart) in Tools.
+- **Two new looks**, TACTICAL and CYBERDECK, in SETUP.
+- **Richer session log**: drone speed and heading, and the pilot position and operator ID.
+- **POLICE type**: police radios, light bars and sirens, speed radar and car docks get their own label and are listed under the AXON group. New address blocks for these makers were added.
+- **Detection lists**: the fleet routers from Cradlepoint, Sierra Wireless and Peplink are now low confidence instead of medium, because ordinary businesses use them too. The lists are identical on all eight boards.
+
+Not on this board: GPS (no free pins for a module); AIM (no motion sensor).
+
+The PDF user guide was made before this update and does not describe the new screens.
+
 ## List sync (18 Dec 2026)
 All eight boards now carry identical detection tables, and the Bluetooth company list has the 54 newest Bluetooth SIG numbers (4,076 names in all). No detection results change. See `CHANGELOG.md` and the one-page `HUNTR-SEEKR_List_Sync_2026-12-18.pdf` in `docs/`. Compiled and linked; not yet run on a real board with these lists.
 

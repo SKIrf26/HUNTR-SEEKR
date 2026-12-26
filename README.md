@@ -23,7 +23,7 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 
 ## What it scans for
 
-*Detection lists last updated 15 Dec 2026 (see [CHANGELOG.md](CHANGELOG.md)).*
+*Detection lists and rules last checked 26 Dec 2026 (see [CHANGELOG.md](CHANGELOG.md)). Every signature, number and rule is in the [device database](docs/device-database/README.md).*
 
 Everything it hears is sorted into groups. Arm any mix of them on the board; each group has its own colour on screen.
 
@@ -39,12 +39,32 @@ Each board has its own folder with the source code, the user guide, plain-text h
 | [Waveshare ESP32-S3-Touch-LCD-1.69](devices/s3-lcd169/) | ESP32-S3 | 16 MB | Wi-Fi 2.4 GHz, Bluetooth LE | AIM, SWEEP | Run on the board (Wi-Fi and Bluetooth work) |
 | [Waveshare ESP32-S3-Touch-LCD-1.47](devices/s3-lcd147/) | ESP32-S3 | 16 MB | Wi-Fi 2.4 GHz, Bluetooth LE | SWEEP (AIM only with a motion sensor) | Flashed and run on the board |
 | [Waveshare ESP32-C6-Touch-LCD-1.47](devices/c6-lcd147/) | ESP32-C6 | 8 MB | Wi-Fi 2.4 GHz, Bluetooth LE, Zigbee/Thread | AIM, SWEEP | Run on the board |
-| [Waveshare ESP32-C6-LCD-1.47, no touch (one button)](devices/c6-lcd147-button/) | ESP32-C6 | 4 MB | Wi-Fi 2.4 GHz, Bluetooth LE, Zigbee/Thread | - | Run on the board (starts and finds Wi-Fi networks) |
-| [NM-CYD-C5](devices/c5-cyd/) | ESP32-C5 | 8 MB | Wi-Fi 2.4 GHz + 5 GHz, Bluetooth LE, Zigbee/Thread | - | Run on the board |
-| [ESP32-2432S028 (CYD 2.8)](devices/cyd-2432s028/) | ESP32 | 4 MB | Wi-Fi 2.4 GHz, Bluetooth LE | - | Run on the board (Wi-Fi and Bluetooth work) |
+| [Waveshare ESP32-C6-LCD-1.47, no touch (one button)](devices/c6-lcd147-button/) | ESP32-C6 | 4 MB | Wi-Fi 2.4 GHz, Bluetooth LE, Zigbee/Thread | - | Earlier release run on the board. **The 26 Dec 2026 update has not been run on it** (the test board is broken) |
+| [NM-CYD-C5](devices/c5-cyd/) | ESP32-C5 | 8 MB | Wi-Fi 2.4 GHz + 5 GHz, Bluetooth LE, Zigbee/Thread | SWEEP | Run on the board |
+| [ESP32-2432S028 (CYD 2.8)](devices/cyd-2432s028/) | ESP32 | 4 MB | Wi-Fi 2.4 GHz, Bluetooth LE | SWEEP | Run on the board (Wi-Fi and Bluetooth work) |
 | [Waveshare ESP32-Touch-LCD-3.5](devices/esp32-lcd35/) | ESP32 | 16 MB | Wi-Fi 2.4 GHz, Bluetooth LE | SWEEP | Run on the board (test release of a port, still being tuned) |
 
-"Status" is stated plainly in each board's README. Every board's firmware builds from the source in its folder; only the boards marked "Run on the board" have been run on real hardware by the project. Please report what you see on the others, good or bad.
+The feature update of 26 Dec 2026 was flashed and run by the project on seven of the eight boards: all of them start, find devices and run without trouble. The one-button ESP32-C6-LCD-1.47 is the exception. The detection check made after that run is compiled and checked on a computer, not yet run on a real board. "Status" is stated plainly in each board's README. Every board's firmware builds from the source in its folder; only the boards marked "Run on the board" have been run on real hardware by the project. Please report what you see on the others, good or bad.
+
+## What each board can do
+
+![New screens: Tools, BT house, Channels, Inspect, and the TACTICAL and CYBERDECK looks](docs/images/tools.png)
+
+*Feature update of 26 Dec 2026. The rows marked \* are new. The update runs on every board except the one-button C6 1.47, which could not be tested; not every new screen has been tried one by one.*
+
+| Feature | Watch 2.06 | S3 1.69 | S3 1.47 | C6 1.47 | C6 1.47 button | CYD C5 | CYD 2.8 | LCD 3.5 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Map, BT house, Channels, Drones, Inspect \* | yes | yes | yes | yes | yes | yes | yes | yes |
+| Drone log, Hunt focus, Diagnostics \* | yes | yes | yes | yes | yes | yes | yes | yes |
+| TACTICAL and CYBERDECK looks \* | yes | yes | yes | yes | yes | yes | yes | yes |
+| GPS screen, waypoints, WiGLE file (GPS module needed) \* | - | yes | yes | yes | yes | yes | yes | - |
+| Wi-Fi capture to microSD \* | - | - | - | - | - | yes | yes | yes |
+| SWEEP | yes | yes | yes | yes | - | new \* | new \* | yes |
+| AIM (needs a motion sensor) | yes | yes | if fitted | yes | - | - | - | - |
+| 5 GHz Wi-Fi | - | - | - | - | - | yes | - | - |
+| Zigbee / Thread | yes | - | - | yes | yes | yes | - | - |
+
+A dash means the board does not have the hardware for it, or that this firmware does not use that hardware on it.
 
 ## Install
 
@@ -69,6 +89,8 @@ devices/<board>/     one self-contained folder per board
     tools/           script that makes the release .bin from a build
     licenses/        full text of every third-party licence used by that board
 docs/                shared project documents
+    device-database/ every signature, number and rule the firmware uses
+tools/               check of the detection rules and maker of the device database
 ```
 
 ## Contributing

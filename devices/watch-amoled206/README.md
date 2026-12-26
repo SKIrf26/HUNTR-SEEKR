@@ -56,6 +56,33 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 <tr align="center"><td>Groups</td><td>Finds</td><td>Track</td><td>AIM</td></tr>
 </table>
 
+## How it decides
+
+Every find shows a confidence: high, medium or low. A maker's own address block or a format nobody else uses is high. A name, or a part that several makers use, is medium or low. The [device database](../../docs/device-database/README.md) lists every signature with its confidence and says how they are combined. The rules were checked and corrected on 26 Dec 2026: compiled and checked on a computer against 91 sample signals, not yet run on a real board.
+
+## New: the Tools screens (26 Dec 2026)
+
+- **Tools screen** (**SETUP > Tools**): one place for the new screens below.
+- **Drones**: every drone heard by Remote ID with its position, height, speed and heading, and the position its pilot broadcast.
+- **Map**: a plain north-up plot with a scale bar (no map pictures). This board has no GPS input, so it shows the positions that drones and pilots broadcast, not your own.
+- **BT house**: every Bluetooth address heard, sorted by the kind of device (TV, speaker, light, phone, printer and so on). Tap a kind for the list, then a device to track it.
+- **Channels**: how busy each 2.4 GHz Wi-Fi channel is, with a history and the strongest networks. It only listens. Normal scanning pauses while it runs.
+- **Inspect** (INFO on the Track screen): the maker of the tracked device, what its last frame said (security, Wi-Fi generation, country, services), its first bytes, who it is talking to (LINKS), and who is sending de-authentication frames with their reason codes.
+- **Drone log**: every Remote ID position heard, one line each, in `skiscan_rid_<session>.csv`.
+- **Hunt focus**: while you track one device, the radio stays with it instead of scanning everything.
+- **Diagnostics**: writes a short report (`skiscan_diag.txt`) that helps with bug reports. It holds no device addresses.
+- **Power** (sleep or restart) in Tools.
+- **Two new looks**, TACTICAL and CYBERDECK, in SETUP.
+- **Richer session log**: drone speed and heading, and the pilot position and operator ID.
+- **POLICE type**: police radios, light bars and sirens, speed radar and car docks get their own label and are listed under the AXON group. New address blocks for these makers were added.
+- **Detection lists**: the fleet routers from Cradlepoint, Sierra Wireless and Peplink are now low confidence instead of medium, because ordinary businesses use them too. The lists are identical on all eight boards.
+
+> Run on this board by the project on 26 Dec 2026: it flashes, starts, finds devices and runs without trouble. Not every new screen has been tried one by one.
+
+Not on this board: GPS (no free pins for a module); frame capture (no SD card on this board).
+
+How to use them: [help/5_TOOLS.txt](help/5_TOOLS.txt). The PDF user guide does not describe them yet.
+
 ## Install
 
 You need the **Waveshare ESP32-C6-Touch-AMOLED-2.06** board and a USB-C **data** cable. Not sure where to start? Read [READ_ME_FIRST.txt](READ_ME_FIRST.txt) and the [help folder](help/).
@@ -90,6 +117,7 @@ The illustrated user guide covers set-up, every screen, the settings, troublesho
 
 ## Beta status - what to expect
 
+- **Hardware status.** The feature update of 26 Dec 2026 was run on the board the same day: it starts, finds devices and runs without trouble.
 This is the **first public release**. It is a beta: expect rough edges, and expect some behaviour to change.
 
 - **AIM** is the newest feature and the least proven. It is an estimate, never better than +/-15 degrees.
