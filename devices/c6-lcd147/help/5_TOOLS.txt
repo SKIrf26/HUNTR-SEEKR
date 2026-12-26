@@ -4,7 +4,7 @@
 Open them from: SETUP page > Tools.
 They only listen. Nothing is sent, and nothing is connected to.
 
-New on 26 Dec 2026. Compiled and tried in a computer simulation, not yet run on a real board.
+New on 26 Dec 2026. The update runs on this board; not every new screen has been tried one by one.
 The PDF user guide was made before these screens and does not describe them.
 
 GPS

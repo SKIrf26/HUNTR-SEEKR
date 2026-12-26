@@ -1,0 +1,2249 @@
+looks_at,value,name,kind
+Bluetooth name starts with,gvh5,Govee,Sensor
+Bluetooth name starts with,govee_h5,Govee,Sensor
+Bluetooth name contains,lywsd,Xiaomi,Sensor
+Bluetooth name starts with,atc_,ATC,Sensor
+Bluetooth name starts with,mj_ht,Xiaomi,Sensor
+Bluetooth name contains,inkbird,Inkbird,Sensor
+Bluetooth name contains,sensorpush,SensorPush,Sensor
+Bluetooth name contains,ruuvi,Ruuvi,Sensor
+Bluetooth name contains,qingping,Qingping,Sensor
+Bluetooth name contains,thermometer,Thermometer,Sensor
+Bluetooth name starts with,govee,Govee,Smart light
+Bluetooth name starts with,ihoment,Govee,Smart light
+Bluetooth name starts with,elk-,ELK-BLEDOM,Smart light
+Bluetooth name contains,bledom,BLEDOM,Smart light
+Bluetooth name starts with,melk,MELK,Smart light
+Bluetooth name starts with,triones,Triones,Smart light
+Bluetooth name starts with,lednet,LEDnet,Smart light
+Bluetooth name starts with,ledble,LEDBLE,Smart light
+Bluetooth name starts with,ledenet,LEDENET,Smart light
+Bluetooth name contains,happylighting,HappyLighting,Smart light
+Bluetooth name starts with,hue ,Philips Hue,Smart light
+Bluetooth name starts with,lifx,LIFX,Smart light
+Bluetooth name starts with,nanoleaf,Nanoleaf,Smart light
+Bluetooth name starts with,sp110e,SP110E,Smart light
+Bluetooth name starts with,qhm-,QHM,Smart light
+Bluetooth name contains,magichome,Magic Home,Smart light
+Bluetooth name contains,zengge,Zengge,Smart light
+Bluetooth name contains,yeelight,Yeelight,Smart light
+Bluetooth name contains,cololight,Cololight,Smart light
+Bluetooth name contains,led strip,LED strip,Smart light
+Bluetooth name contains,smart bulb,Bulb,Smart light
+Bluetooth name contains,airpods,AirPods,Headphones
+Bluetooth name contains,beats,Beats,Headphones
+Bluetooth name contains,powerbeats,Beats,Headphones
+Bluetooth name starts with,jbl tune,JBL,Headphones
+Bluetooth name starts with,jbl live,JBL,Headphones
+Bluetooth name starts with,jbl reflect,JBL,Headphones
+Bluetooth name starts with,jbl endurance,JBL,Headphones
+Bluetooth name starts with,jbl wave,JBL,Headphones
+Bluetooth name starts with,jbl vibe,JBL,Headphones
+Bluetooth name starts with,jbl club,JBL,Headphones
+Bluetooth name starts with,jbl quantum,JBL,Headphones
+Bluetooth name starts with,wh-,Sony WH,Headphones
+Bluetooth name starts with,wf-,Sony WF,Headphones
+Bluetooth name starts with,wi-,Sony WI,Headphones
+Bluetooth name contains,linkbuds,Sony LinkBuds,Headphones
+Bluetooth name starts with,mdr-,Sony MDR,Headphones
+Bluetooth name contains,galaxy buds,Galaxy Buds,Headphones
+Bluetooth name contains,pixel buds,Pixel Buds,Headphones
+Bluetooth name contains,jabra,Jabra,Headphones
+Bluetooth name contains,sennheiser,Sennheiser,Headphones
+Bluetooth name contains,momentum,Sennheiser,Headphones
+Bluetooth name contains,airdots,AirDots,Headphones
+Bluetooth name contains,redmi buds,Redmi Buds,Headphones
+Bluetooth name contains,freebuds,FreeBuds,Headphones
+Bluetooth name contains,earbud,Earbuds,Headphones
+Bluetooth name contains,earphone,Earphones,Headphones
+Bluetooth name contains,headphone,Headphones,Headphones
+Bluetooth name contains,headset,Headset,Headphones
+Bluetooth name starts with,qcy,QCY,Headphones
+Bluetooth name contains,skullcandy,Skullcandy,Headphones
+Bluetooth name contains,jlab,JLab,Headphones
+Bluetooth name contains,nothing ear,Nothing Ear,Headphones
+Bluetooth name starts with,tozo,TOZO,Headphones
+Bluetooth name contains,openrun,Shokz,Headphones
+Bluetooth name contains,shokz,Shokz,Headphones
+Bluetooth name starts with,soundcore life,Soundcore,Headphones
+Bluetooth name starts with,soundcore liberty,Soundcore,Headphones
+Bluetooth name starts with,soundcore space,Soundcore,Headphones
+Bluetooth name starts with,bose ,Bose,Headphones
+Bluetooth name contains,buds,Buds,Headphones
+Bluetooth name starts with,jbl,JBL,Speaker
+Bluetooth name contains,sonos,Sonos,Speaker
+Bluetooth name contains,soundlink,Bose,Speaker
+Bluetooth name starts with,ue boom,UE,Speaker
+Bluetooth name contains,wonderboom,UE,Speaker
+Bluetooth name contains,megaboom,UE,Speaker
+Bluetooth name starts with,soundcore motion,Soundcore,Speaker
+Bluetooth name starts with,soundcore boom,Soundcore,Speaker
+Bluetooth name starts with,echo,Echo,Speaker
+Bluetooth name contains,homepod,HomePod,Speaker
+Bluetooth name starts with,google home,Google Home,Speaker
+Bluetooth name starts with,nest mini,Nest,Speaker
+Bluetooth name starts with,nest audio,Nest,Speaker
+Bluetooth name starts with,marshall,Marshall,Speaker
+Bluetooth name contains,harman,Harman,Speaker
+Bluetooth name contains,klipsch,Klipsch,Speaker
+Bluetooth name starts with,srs-,Sony SRS,Speaker
+Bluetooth name contains,soundbar,Soundbar,Speaker
+Bluetooth name starts with,[av],Samsung soundbar,Speaker
+Bluetooth name contains,bluetooth speaker,Speaker,Speaker
+Bluetooth name contains,beosound,B&O,Speaker
+Bluetooth name contains,speaker,Speaker,Speaker
+Bluetooth name contains,boombox,Boombox,Speaker
+Bluetooth name starts with,[tv],Samsung TV,TV
+Bluetooth name contains,samsung tv,Samsung TV,TV
+Bluetooth name contains,bravia,Sony Bravia,TV
+Bluetooth name starts with,[lg],LG TV,TV
+Bluetooth name contains,webos,LG webOS,TV
+Bluetooth name contains,roku,Roku,TV
+Bluetooth name contains,fire tv,Fire TV,TV
+Bluetooth name contains,chromecast,Chromecast,TV
+Bluetooth name contains,android tv,Android TV,TV
+Bluetooth name contains,google tv,Google TV,TV
+Bluetooth name contains,apple tv,Apple TV,TV
+Bluetooth name contains,vizio,Vizio,TV
+Bluetooth name contains,hisense,Hisense,TV
+Bluetooth name starts with,tcl ,TCL,TV
+Bluetooth name contains,smart tv,TV,TV
+Bluetooth name starts with,tv-,TV,TV
+Bluetooth name contains, tv,TV,TV
+Bluetooth name contains,galaxy watch,Galaxy Watch,Smartwatch
+Bluetooth name contains,apple watch,Apple Watch,Smartwatch
+Bluetooth name contains,pixel watch,Pixel Watch,Smartwatch
+Bluetooth name contains,amazfit,Amazfit,Smartwatch
+Bluetooth name contains,huawei watch,Huawei Watch,Smartwatch
+Bluetooth name contains,ticwatch,TicWatch,Smartwatch
+Bluetooth name starts with,fossil,Fossil,Smartwatch
+Bluetooth name contains,forerunner,Garmin,Smartwatch
+Bluetooth name contains,fenix,Garmin,Smartwatch
+Bluetooth name contains,venu,Garmin,Smartwatch
+Bluetooth name contains,vivoactive,Garmin,Smartwatch
+Bluetooth name contains,instinct,Garmin,Smartwatch
+Bluetooth name contains,suunto,Suunto,Smartwatch
+Bluetooth name contains,coros,COROS,Smartwatch
+Bluetooth name starts with,gear s,Samsung Gear,Smartwatch
+Bluetooth name contains,fitbit,Fitbit,Fitness tracker
+Bluetooth name starts with,charge ,Fitbit,Fitness tracker
+Bluetooth name starts with,inspire ,Fitbit,Fitness tracker
+Bluetooth name starts with,versa ,Fitbit,Fitness tracker
+Bluetooth name starts with,sense ,Fitbit,Fitness tracker
+Bluetooth name starts with,luxe,Fitbit,Fitness tracker
+Bluetooth name contains,whoop,WHOOP,Fitness tracker
+Bluetooth name contains,mi band,Mi Band,Fitness tracker
+Bluetooth name contains,mi smart band,Mi Band,Fitness tracker
+Bluetooth name contains,smart band,Band,Fitness tracker
+Bluetooth name contains,huawei band,Huawei Band,Fitness tracker
+Bluetooth name contains,honor band,Honor Band,Fitness tracker
+Bluetooth name contains,galaxy fit,Galaxy Fit,Fitness tracker
+Bluetooth name starts with,oura,Oura,Fitness tracker
+Bluetooth name starts with,polar ,Polar,Fitness tracker
+Bluetooth name starts with,hrm,HR monitor,Fitness tracker
+Bluetooth name contains,tickr,Wahoo,Fitness tracker
+Bluetooth name contains,wahoo,Wahoo,Fitness tracker
+Bluetooth name contains,kickr,Wahoo,Fitness tracker
+Bluetooth name contains,zwift,Zwift,Fitness tracker
+Bluetooth name contains,peloton,Peloton,Fitness tracker
+Bluetooth name contains,garmin,Garmin,Fitness tracker
+Bluetooth name contains,watch,Watch,Smartwatch
+Bluetooth name contains,ipad,iPad,Tablet
+Bluetooth name contains,galaxy tab,Galaxy Tab,Tablet
+Bluetooth name starts with,sm-t,Galaxy Tab,Tablet
+Bluetooth name contains,kindle,Kindle,Tablet
+Bluetooth name contains,macbook,MacBook,Computer
+Bluetooth name contains,imac,iMac,Computer
+Bluetooth name contains,mac mini,Mac mini,Computer
+Bluetooth name starts with,desktop-,Windows PC,Computer
+Bluetooth name starts with,laptop-,Windows PC,Computer
+Bluetooth name contains,thinkpad,ThinkPad,Computer
+Bluetooth name contains,chromebook,Chromebook,Computer
+Bluetooth name contains,surface,Surface,Computer
+Bluetooth name contains,raspberry,Raspberry Pi,Computer
+Bluetooth name contains,iphone,iPhone,Phone
+Bluetooth name starts with,pixel ,Pixel,Phone
+Bluetooth name contains,galaxy s,Galaxy S,Phone
+Bluetooth name contains,galaxy a,Galaxy A,Phone
+Bluetooth name contains,galaxy z,Galaxy Z,Phone
+Bluetooth name contains,galaxy note,Galaxy Note,Phone
+Bluetooth name starts with,sm-g,Galaxy,Phone
+Bluetooth name starts with,sm-s,Galaxy,Phone
+Bluetooth name starts with,sm-a,Galaxy,Phone
+Bluetooth name starts with,sm-n,Galaxy,Phone
+Bluetooth name starts with,sm-f,Galaxy,Phone
+Bluetooth name starts with,redmi,Redmi,Phone
+Bluetooth name starts with,poco,POCO,Phone
+Bluetooth name contains,oneplus,OnePlus,Phone
+Bluetooth name starts with,huawei,Huawei,Phone
+Bluetooth name starts with,moto ,Motorola,Phone
+Bluetooth name starts with,motorola,Motorola,Phone
+Bluetooth name starts with,nokia,Nokia,Phone
+Bluetooth name starts with,oppo,OPPO,Phone
+Bluetooth name starts with,realme,realme,Phone
+Bluetooth name contains,android,Android,Phone
+Bluetooth name contains,tesla,Tesla,Car
+Bluetooth name contains,bmw,BMW,Car
+Bluetooth name contains,mercedes,Mercedes,Car
+Bluetooth name starts with,audi ,Audi,Car
+Bluetooth name starts with,audi_,Audi,Car
+Bluetooth name starts with,sync,Ford SYNC,Car
+Bluetooth name starts with,ford,Ford,Car
+Bluetooth name starts with,toyota,Toyota,Car
+Bluetooth name starts with,lexus,Lexus,Car
+Bluetooth name starts with,honda,Honda,Car
+Bluetooth name starts with,acura,Acura,Car
+Bluetooth name starts with,hyundai,Hyundai,Car
+Bluetooth name starts with,kia,Kia,Car
+Bluetooth name starts with,genesis,Genesis,Car
+Bluetooth name starts with,subaru,Subaru,Car
+Bluetooth name starts with,mazda,Mazda,Car
+Bluetooth name starts with,nissan,Nissan,Car
+Bluetooth name starts with,volvo,Volvo,Car
+Bluetooth name starts with,volkswagen,VW,Car
+Bluetooth name starts with,vw ,VW,Car
+Bluetooth name starts with,porsche,Porsche,Car
+Bluetooth name starts with,jeep,Jeep,Car
+Bluetooth name starts with,chrysler,Chrysler,Car
+Bluetooth name starts with,dodge,Dodge,Car
+Bluetooth name contains,uconnect,Uconnect,Car
+Bluetooth name contains,mylink,MyLink,Car
+Bluetooth name starts with,chevrolet,Chevrolet,Car
+Bluetooth name starts with,chevy,Chevrolet,Car
+Bluetooth name starts with,gmc,GMC,Car
+Bluetooth name starts with,buick,Buick,Car
+Bluetooth name starts with,cadillac,Cadillac,Car
+Bluetooth name contains,rivian,Rivian,Car
+Bluetooth name starts with,lucid,Lucid,Car
+Bluetooth name starts with,polestar,Polestar,Car
+Bluetooth name contains,car kit,Car kit,Car
+Bluetooth name contains,car audio,Car audio,Car
+Bluetooth name contains,carplay,CarPlay,Car
+Bluetooth name contains,obd,OBD,OBD dongle
+Bluetooth name contains,elm327,ELM327,OBD dongle
+Bluetooth name contains,fixd,FIXD,OBD dongle
+Bluetooth name contains,vgate,Vgate,OBD dongle
+Bluetooth name contains,vlinker,vLinker,OBD dongle
+Bluetooth name contains,veepeak,Veepeak,OBD dongle
+Bluetooth name contains,carista,Carista,OBD dongle
+Bluetooth name contains,bluedriver,BlueDriver,OBD dongle
+Bluetooth name contains,konnwei,Konnwei,OBD dongle
+Bluetooth name starts with,icar,iCar,OBD dongle
+Bluetooth name contains,viecar,Viecar,OBD dongle
+Bluetooth name contains,bafx,BAFX,OBD dongle
+Bluetooth name contains,ninebot,Ninebot,E-scooter
+Bluetooth name contains,segway,Segway,E-scooter
+Bluetooth name contains,nbscooter,Ninebot,E-scooter
+Bluetooth name contains,miscooter,Xiaomi,E-scooter
+Bluetooth name contains,gotrax,Gotrax,E-scooter
+Bluetooth name contains,hiboy,Hiboy,E-scooter
+Bluetooth name starts with,niu,NIU,E-scooter
+Bluetooth name contains,kugoo,Kugoo,E-scooter
+Bluetooth name contains,kukirin,Kukirin,E-scooter
+Bluetooth name contains,navee,Navee,E-scooter
+Bluetooth name contains,onewheel,Onewheel,E-scooter
+Bluetooth name contains,scooter,Scooter,E-scooter
+Bluetooth name contains,ebike,E-bike,E-scooter
+Bluetooth name contains,e-bike,E-bike,E-scooter
+Bluetooth name contains,quest,Quest,VR headset
+Bluetooth name contains,oculus,Oculus,VR headset
+Bluetooth name contains,vive,VIVE,VR headset
+Bluetooth name contains,psvr,PS VR,VR headset
+Bluetooth name starts with,pico ,Pico,VR headset
+Bluetooth name contains,valve index,Valve Index,VR headset
+Bluetooth name contains,touch controller,VR controller,VR headset
+Bluetooth name contains,70mai,70mai,Dashcam
+Bluetooth name contains,blackvue,BlackVue,Dashcam
+Bluetooth name contains,viofo,Viofo,Dashcam
+Bluetooth name contains,nextbase,Nextbase,Dashcam
+Bluetooth name contains,thinkware,Thinkware,Dashcam
+Bluetooth name contains,vantrue,Vantrue,Dashcam
+Bluetooth name contains,rexing,Rexing,Dashcam
+Bluetooth name contains,ddpai,DDPAI,Dashcam
+Bluetooth name contains,azdome,AZDOME,Dashcam
+Bluetooth name contains,dash cam,Dashcam,Dashcam
+Bluetooth name contains,dashcam,Dashcam,Dashcam
+Bluetooth name contains,yi dash,YI,Dashcam
+Bluetooth name contains,xbox,Xbox,Game controller
+Bluetooth name starts with,wireless controller,PlayStation,Game controller
+Bluetooth name contains,dualsense,PlayStation,Game controller
+Bluetooth name contains,dualshock,PlayStation,Game controller
+Bluetooth name contains,pro controller,Switch,Game controller
+Bluetooth name contains,joy-con,Switch,Game controller
+Bluetooth name contains,nintendo,Nintendo,Game controller
+Bluetooth name contains,8bitdo,8BitDo,Game controller
+Bluetooth name contains,stadia,Stadia,Game controller
+Bluetooth name contains,steam controller,Steam,Game controller
+Bluetooth name contains,gamesir,GameSir,Game controller
+Bluetooth name contains,gamepad,Gamepad,Game controller
+Bluetooth name contains,controller,Controller,Game controller
+Bluetooth name contains,keyboard,Keyboard,"Keyboard, mouse"
+Bluetooth name contains,mouse,Mouse,"Keyboard, mouse"
+Bluetooth name contains,trackpad,Trackpad,"Keyboard, mouse"
+Bluetooth name contains,mx master,Logitech,"Keyboard, mouse"
+Bluetooth name contains,mx keys,Logitech,"Keyboard, mouse"
+Bluetooth name contains,logitech,Logitech,"Keyboard, mouse"
+Bluetooth name contains,k380,Logitech,"Keyboard, mouse"
+Bluetooth name contains,presenter,Presenter,"Keyboard, mouse"
+Bluetooth name contains,remote,Remote,"Keyboard, mouse"
+Bluetooth name contains,keychron,Keychron,"Keyboard, mouse"
+Bluetooth name contains,deskjet,HP,Printer
+Bluetooth name contains,laserjet,HP,Printer
+Bluetooth name contains,officejet,HP,Printer
+Bluetooth name starts with,envy ,HP,Printer
+Bluetooth name contains,pixma,Canon,Printer
+Bluetooth name starts with,epson,Epson,Printer
+Bluetooth name starts with,brother,Brother,Printer
+Bluetooth name contains,printer,Printer,Printer
+Bluetooth name contains,dymo,Dymo,Printer
+Bluetooth name starts with,zebra,Zebra,Printer
+Bluetooth name contains,phomemo,Phomemo,Printer
+Bluetooth name contains,peripage,Peripage,Printer
+Bluetooth name contains,niimbot,Niimbot,Printer
+Bluetooth name starts with,yale,Yale,Smart home
+Bluetooth name starts with,august,August,Smart home
+Bluetooth name contains,schlage,Schlage,Smart home
+Bluetooth name contains,kwikset,Kwikset,Smart home
+Bluetooth name starts with,nuki,Nuki,Smart home
+Bluetooth name contains,eufy,Eufy,Smart home
+Bluetooth name contains,roomba,Roomba,Smart home
+Bluetooth name contains,irobot,iRobot,Smart home
+Bluetooth name contains,dyson,Dyson,Smart home
+Bluetooth name contains,switchbot,SwitchBot,Smart home
+Bluetooth name contains,aqara,Aqara,Smart home
+Bluetooth name contains,tuya,Tuya,Smart home
+Bluetooth name contains,smartlife,Smart Life,Smart home
+Bluetooth name contains,ecobee,ecobee,Smart home
+Bluetooth name contains,thermostat,Thermostat,Smart home
+Bluetooth name contains,smart plug,Smart plug,Smart home
+Bluetooth name contains,omron,Omron,Medical
+Bluetooth name contains,dexcom,Dexcom,Medical
+Bluetooth name contains,freestyle,FreeStyle,Medical
+Bluetooth name contains,libre,Libre,Medical
+Bluetooth name contains,onetouch,OneTouch,Medical
+Bluetooth name starts with,contour,Contour,Medical
+Bluetooth name contains,ihealth,iHealth,Medical
+Bluetooth name contains,glucose,Glucose,Medical
+Bluetooth name contains,oximeter,Oximeter,Medical
+Bluetooth name contains,resmed,ResMed,Medical
+Bluetooth name contains,cpap,CPAP,Medical
+Bluetooth name contains,earfun,EarFun,Headphones
+Bluetooth name starts with,acton,Marshall Acton,Speaker
+Bluetooth name starts with,stanmore,Marshall Stanmore,Speaker
+Bluetooth name starts with,woburn,Marshall Woburn,Speaker
+Bluetooth name starts with,emberton,Marshall Emberton,Speaker
+Bluetooth name starts with,willen,Marshall Willen,Speaker
+Bluetooth name starts with,kilburn,Marshall Kilburn,Speaker
+Bluetooth name starts with,tufton,Marshall Tufton,Speaker
+Bluetooth name starts with,middleton,Marshall Middleton,Speaker
+Bluetooth name starts with,dreo,"Dreo fan, heater",Smart home
+Bluetooth name starts with,linksys,Linksys router,Smart home
+Bluetooth name starts with,velop,Linksys Velop,Smart home
+Bluetooth name starts with,washer,Washer,Smart home
+Bluetooth name starts with,dryer,Dryer,Smart home
+Bluetooth name starts with,dishwasher,Dishwasher,Smart home
+Bluetooth name starts with,refrigerator,Refrigerator,Smart home
+Bluetooth name starts with,fridge,Refrigerator,Smart home
+address,34:13:43,GE Cync bulb,Smart light
+Bluetooth advert,company 0x4242,Acaia scale,Smart home
+Bluetooth advert,name ACAIA*,Acaia scale,Smart home
+Bluetooth advert,name PYXIS-*,Acaia scale,Smart home
+Bluetooth advert,name LUNAR-*,Acaia scale,Smart home
+Bluetooth advert,name PROCHBT001,Acaia scale,Smart home
+Bluetooth advert,company 0x0334 + service b42e1f6e-ade7-11e4-89d3-123b93f75cba,Airthings,Sensor
+Bluetooth advert,company 0x0334 + service b42e4a8e-ade7-11e4-89d3-123b93f75cba,Airthings,Sensor
+Bluetooth advert,company 0x0334 + service b42e1c08-ade7-11e4-89d3-123b93f75cba,Airthings,Sensor
+Bluetooth advert,company 0x0334 + service b42e3882-ade7-11e4-89d3-123b93f75cba,Airthings,Sensor
+Bluetooth advert,company 0x0334 + service b42e90a2-ade7-11e4-89d3-123b93f75cba,Airthings,Sensor
+Bluetooth advert,company 0x0702 + service f0cd1400-95da-4f4b-9ac8-aa55d312af0c,Aranet,Sensor
+Bluetooth advert,company 0x0702 + service 0xFCE0,Aranet,Sensor
+Bluetooth advert,name Avea* + service f815e810-456c-6761-746f-4d756e696368,Elgato Avea,Smart light
+Bluetooth advert,name ACP#*,Besen,Smart home
+Bluetooth advert,company 0x0133,BlueMaestro,Sensor
+Bluetooth advert,service data 0x181C,BTHome sensor,Sensor
+Bluetooth advert,service data 0x181E,BTHome sensor,Sensor
+Bluetooth advert,service data 0xFCD2,BTHome sensor,Sensor
+Bluetooth advert,name Jar* + company 0xFFFF,Casper Glow,Smart light
+Bluetooth advert,company 0x05CD,Chef iQ,Smart home
+Bluetooth advert,service e7a60000-6639-429f-94fd-86de8ea26897,dormakaba dKey lock,Smart home
+Bluetooth advert,service e7a60001-6639-429f-94fd-86de8ea26897,dormakaba dKey lock,Smart home
+Bluetooth advert,name CC-RT-BLE,eQ-3 radiator valve,Smart home
+Bluetooth advert,name CC-RT-M-BLE,eQ-3 radiator valve,Smart home
+Bluetooth advert,name CC-RT-BLE-EQ,eQ-3 radiator valve,Smart home
+Bluetooth advert,name eufy T9120,EufyLife,Medical
+Bluetooth advert,name eufy T9130,EufyLife,Medical
+Bluetooth advert,name eufy T9140,EufyLife,Medical
+Bluetooth advert,name eufy T9146,EufyLife,Medical
+Bluetooth advert,name eufy T9147,EufyLife,Medical
+Bluetooth advert,name eufy T9148,EufyLife,Medical
+Bluetooth advert,name eufy T9149,EufyLife,Medical
+Bluetooth advert,name eufy T9150,EufyLife,Medical
+Bluetooth advert,service 47e9ee00-47e9-11e4-8939-164230d1df67,Eurotronic Comet Blue,Smart home
+Bluetooth advert,service 49535343-fe7d-4ae5-8fa9-9fafd205e455,Exicom charger,Smart home
+Bluetooth advert,service 77a2bd49-1e5a-4961-bba1-21f34fa4bc7b,Fjaraskupan,Smart home
+Bluetooth advert,service 00420000-8f59-4420-870d-84f3b617e493,Flic button,"Keyboard, mouse"
+Bluetooth advert,service 00c90000-2cbd-4f2a-a725-5ccd960ffb7d,Flic button,"Keyboard, mouse"
+Bluetooth advert,company 0x0426 + service 98bd0001-0b0e-421a-84e5-ddbf75dc6de4,Gardena,Smart home
+Bluetooth advert,name Govee*,Govee,Smart home
+Bluetooth advert,name GVH5*,Govee,Smart home
+Bluetooth advert,name B5178*,Govee,Smart home
+Bluetooth advert,name GV5121*,Govee,Smart home
+Bluetooth advert,name GV5122*,Govee,Smart home
+Bluetooth advert,name GV5123*,Govee,Smart home
+Bluetooth advert,name GV5124*,Govee,Smart home
+Bluetooth advert,name GV5125*,Govee,Smart home
+Bluetooth advert,name GV5126*,Govee,Smart home
+Bluetooth advert,name GV5179*,Govee,Smart home
+Bluetooth advert,name GVH5127*,Govee,Smart home
+Bluetooth advert,name GVH5130*,Govee,Smart home
+Bluetooth advert,name GVH5110*,Govee,Smart home
+Bluetooth advert,name GV5140*,Govee,Smart home
+Bluetooth advert,company 0x0001 + service 0xEC88,Govee,Smart home
+Bluetooth advert,company 0x1B36 + service 0x8451,Govee,Smart home
+Bluetooth advert,service 0x5550,Govee,Smart home
+Bluetooth advert,company 0xF79F + service 0x8351,Govee,Smart home
+Bluetooth advert,company 0x67DD + service 0x8351,Govee,Smart home
+Bluetooth advert,company 0xE02F + service 0x8351,Govee,Smart home
+Bluetooth advert,company 0x4A32 + service 0x8551,Govee,Smart home
+Bluetooth advert,company 0x0332 + service 0x8551,Govee,Smart home
+Bluetooth advert,company 0xD14B + service 0x8151,Govee,Smart home
+Bluetooth advert,company 0xAAA2 + service 0x8151,Govee,Smart home
+Bluetooth advert,company 0xEA42 + service 0x8151,Govee,Smart home
+Bluetooth advert,company 0xF861 + service 0x8151,Govee,Smart home
+Bluetooth advert,company 0x388A + service 0x8151,Govee,Smart home
+Bluetooth advert,company 0x2730 + service 0x8251,Govee,Smart home
+Bluetooth advert,company 0x4C32 + service 0x1801,Govee,Smart home
+Bluetooth advert,company 0xEF88,Govee,Smart home
+Bluetooth advert,company 0x8803 + data EC000001,Govee,Smart home
+Bluetooth advert,service 0xFE0F + service data 0xFE0F,Philips Hue,Smart light
+Bluetooth advert,service 98bd0001-0b0e-421a-84e5-ddbf75dc6de4,Husqvarna Automower,Smart home
+Bluetooth advert,service 99fa0001-338a-1024-8a49-009c0215f78a,IKEA Idasen desk,Smart home
+Bluetooth advert,service 00467768-6228-2272-4663-277478268000 + service data 0x4677,Improv Wi-Fi setup,Smart home
+Bluetooth advert,name sps,Inkbird,Sensor
+Bluetooth advert,name Inkbird*,Inkbird,Sensor
+Bluetooth advert,name iBBQ*,Inkbird,Sensor
+Bluetooth advert,name xBBQ*,Inkbird,Sensor
+Bluetooth advert,name tps,Inkbird,Sensor
+Bluetooth advert,name ITH-11-B,Inkbird,Sensor
+Bluetooth advert,name ITH-13-B,Inkbird,Sensor
+Bluetooth advert,name ITH-21-B,Inkbird,Sensor
+Bluetooth advert,name IBS-P02B,Inkbird,Sensor
+Bluetooth advert,name Ink@IAM-T1,Inkbird,Sensor
+Bluetooth advert,name Ink@IAM-T2,Inkbird,Sensor
+Bluetooth advert,company 0x3154 + data 41432D,Inkbird,Sensor
+Bluetooth advert,company 0x3254 + data 006200,Inkbird,Sensor
+Bluetooth advert,service 9eae1000-9d0d-48c5-aa55-33e27f9bc533,IronOS soldering iron,Smart home
+Bluetooth advert,service 0xF000,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF001,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF002,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF003,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF004,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF005,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF006,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF007,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF008,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF009,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF00A,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF00B,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF00C,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF00D,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF00E,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF00F,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF010,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF011,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF012,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF013,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF014,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF015,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF016,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF017,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF018,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF019,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF01A,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF01B,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF01C,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF01D,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF01E,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF01F,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF020,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF021,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF022,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF023,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF024,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF025,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF026,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF027,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF028,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF029,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF02A,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF02B,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF02C,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF02D,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF02E,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF02F,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF030,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF031,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF032,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF033,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF034,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF035,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF036,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF037,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF038,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF039,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF03A,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF03B,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF03C,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF03D,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF03E,ISEO Argo lock,Smart home
+Bluetooth advert,service 0xF03F,ISEO Argo lock,Smart home
+Bluetooth advert,company 0xFFFF,Kegtron,Sensor
+Bluetooth advert,service 0xABCD,Keymitt,Smart home
+Bluetooth advert,name mib*,Keymitt,Smart home
+Bluetooth advert,service 8d96a001-0002-64c2-0001-9acc4838521c,Kuler Sky,Smart light
+Bluetooth advert,name MICRA_*,La Marzocco,Smart home
+Bluetooth advert,name MINI_*,La Marzocco,Smart home
+Bluetooth advert,name LINEA_*,La Marzocco,Smart home
+Bluetooth advert,name LINEAR_*,La Marzocco,Smart home
+Bluetooth advert,name GS3_*,La Marzocco,Smart home
+Bluetooth advert,name GS3AV_*,La Marzocco,Smart home
+Bluetooth advert,name GS3MP_*,La Marzocco,Smart home
+Bluetooth advert,name HLK-LD2410B_*,LD2410 presence radar,Sensor
+Bluetooth advert,name HLK-LD2410_*,LD2410 presence radar,Sensor
+Bluetooth advert,company 0x0100 + data 0701 + service 0xAF30,LD2410 presence radar,Sensor
+Bluetooth advert,name LEDnet*,LED controller,Smart light
+Bluetooth advert,name BLE-LED*,LED controller,Smart light
+Bluetooth advert,name LEDBLE*,LED controller,Smart light
+Bluetooth advert,name Triones*,LED controller,Smart light
+Bluetooth advert,name LEDBlue*,LED controller,Smart light
+Bluetooth advert,name Dream~*,LED controller,Smart light
+Bluetooth advert,name QHM-*,LED controller,Smart light
+Bluetooth advert,name AP-*,LED controller,Smart light
+Bluetooth advert,name LD-0003,LED controller,Smart light
+Bluetooth advert,name Trick-*,LED controller,Smart light
+Bluetooth advert,service 39b31fec-b63a-4ef7-b163-a7317872007f,Medcom radiation monitor,Sensor
+Bluetooth advert,company 0x000D + data 59,Melnor timer,Smart home
+Bluetooth advert,name Moat_S*,Moat sensor,Sensor
+Bluetooth advert,company 0x0059 + data 03 + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 04 + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 05 + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 06 + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 08 + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 09 + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 0A + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 0B + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 0C + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,company 0x0059 + data 12 + service 0xFEE5,Mopeka tank sensor,Sensor
+Bluetooth advert,name MOTION_*,MotionBlinds,Smart home
+Bluetooth advert,company 0x11CA,OKOK scale,Medical
+Bluetooth advert,company 0xF0FF + data 0204,OKOK scale,Medical
+Bluetooth advert,company 0x20CA,OKOK scale,Medical
+Bluetooth advert,name 10:96:1A:*,OKOK scale,Medical
+Bluetooth advert,name 50:FB:19:*,OKOK scale,Medical
+Bluetooth advert,name 60:65:F4:*,OKOK scale,Medical
+Bluetooth advert,name 78:66:A5:*,OKOK scale,Medical
+Bluetooth advert,name 80:F4:16:*,OKOK scale,Medical
+Bluetooth advert,name 98:F6:7A:*,OKOK scale,Medical
+Bluetooth advert,name B4:56:5D:*,OKOK scale,Medical
+Bluetooth advert,name F0:2C:59:*,OKOK scale,Medical
+Bluetooth advert,company 0x2446,OpenDisplay,Smart home
+Bluetooth advert,company 0x00DC,Oral-B,Smart home
+Bluetooth advert,name FM2* + company 0x8EFE,Probe Plus,Sensor
+Bluetooth advert,name Qingping*,Qingping,Sensor
+Bluetooth advert,name Lee Guitars*,Qingping,Sensor
+Bluetooth advert,service data 0xFDCD,Qingping,Sensor
+Bluetooth advert,company 0x4152 + data 5054,RAPT,Sensor
+Bluetooth advert,company 0x454B + data 47,RAPT,Sensor
+Bluetooth advert,company 0x0499,RuuviTag,Sensor
+Bluetooth advert,name Ruuvi *,RuuviTag,Sensor
+Bluetooth advert,company 0x013B + data 010009,Schlage lock,Smart home
+Bluetooth advert,company 0x013B + data 010017,Schlage lock,Smart home
+Bluetooth advert,company 0x013B + data 010018,Schlage lock,Smart home
+Bluetooth advert,company 0x06D5,Sensirion,Sensor
+Bluetooth advert,name MyCO2*,Sensirion,Sensor
+Bluetooth advert,company 0xAA55 + data 0101A4C1,SensorPro,Sensor
+Bluetooth advert,company 0xAA55 + data 0105A4C1,SensorPro,Sensor
+Bluetooth advert,name SensorPush*,SensorPush,Sensor
+Bluetooth advert,name s + service ef090000-11d6-42ba-93b8-9dd7ec090aa9,SensorPush,Sensor
+Bluetooth advert,name Shelly*,Shelly,Smart home
+Bluetooth advert,company 0x0BA9,Shelly,Smart home
+Bluetooth advert,name Breez*,Snooz,Smart home
+Bluetooth advert,name Snooz*,Snooz,Smart home
+Bluetooth advert,service 729f0608-496a-47fe-a124-3a62aaa3fbc0,Snooz,Smart home
+Bluetooth advert,company 0x0059 + data 545552424F484D49,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,company 0x004C + data 0215545552424F484D49,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,name SPECIALIZED + company 0x020D,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,company 0x0059 + service 00000001-3731-3032-494d-484f42525554,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,company 0x0059 + service 00000002-3731-3032-494d-484f42525554,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,company 0x0059 + service 00000003-3731-3032-494d-484f42525554,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,name WSBC*,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,name SPECIALIZED*,Specialized Turbo e-bike,E-scooter
+Bluetooth advert,name LHB-* + company 0x055D,SteamVR base station,VR headset
+Bluetooth advert,service data 0x0D00,SwitchBot,Smart home
+Bluetooth advert,service data 0xFD3D,SwitchBot,Smart home
+Bluetooth advert,service cba20d00-224d-11e6-9fb8-0002a5d5c51b,SwitchBot,Smart home
+Bluetooth advert,company 0x0969,SwitchBot,Smart home
+Bluetooth advert,company 0x0059,SwitchBot,Smart home
+Bluetooth advert,company 0x02E5,SwitchBot,Smart home
+Bluetooth advert,company 0x0010 + data 00 + service 0xFFF0,ThermoBeacon,Sensor
+Bluetooth advert,company 0x0011 + data 00 + service 0xFFF0,ThermoBeacon,Sensor
+Bluetooth advert,company 0x0014 + data 00 + service 0xFFF0,ThermoBeacon,Sensor
+Bluetooth advert,company 0x0015 + data 00 + service 0xFFF0,ThermoBeacon,Sensor
+Bluetooth advert,company 0x0018 + data 00 + service 0xFFF0,ThermoBeacon,Sensor
+Bluetooth advert,company 0x001B + data 00 + service 0xFFF0,ThermoBeacon,Sensor
+Bluetooth advert,company 0x0030 + data 00 + service 0xFFF0,ThermoBeacon,Sensor
+Bluetooth advert,name ThermoBeacon,ThermoBeacon,Sensor
+Bluetooth advert,name TP35*,ThermoPro,Sensor
+Bluetooth advert,name TP39*,ThermoPro,Sensor
+Bluetooth advert,name TP96*,ThermoPro,Sensor
+Bluetooth advert,name TP97*,ThermoPro,Sensor
+Bluetooth advert,company 0x004C + data 0215A495BB,Tilt hydrometer,Sensor
+Bluetooth advert,company 0x879A + service 0xCEE0,ToGrill,Smart home
+Bluetooth advert,company 0x02E1 + data 10,Victron,Smart home
+Bluetooth advert,service data 0x181B,Xiaomi,Sensor
+Bluetooth advert,service data 0x181D,Xiaomi,Sensor
+Bluetooth advert,service data 0xFD50,Xiaomi,Sensor
+Bluetooth advert,service data 0xFE95,Xiaomi,Sensor
+Bluetooth advert,company 0x01D1 + service 0xFE24,"Yale, August lock",Smart home
+address,70B3D52A0,Airthings,Smart home
+address,D0141190,Airthings,Smart home
+address,3C6A2C1,Bond Bridge,Smart home
+address,40F3857,Palazzetti,Smart home
+address,986D35C,my-PV,Smart home
+address,DC44271,Tesla Wall Connector,Smart home
+address,000231,Nexia,Smart home
+address,00037F,Blink,Smart home
+address,0003AC,Fronius,Smart home
+address,000420,Logitech Squeezebox,Smart home
+address,000463,Bosch alarm,Smart home
+address,0004A3,Intergas InComfort,Smart home
+address,000DB9,Universal Devices ISY,Smart home
+address,000EF3,Insteon,Smart home
+address,00146F,Rehlko,Smart home
+address,001527,Balboa spa,Smart home
+address,0015BB,SMA solar,Smart home
+address,0016D0,Fumis,Smart home
+address,00177A,Yale,Smart home
+address,001E0C,Steamist,Smart home
+address,001E42,Teltonika,Smart home
+address,0021B9,Universal Devices ISY,Smart home
+address,0021B9,Universal Devices ISY,Smart home
+address,002338,NuHeat,Smart home
+address,0023C1,Verisure,Smart home
+address,0023D5,WMS WebControl,Smart home
+address,0024BD,Guntamatic,Smart home
+address,0024E4,Withings,Smart home
+address,002674,Hunter Douglas PowerView,Smart home
+address,002702,SolarEdge,Smart home
+address,003192,TP-Link,Smart home
+address,003192,TP-Link,Smart home
+address,00408C,Axis,Smart home
+address,00409D,ELK-M1,Smart home
+address,005F67,TP-Link,Smart home
+address,0090C2,eMonitor,Smart home
+address,009D6B,Rachio,Smart home
+address,009D6B,Sense,Smart home
+address,00C033,Pentair ScreenLogic,Smart home
+address,00D02D,Honeywell Lyric,Smart home
+address,00D9D1,PlayStation,Smart home
+address,00E421,PlayStation,Smart home
+address,0447CA,Gree,Smart home
+address,0CAE7D,Ring,Smart home
+address,0CFE45,PlayStation,Smart home
+address,1027F5,TP-Link,Smart home
+address,105A17,Tuya,Smart home
+address,109C70,Prusa printer,Smart home
+address,10D561,Tuya,Smart home
+address,14EBB6,TP-Link,Smart home
+address,1869D8,Tuya,Smart home
+address,18B430,Google Nest,Smart home
+address,18B905,"Magic Home, Flux LED",Smart home
+address,18E829,Ubiquiti UniFi,Smart home
+address,1C3BF3,TP-Link,Smart home
+address,1C3BF3,TP-Link,Smart home
+address,1C3BF3,TP-Link,Smart home
+address,1C4D89,Imou,Smart home
+address,1C61B4,TP-Link,Smart home
+address,1C61B4,TP-Link,Smart home
+address,1C98C1,PlayStation,Smart home
+address,204EF6,iRobot Roomba,Smart home
+address,209727,Teltonika,Smart home
+address,20A171,Blink,Smart home
+address,245A4C,Ubiquiti UniFi,Smart home
+address,245EBE,QNAP switch,Smart home
+address,249494,"Magic Home, Flux LED",Smart home
+address,249E7D,Roborock,Smart home
+address,24DFA7,Broadlink,Smart home
+address,24FD5B,SmartThings,Smart home
+address,24FD5B,SmartThings,Smart home
+address,24FD5B,SmartThings,Smart home
+address,265A4C,Ubiquiti UniFi,Smart home
+address,280DFC,PlayStation,Smart home
+address,286D97,SmartThings,Smart home
+address,2C9FFB,August,Smart home
+address,2CAB33,Ring,Smart home
+address,2CCC44,PlayStation,Smart home
+address,302450,Imou,Smart home
+address,30AEA4,Guardian,Smart home
+address,30AEA4,Guardian,Smart home
+address,30AEA4,SimpliSafe,Smart home
+address,30DE4B,TP-Link,Smart home
+address,341513,Ring,Smart home
+address,3460F9,TP-Link,Smart home
+address,3460F9,TP-Link,Smart home
+address,3460F9,TP-Link,Smart home
+address,34E6E6,LG ThinQ,Smart home
+address,34EA34,Broadlink,Smart home
+address,381F8D,Tuya,Smart home
+address,38B4D3,Home Connect,Smart home
+address,3C52A1,TP-Link,Smart home
+address,3C52A1,TP-Link,Smart home
+address,3C52A1,TP-Link,Smart home
+address,3C52A1,TP-Link,Smart home
+address,3C52A1,TP-Link,Smart home
+address,3C52A1,TP-Link,Smart home
+address,403F8C,TP-Link,Smart home
+address,444F8E,WiZ,Smart home
+address,482254,TP-Link,Smart home
+address,482254,TP-Link,Smart home
+address,4844F7,Samsung TV,Smart home
+address,48A2E6,Honeywell Lyric,Smart home
+address,4CFCAA,Tesla Wall Connector,Smart home
+address,501479,iRobot Roomba,Smart home
+address,502CC6,Gree,Smart home
+address,508A06,Tuya,Smart home
+address,5091E3,TP-Link,Smart home
+address,5091E3,TP-Link,Smart home
+address,50C7BF,TP-Link,Smart home
+address,50C7BF,TP-Link,Smart home
+address,50C7BF,TP-Link,Smart home
+address,54AF97,TP-Link,Smart home
+address,54AF97,TP-Link,Smart home
+address,54AF97,TP-Link,Smart home
+address,580D0D,Gree,Smart home
+address,5C628B,TP-Link,Smart home
+address,5C628B,TP-Link,Smart home
+address,5C843C,PlayStation,Smart home
+address,5CC213,Roth Touchline,Smart home
+address,5CDAD4,Radio Thermostat,Smart home
+address,5CE931,TP-Link,Smart home
+address,605BB4,PlayStation,Smart home
+address,606BBD,Samsung TV,Smart home
+address,60A4B7,TP-Link,Smart home
+address,641666,Google Nest,Smart home
+address,641CB0,Samsung TV,Smart home
+address,646184,Velux,Smart home
+address,64DBA0,Sleep Number,Smart home
+address,683A48,SmartThings,Smart home
+address,68572D,Tuya,Smart home
+address,68A40E,Home Connect,Smart home
+address,68D79A,Ubiquiti UniFi,Smart home
+address,68FF7B,TP-Link,Smart home
+address,68FF7B,TP-Link,Smart home
+address,68FF7B,TP-Link,Smart home
+address,6C2990,WiZ,Smart home
+address,6C5AB0,TP-Link,Smart home
+address,704F57,TP-Link,Smart home
+address,70662A,PlayStation,Smart home
+address,708976,Tuya,Smart home
+address,74ACB9,Ubiquiti UniFi,Smart home
+address,74C63B,Rachio,Smart home
+address,74C63B,Toon,Smart home
+address,74DA88,TP-Link,Smart home
+address,74DA88,TP-Link,Smart home
+address,780F77,Broadlink,Smart home
+address,784558,Ubiquiti UniFi,Smart home
+address,788CB5,TP-Link,Smart home
+address,788CB5,TP-Link,Smart home
+address,789C85,August,Smart home
+address,78C881,PlayStation,Smart home
+address,7C8306,Nobo Hub,Smart home
+address,7CB8E6,Gree,Smart home
+address,7CB94C,"Magic Home, Flux LED",Smart home
+address,7CF666,Tuya,Smart home
+address,802AA8,Ubiquiti UniFi,Smart home
+address,8060B7,PlayStation,Smart home
+address,80A589,iRobot Roomba,Smart home
+address,84E342,Tuya,Smart home
+address,84E657,PlayStation,Smart home
+address,88E712,Whirlpool,Smart home
+address,8CC8CD,Samsung TV,Smart home
+address,8CCE4E,"Magic Home, Flux LED",Smart home
+address,8CEA48,Samsung TV,Smart home
+address,906A94,Imou,Smart home
+address,909A4A,TP-Link,Smart home
+address,9424B8,Gree,Smart home
+address,94E36D,Ring,Smart home
+address,98DAC4,TP-Link,Smart home
+address,98DAC4,TP-Link,Smart home
+address,98DAC4,TP-Link,Smart home
+address,98ED5C,Tesla Wall Connector,Smart home
+address,9C37CB,PlayStation,Smart home
+address,9C5322,TP-Link,Smart home
+address,9C5322,TP-Link,Smart home
+address,9C7613,Ring,Smart home
+address,9CADEF,Obihai,Smart home
+address,A043B0,Broadlink,Smart home
+address,A47EFA,Withings,Smart home
+address,A4D578,Sense,Smart home
+address,A83162,Imou,Smart home
+address,A842A1,TP-Link,Smart home
+address,A842A1,TP-Link,Smart home
+address,A8474A,PlayStation,Smart home
+address,A8BB50,WiZ,Smart home
+address,AC15A2,TP-Link,Smart home
+address,AC3DFA,Imou,Smart home
+address,AC8995,PlayStation,Smart home
+address,ACCC8E,Axis,Smart home
+address,ACCF23,"Magic Home, Flux LED",Smart home
+address,B04A39,Roborock,Smart home
+address,B09575,TP-Link,Smart home
+address,B09575,TP-Link,Smart home
+address,B09575,TP-Link,Smart home
+address,B0A7B9,TP-Link,Smart home
+address,B40AD8,PlayStation,Smart home
+address,B4430D,Broadlink,Smart home
+address,B4B024,TP-Link,Smart home
+address,B4E62D,Guardian,Smart home
+address,B4E842,"Magic Home, Flux LED",Smart home
+address,B4FBE4,Ubiquiti UniFi,Smart home
+address,B82CA0,Honeywell Lyric,Smart home
+address,B85F98,Blink,Smart home
+address,B87424,Viessmann ViCare,Smart home
+address,B8A44F,Axis,Smart home
+address,B8B7F1,August,Smart home
+address,B8B7F1,Somfy MyLink,Smart home
+address,BC60A7,PlayStation,Smart home
+address,C006C3,TP-Link,Smart home
+address,C006C3,TP-Link,Smart home
+address,C03937,Gree,Smart home
+address,C0C9E3,TP-Link,Smart home
+address,C82E47,"Magic Home, Flux LED",Smart home
+address,C863F1,PlayStation,Smart home
+address,C8D778,Home Connect,Smart home
+address,C8F742,Broadlink,Smart home
+address,CC32E5,TP-Link,Smart home
+address,CC32E5,TP-Link,Smart home
+address,CC32E5,TP-Link,Smart home
+address,D052A8,SmartThings,Smart home
+address,D073D5,LIFX,Smart home
+address,D44B5E,PlayStation,Smart home
+address,D4A651,Tuya,Smart home
+address,D80D17,TP-Link,Smart home
+address,D81F12,Tuya,Smart home
+address,D84732,TP-Link,Smart home
+address,D86162,August,Smart home
+address,D8A011,WiZ,Smart home
+address,D8D5B9,Rainforest Eagle,Smart home
+address,D8EB46,Google Nest,Smart home
+address,DCEFCA,Sense,Smart home
+address,DCF505,iRobot Roomba,Smart home
+address,E063DA,Ubiquiti UniFi,Smart home
+address,E076D0,August,Smart home
+address,E81656,Broadlink,Smart home
+address,E82725,Axis,Smart home
+address,E848B8,TP-Link,Smart home
+address,E848B8,TP-Link,Smart home
+address,E84F25,Airzone,Smart home
+address,E86E3A,PlayStation,Smart home
+address,E87072,Broadlink,Smart home
+address,EC0BAE,Broadlink,Smart home
+address,EC71DB,Reolink,Smart home
+address,F0038C,Rachio,Smart home
+address,F09FC2,Ubiquiti UniFi,Smart home
+address,F0A731,TP-Link,Smart home
+address,F0A731,TP-Link,Smart home
+address,F0A731,TP-Link,Smart home
+address,F0A731,TP-Link,Smart home
+address,F0FE6B,"Magic Home, Flux LED",Smart home
+address,F44E38,Bond Bridge,Smart home
+address,F47B5E,Samsung TV,Smart home
+address,F4911E,Gree,Smart home
+address,F8461C,PlayStation,Smart home
+address,F8811A,"Somfy TaHoma, Overkiz",Smart home
+address,F8D0AC,PlayStation,Smart home
+address,FC0FE6,PlayStation,Smart home
+address,FC0FE7,Actron Air,Smart home
+address,09E29,PlayStation,Smart home
+Bluetooth advert (Theengs decoder),HHCCJCY01HHCC,Xiaomi/VegTrug MiFlora,Sensor
+Bluetooth advert (Theengs decoder),LYWSD02,Xiaomi/Mijia e-ink Clock,Sensor
+Bluetooth advert (Theengs decoder),LYWSDCGQ,Xiaomi Mi Jia round,Sensor
+Bluetooth advert (Theengs decoder),CGP1W,ClearGrass/Qingping Weather Statio,Sensor
+Bluetooth advert (Theengs decoder),CGP22C,ClearGrass/Qingping Thermo-Hygrome,Sensor
+Bluetooth advert (Theengs decoder),CGP23W,ClearGrass/Qingping Barometer Pro,Sensor
+Bluetooth advert (Theengs decoder),CGG1/CGG3,ClearGrass/Qingping Round TH,Sensor
+Bluetooth advert (Theengs decoder),CGG1_ATC1441,ClearGrass/Qingping Round TH,Sensor
+Bluetooth advert (Theengs decoder),CGG1_PVVX,ClearGrass/Qingping Round TH,Sensor
+Bluetooth advert (Theengs decoder),CGG1,ClearGrass/Qingping Round TH,Sensor
+Bluetooth advert (Theengs decoder),CGDN1,Qingping Air Monitor Lite,Sensor
+Bluetooth advert (Theengs decoder),CGC1/CGD1,ClearGrass/Qingping Alarm Clock,Sensor
+Bluetooth advert (Theengs decoder),CGDK2,Qingping TH Lite,Sensor
+Bluetooth advert (Theengs decoder),CGDK2_PVVX,ClearGrass/Qingping TH Lite,Sensor
+Bluetooth advert (Theengs decoder),CGDK2_ATC1441,ClearGrass/Qingping TH Lite,Sensor
+Bluetooth advert (Theengs decoder),CGH1,Qingping Contact Sensor,Sensor
+Bluetooth advert (Theengs decoder),JQJCY01YM,Xiaomi Formaldehyde detector,Sensor
+Bluetooth advert (Theengs decoder),IBS-P02B,Inkbird Pool Thermometer,Sensor
+Bluetooth advert (Theengs decoder),IBS-TH1/TH2/P01B/ITH-12S,Inkbird T(H) Sensor,Sensor
+Bluetooth advert (Theengs decoder),IBT-2X(S),Inkbird iBBQ,Sensor
+Bluetooth advert (Theengs decoder),IBT-2X(S),Inkbird iBBQ,Sensor
+Bluetooth advert (Theengs decoder),IBT-4X(S/C),Inkbird iBBQ,Sensor
+Bluetooth advert (Theengs decoder),IBT-6XS/SOLIS-6,Inkbird/Tenergy iBBQ/SOLIS6,Sensor
+Bluetooth advert (Theengs decoder),MB/SW,Xiaomi/Amazfit Mi Band/Smart Watch,Medical
+Bluetooth advert (Theengs decoder),XMTZC01HM/XMTZC04HM,Xiaomi Mi Smart Scale,Medical
+Bluetooth advert (Theengs decoder),XMTZC01HM/XMTZC04HM,Xiaomi Mi Smart Scale,Medical
+Bluetooth advert (Theengs decoder),XMTZC02HM/XMTZC05HM,Xiaomi Mi Body Composition Scale,Medical
+Bluetooth advert (Theengs decoder),XMTZC02HM/XMTZC05HM,Xiaomi Mi Body Composition Scale,Medical
+Bluetooth advert (Theengs decoder),TPMS,TPMS,Car
+Bluetooth advert (Theengs decoder),TPMSBR,BR TPMS,Car
+Bluetooth advert (Theengs decoder),K6P,KKM Long Range K6P,Sensor
+Bluetooth advert (Theengs decoder),K9,KKM Tracking K9,Sensor
+Bluetooth advert (Theengs decoder),LYWSD03MMC/MJWSD05MMC_AT,Xiaomi TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),LYWSD03MMC/MJWSD05MMC_PV,Xiaomi TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),LYWSD03MMC/MJWSD05MMC_PV,Xiaomi TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),LYWSD03MMC/MJWSD05MMC_PV,Xiaomi TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),LYWSD03MMC/MJWSD05MMC_PV,Xiaomi TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),LYWSD03MMC/MJWSD05MMC_PV,Xiaomi TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),LYWSD03MMC/MJWSD05MMC_PV,Xiaomi TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),CGPR1,Qingping Motion & Light,Sensor
+Bluetooth advert (Theengs decoder),WS02/WS08,ThermoBeacon,Sensor
+Bluetooth advert (Theengs decoder),H5055,Govee Bluetooth BBQ Thermometer,Sensor
+Bluetooth advert (Theengs decoder),H5072/75,Govee Thermo-Hygrometer,Sensor
+Bluetooth advert (Theengs decoder),H5074,Govee Thermo-Hygrometer,Sensor
+Bluetooth advert (Theengs decoder),H5100/01/02/04/05/08/74/,Govee Smart Thermo-Hygrometer,Sensor
+Bluetooth advert (Theengs decoder),H5106,Govee Smart Air Quality Monitor,Sensor
+Bluetooth advert (Theengs decoder),H5140,Govee Smart CO2 Monitor,Sensor
+Bluetooth advert (Theengs decoder),H5179,Govee Thermo-Hygrometer,Sensor
+Bluetooth advert (Theengs decoder),H5179_N,Govee Thermo-Hygrometer,Sensor
+Bluetooth advert (Theengs decoder),HHCCJCY10,Xiaomi/VegTrug MiFlora,Sensor
+Bluetooth advert (Theengs decoder),MUE4094RT,Xiaomi MiLamp,Sensor
+Bluetooth advert (Theengs decoder),NODONNIU,NodOn NIU smart button,Smart home
+Bluetooth advert (Theengs decoder),Mokobeacon,Mokosmart Beacon,Sensor
+Bluetooth advert (Theengs decoder),MBXPRO,Mokosmart BeaconX Pro,Sensor
+Bluetooth advert (Theengs decoder),TG-BT5,MikroTik TG-BT5-IN/-OUT,Sensor
+Bluetooth advert (Theengs decoder),INEM,iNode Energy Meter,Smart home
+Bluetooth advert (Theengs decoder),RuuviTag_RAWv1,RuuviTag,Sensor
+Bluetooth advert (Theengs decoder),RuuviTag_RAWv2,RuuviTag,Sensor
+Bluetooth advert (Theengs decoder),W270160X,SwitchBot Blind Tilt,Smart home
+Bluetooth advert (Theengs decoder),W120150X,SwitchBot Contact Sensor,Sensor
+Bluetooth advert (Theengs decoder),W070160X,SwitchBot Curtain (2/3),Smart home
+Bluetooth advert (Theengs decoder),W110150X,SwitchBot Motion Sensor,Sensor
+Bluetooth advert (Theengs decoder),THX1/W230150X,SwitchBot Meter (Plus),Sensor
+Bluetooth advert (Theengs decoder),THX1/W230150X,SwitchBot Meter (Plus),Sensor
+Bluetooth advert (Theengs decoder),W490001X,SwitchBot Meter Pro (CO2),Sensor
+Bluetooth advert (Theengs decoder),W340001X,SwitchBot Outdoor Meter,Sensor
+Bluetooth advert (Theengs decoder),W340001X,SwitchBot Outdoor Meter,Sensor
+Bluetooth advert (Theengs decoder),W340001X,SwitchBot Outdoor Meter,Sensor
+Bluetooth advert (Theengs decoder),X1,SwitchBot Bot,Smart home
+Bluetooth advert (Theengs decoder),SHT4X,Sensirion TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),SCD4X,Sensirion MyCOa/COa Gadget,Sensor
+Bluetooth advert (Theengs decoder),SKALE,Atomax Skale I/II,Medical
+Bluetooth advert (Theengs decoder),SDLS,SmartDry Laundry Sensor,Smart home
+Bluetooth advert (Theengs decoder),ARANET4,Aranet4 COa Monitor,Sensor
+Bluetooth advert (Theengs decoder),KSensor,BlueCharm Beacon 08/04P/021,Sensor
+Bluetooth advert (Theengs decoder),TD1in1,Blue Maestro Tempo Disc,Sensor
+Bluetooth advert (Theengs decoder),TD3in1,Blue Maestro Tempo Disc,Sensor
+Bluetooth advert (Theengs decoder),TD4in1,Blue Maestro Tempo Disc,Sensor
+Bluetooth advert (Theengs decoder),MS-CDP,Windows nearby sharing,Computer
+Bluetooth advert (Theengs decoder),ECOFLOW_ADV,EcoFlow Power Station,Smart home
+Bluetooth advert (Theengs decoder),FEASY,Feasycom Beacon,Beacon
+Bluetooth advert (Theengs decoder),GAEN,Exposure notification (phone),Phone
+Bluetooth advert (Theengs decoder),HHCCPOT002,Xiaomi RoPot,Sensor
+Bluetooth advert (Theengs decoder),HOBOMX2001,Onset Hobo Water Level Sensor,Smart home
+Bluetooth advert (Theengs decoder),BPv1.0-1.2,rbaron b-parasite,Sensor
+Bluetooth advert (Theengs decoder),BPv2.0,rbaron b-parasite,Sensor
+Bluetooth advert (Theengs decoder),BSDOO,Otio/BeeWi Door & Window Sensor,Sensor
+Bluetooth advert (Theengs decoder),BM2,BM2 Battery Monitor,Sensor
+Bluetooth advert (Theengs decoder),BM6,BM6 Battery Monitor,Sensor
+Bluetooth advert (Theengs decoder),TILT,Tilt Brewing Hydro- Thermometer,Sensor
+Bluetooth advert (Theengs decoder),RDL52832,Radioland RDL52832,Sensor
+Bluetooth advert (Theengs decoder),ABN03,April Brother N03,Sensor
+Bluetooth advert (Theengs decoder),ABN07,April Brother N07,Sensor
+Bluetooth advert (Theengs decoder),ABTemp,April Brother ABTemp,Beacon
+Bluetooth advert (Theengs decoder),ADHS,Oras Hydractiva Digital,Smart home
+Bluetooth advert (Theengs decoder),ORALB_BT,Oral-B BT Toothbrush,Medical
+Bluetooth advert (Theengs decoder),ORAS,Oras Smart faucet,Sensor
+Bluetooth advert (Theengs decoder),RC1010,Otodata Rotarex-compatible Monitor,Smart home
+Bluetooth advert (Theengs decoder),H10,Polar Heart Rate Sensor,Medical
+Bluetooth advert (Theengs decoder),XOSSX2,XOSS X2 Heart Rate Sensor,Medical
+Bluetooth advert (Theengs decoder),TP35X/393,ThermoPro TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),M1017,Mopeka/Lippert Pro Check (Universa,Smart home
+Bluetooth advert (Theengs decoder),T201,Oria TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),T301,Oria TH Sensor,Sensor
+Bluetooth advert (Theengs decoder),THB1/BTH01/TH05F,Tuya Thermo-Hygrometer,Sensor
+Bluetooth advert (Theengs decoder),NUT,nut Smart Tracker,Tracker
+Bluetooth advert (Theengs decoder),NUTALE,nut Smart Tracker,Tracker
+Bluetooth advert (Theengs decoder),ITAG,iTAG Smart Tracker,Tracker
+Bluetooth advert (Theengs decoder),TAGIT,Tag-It Smart Tracker,Tracker
+Bluetooth advert (Theengs decoder),TILE,Tile Smart Tracker,Tracker
+Bluetooth advert (Theengs decoder),TILE,Tile Smart Tracker,Tracker
+Bluetooth advert (Theengs decoder),TheengsIB01,Theengs iBeacon Tracker,Beacon
+Bluetooth advert (Theengs decoder),TheengsIB02,Theengs iBeacon Tracker,Beacon
+Bluetooth advert (Theengs decoder),TICWATCHGTH,Mobvoi TicWatch GTH (Pro),Smartwatch
+Bluetooth advert (Theengs decoder),GTAG,Gigaset G-Tag,Tracker
+Bluetooth advert (Theengs decoder),BOSCHNYON,Bosch Nyon,Car
+Bluetooth advert (Theengs decoder),FMT100,Teltonika FMT100,Car
+Bluetooth advert (Theengs decoder),F525/F51C,Jaalee TH sensor,Sensor
+Bluetooth advert (Theengs decoder),APPLEAIRPODS,AirPods or Beats,Headphones
+Bluetooth advert (Theengs decoder),APPLEWATCH,Apple Watch (likely),Smartwatch
+Bluetooth advert (Theengs decoder),APPLEDEVICE,"Apple iPhone, iPad or Mac","Apple, other"
+Bluetooth advert (Theengs decoder),HOLYIOT,HolyIoT Beacon,Beacon
+Bluetooth advert (Theengs decoder),IBEACON,iBeacon,Beacon
+Bluetooth advert (Theengs decoder),APPLE_CONT,Apple Continuity message,"Apple, other"
+Bluetooth advert (Theengs decoder),APPLE_CONTAT,Apple Continuity message,"Apple, other"
+Bluetooth advert (Theengs decoder),SPHTP,SensorPush HTP.xw,Sensor
+Bluetooth advert (Theengs decoder),SPHT,SensorPush HT.w,Sensor
+Bluetooth advert (Theengs decoder),ServiceData,Service data,Sensor
+Bluetooth advert (Theengs decoder),UT363BT,UNI-T UT363 BT Anemometer,Sensor
+Bluetooth advert (Theengs decoder),VICTRON_ENCR,Victron Energy Victron encrypted,Smart home
+Bluetooth advert (Theengs decoder),VICTBSC,Victron Energy Blue Smart Charger,Smart home
+Bluetooth advert (Theengs decoder),VICTORIONTR,Victron Energy Orion TR,Smart home
+Bluetooth advert (Theengs decoder),VICTORIONXS,Victron Energy Orion XS,Smart home
+Bluetooth advert (Theengs decoder),VICTSBP,Victron Energy Smart BatteryProtec,Smart home
+Bluetooth advert (Theengs decoder),VICTSBS,Victron Energy Battery Monitor/Sma,Smart home
+Bluetooth advert (Theengs decoder),VICTSCC,Victron Energy Solar Charge Contro,Smart home
+Bluetooth advert (Theengs decoder),SE_RHT,Sensor Easy SE RHT,Sensor
+Bluetooth advert (Theengs decoder),SE_TEMP,Sensor Easy SE TEMP,Sensor
+Bluetooth advert (Theengs decoder),SE_TPROBE,Sensor Easy SE TEMP PROBE,Sensor
+Bluetooth advert (Theengs decoder),SE_MAG,Sensor Easy SE MAG,Sensor
+Bluetooth advert (Theengs decoder),S520104,Schneider Electric Odace WLBL,Smart home
+Bluetooth advert (Theengs decoder),SBBT-002C,ShellyBLU Button1,Smart home
+Bluetooth advert (Theengs decoder),SBBT_002C_ENCR,ShellyBLU Button1 encrypted,Smart home
+Bluetooth advert (Theengs decoder),SBBT-004CEU/US,ShellyBLU Switch4,Smart home
+Bluetooth advert (Theengs decoder),SBDW-002C,ShellyBLU Door/Window,Sensor
+Bluetooth advert (Theengs decoder),SBDW_002C_ENCR,ShellyBLU Door/Window encrypted,Sensor
+Bluetooth advert (Theengs decoder),SBMO-003Z,ShellyBLU Motion,Sensor
+Bluetooth advert (Theengs decoder),SBMO_003Z_ENCR,ShellyBLU Motion encrypted,Sensor
+Bluetooth advert (Theengs decoder),SBHT-003C,ShellyBLU H&T,Sensor
+Bluetooth advert (Theengs decoder),SBHT-003C_ENCR,ShellyBLU H&T encrypted,Sensor
+Bluetooth advert (Theengs decoder),VCH6003,VCHON Thermo-Hygrometer,Sensor
+Fast Pair model,0x000006,Pixel Buds,
+Fast Pair model,0x000007,Android Auto,
+Fast Pair model,0x00000B,Google Gphones,
+Fast Pair model,0x000047,Arduino 101,
+Fast Pair model,0x000048,Fast Pair Headphones,
+Fast Pair model,0x0000F0,Bose QuietComfort 35 II,
+Fast Pair model,0x0001F0,Bisto CSR8670 Dev Board,
+Fast Pair model,0x0002F0,JBL Everest 110GA,
+Fast Pair model,0x001000,LG HBS1110,
+Fast Pair model,0x00B727,Smart Controller 1,
+Fast Pair model,0x00F7D4,Smart Setup,
+Fast Pair model,0x0102F0,JBL Everest 110GA - Gun Metal,
+Fast Pair model,0x0103F0,LG HBS-835,
+Fast Pair model,0x01E5CE,BLE-Phone,
+Fast Pair model,0x0200F0,Goodyear,
+Fast Pair model,0x02D886,JBL REFLECT MINI NC,
+Fast Pair model,0x02F637,JBL LIVE FLEX,
+Fast Pair model,0x038B91,DENON AH-C830NCW,
+Fast Pair model,0x04AA91,B&O Beoplay H4,
+Fast Pair model,0x04ACFC,JBL WAVE BEAM,
+Fast Pair model,0x04AFB8,JBL TUNE 720BT,
+Fast Pair model,0x054B2D,JBL TUNE125TWS,
+Fast Pair model,0x0577B1,Galaxy S23 Ultra,
+Fast Pair model,0x05A963,WONDERBOOM 3,
+Fast Pair model,0x05A9BC,Galaxy S20+,
+Fast Pair model,0x05AA91,B&O Beoplay E6,
+Fast Pair model,0x05C452,JBL LIVE220BT,
+Fast Pair model,0x05C95C,Sony WI-1000X,
+Fast Pair model,0x060000,Pixel Buds,
+Fast Pair model,0x0602F0,JBL Everest 310GA,
+Fast Pair model,0x0603F0,LG HBS-1700,
+Fast Pair model,0x0660D7,JBL LIVE770NC,
+Fast Pair model,0x06AE20,Galaxy S21 5G,
+Fast Pair model,0x06C197,OPPO Enco Air3 Pro,
+Fast Pair model,0x06C95C,Sony WH-1000XM2,
+Fast Pair model,0x06D8FC,soundcore Liberty 4 NC,
+Fast Pair model,0x070000,Android Auto,
+Fast Pair model,0x0744B6,Technics EAH-AZ60M2,
+Fast Pair model,0x07A41C,Sony WF-C700N,
+Fast Pair model,0x07C95C,Sony WH-1000XM2,
+Fast Pair model,0x07F426,Nest Hub Max,
+Fast Pair model,0x0903F0,LG HBS-2000,
+Fast Pair model,0x0B0000,Google Gphones,
+Fast Pair model,0x1E89A7,ATS2833_EVB,
+Fast Pair model,0x1E8B18,Sony SRS-XB43,
+Fast Pair model,0x1E955B,Sony WI-1000XM2,
+Fast Pair model,0x1EC95C,Sony WF-SP700N,
+Fast Pair model,0x2D7A23,Sony WF-1000XM4,
+Fast Pair model,0x470000,Arduino 101,
+Fast Pair model,0x718FA4,JBL Live 300TWS,
+Fast Pair model,0x821F66,JBL Flip 6,
+Fast Pair model,0x8B66AB,Pixel Buds A-Series,
+Fast Pair model,0x92BBBD,Pixel Buds,
+Fast Pair model,0x9ADB11,Pixel Buds Pro,
+Fast Pair model,0xCD8256,Bose NC 700,
+Fast Pair model,0xD446A7,Sony WH-1000XM5,
+Fast Pair model,0xF00000,Bose QuietComfort 35 II,
+Fast Pair model,0xF00001,Bose QuietComfort 35 II,
+Fast Pair model,0xF00002,Goodyear,
+Fast Pair model,0xF00201,JBL Everest 110GA,
+Fast Pair model,0xF00209,JBL LIVE400BT,
+Fast Pair model,0xF00305,LG HBS-1500,
+Fast Pair model,0xF00400,T10,
+Fast Pair model,0xF00E97,JBL VIBE BEAM,
+Fast Pair model,0xF52494,JBL Buds Pro,
+Samsung earbuds model,0x011716,Galaxy Buds2,
+Samsung earbuds model,0x101F1A,Galaxy Buds Live,
+Samsung earbuds model,0x2C6740,Galaxy Buds2,
+Samsung earbuds model,0x39EA48,Galaxy Buds2,
+Samsung earbuds model,0x3B6D02,Galaxy Buds2,
+Samsung earbuds model,0x3D8F41,Galaxy Buds2,
+Samsung earbuds model,0x3F6718,Galaxy Buds Live,
+Samsung earbuds model,0x42C519,Galaxy Buds Live,
+Samsung earbuds model,0x850116,Galaxy Buds Live,
+Samsung earbuds model,0x859608,Galaxy Buds,
+Samsung earbuds model,0x8E4503,Galaxy Buds,
+Samsung earbuds model,0x9D1700,Galaxy Buds,
+Samsung earbuds model,0x9DB006,Galaxy Buds,
+Samsung earbuds model,0xA7C62C,Galaxy Buds2,
+Samsung earbuds model,0xAE063C,Galaxy Buds2,
+Samsung earbuds model,0xAE073A,Galaxy Buds2,
+Samsung earbuds model,0xB8B905,Galaxy Buds,
+Samsung earbuds model,0xD30704,Galaxy Buds,
+Samsung earbuds model,0xEAAA17,Galaxy Buds2,
+Samsung earbuds model,0xEE7A0C,Galaxy Buds,
+Samsung watch model,0x01,Galaxy Watch4 Classic,
+Samsung watch model,0x02,Galaxy Watch4 Classic,
+Samsung watch model,0x03,Galaxy Watch4 Classic,
+Samsung watch model,0x04,Galaxy Watch4,
+Samsung watch model,0x05,Galaxy Watch4,
+Samsung watch model,0x06,Galaxy Watch4,
+Samsung watch model,0x07,Galaxy Watch4,
+Samsung watch model,0x08,Galaxy Watch4,
+Samsung watch model,0x09,Galaxy Watch4,
+Samsung watch model,0x0A,Galaxy Watch4,
+Samsung watch model,0x0B,Galaxy Watch4 Classic,
+Samsung watch model,0x0C,Galaxy Watch5,
+Samsung watch model,0x11,Galaxy Watch5,
+Samsung watch model,0x12,Galaxy Watch5,
+Samsung watch model,0x13,Galaxy Watch5,
+Samsung watch model,0x14,Galaxy Watch5,
+Samsung watch model,0x15,Galaxy Watch5 Pro,
+Samsung watch model,0x16,Galaxy Watch5 Pro,
+Samsung watch model,0x17,Galaxy Watch5,
+Samsung watch model,0x18,Galaxy Watch5,
+Samsung watch model,0x1A,Galaxy Watch,
+Samsung watch model,0x1B,Galaxy Watch6,
+Samsung watch model,0x1C,Galaxy Watch6,
+Samsung watch model,0x1D,Galaxy Watch6,
+Samsung watch model,0x1E,Galaxy Watch6 Classic,
+Samsung watch model,0x20,Galaxy Watch6 Classic,
+Samsung watch model,0xE4,Galaxy Watch5,
+Samsung watch model,0xE5,Galaxy Watch5,
+Samsung watch model,0xEC,Galaxy Watch6,
+Samsung watch model,0xEF,Galaxy Watch6,
+Bluetooth appearance,0x0040,Phone,Phone
+Bluetooth appearance,0x0080,Computer,Computer
+Bluetooth appearance,0x0081,Computer: Desktop Workstation,Computer
+Bluetooth appearance,0x0082,Computer: Server-class Computer,Computer
+Bluetooth appearance,0x0083,Computer: Laptop,Computer
+Bluetooth appearance,0x0084,Computer: Handheld PC/PDA (clamshell),Computer
+Bluetooth appearance,0x0085,Computer: Palmsize PC/PDA,Computer
+Bluetooth appearance,0x0086,Computer: Wearable computer (watch size),Computer
+Bluetooth appearance,0x0087,Computer: Tablet,Tablet
+Bluetooth appearance,0x0088,Computer: Docking Station,Computer
+Bluetooth appearance,0x0089,Computer: All in One,Computer
+Bluetooth appearance,0x008A,Computer: Blade Server,Computer
+Bluetooth appearance,0x008B,Computer: Convertible,Computer
+Bluetooth appearance,0x008C,Computer: Detachable,Computer
+Bluetooth appearance,0x008D,Computer: IoT Gateway,Computer
+Bluetooth appearance,0x008E,Computer: Mini PC,Computer
+Bluetooth appearance,0x008F,Computer: Stick PC,Computer
+Bluetooth appearance,0x00C0,Watch,Smartwatch
+Bluetooth appearance,0x00C1,Watch: Sports Watch,Smartwatch
+Bluetooth appearance,0x00C2,Watch: Smartwatch,Smartwatch
+Bluetooth appearance,0x0100,Clock,Smart home
+Bluetooth appearance,0x0140,Display,TV
+Bluetooth appearance,0x0180,Remote Control,"Keyboard, mouse"
+Bluetooth appearance,0x01C0,Eye-glasses,
+Bluetooth appearance,0x0200,Tag,Tracker
+Bluetooth appearance,0x0240,Keyring,Tracker
+Bluetooth appearance,0x0280,Media Player,Speaker
+Bluetooth appearance,0x02C0,Barcode Scanner,"Keyboard, mouse"
+Bluetooth appearance,0x0300,Thermometer,Sensor
+Bluetooth appearance,0x0301,Thermometer: Ear Thermometer,Sensor
+Bluetooth appearance,0x0340,Heart Rate Sensor,Fitness tracker
+Bluetooth appearance,0x0341,Heart Rate Sensor: Heart Rate Belt,Fitness tracker
+Bluetooth appearance,0x0380,Blood Pressure,Medical
+Bluetooth appearance,0x0381,Blood Pressure: Arm Blood Pressure,Medical
+Bluetooth appearance,0x0382,Blood Pressure: Wrist Blood Pressure,Medical
+Bluetooth appearance,0x03C0,Human Interface Device,"Keyboard, mouse"
+Bluetooth appearance,0x03C1,Human Interface Device: Keyboard,"Keyboard, mouse"
+Bluetooth appearance,0x03C2,Human Interface Device: Mouse,"Keyboard, mouse"
+Bluetooth appearance,0x03C3,Human Interface Device: Joystick,"Keyboard, mouse"
+Bluetooth appearance,0x03C4,Human Interface Device: Gamepad,Game controller
+Bluetooth appearance,0x03C5,Human Interface Device: Digitizer Tablet,"Keyboard, mouse"
+Bluetooth appearance,0x03C6,Human Interface Device: Card Reader,"Keyboard, mouse"
+Bluetooth appearance,0x03C7,Human Interface Device: Digital Pen,"Keyboard, mouse"
+Bluetooth appearance,0x03C8,Human Interface Device: Barcode Scanner,"Keyboard, mouse"
+Bluetooth appearance,0x03C9,Human Interface Device: Touchpad,"Keyboard, mouse"
+Bluetooth appearance,0x03CA,Human Interface Device: Presentation Remote,"Keyboard, mouse"
+Bluetooth appearance,0x0400,Glucose Meter,Medical
+Bluetooth appearance,0x0440,Running Walking Sensor,Fitness tracker
+Bluetooth appearance,0x0441,Running Walking Sensor: In-Shoe Running Walking Sensor,Fitness tracker
+Bluetooth appearance,0x0442,Running Walking Sensor: On-Shoe Running Walking Sensor,Fitness tracker
+Bluetooth appearance,0x0443,Running Walking Sensor: On-Hip Running Walking Sensor,Fitness tracker
+Bluetooth appearance,0x0480,Cycling,Fitness tracker
+Bluetooth appearance,0x0481,Cycling: Cycling Computer,Fitness tracker
+Bluetooth appearance,0x0482,Cycling: Speed Sensor,Fitness tracker
+Bluetooth appearance,0x0483,Cycling: Cadence Sensor,Fitness tracker
+Bluetooth appearance,0x0484,Cycling: Power Sensor,Fitness tracker
+Bluetooth appearance,0x0485,Cycling: Speed and Cadence Sensor,Fitness tracker
+Bluetooth appearance,0x04C0,Control Device,Smart home
+Bluetooth appearance,0x04C1,Control Device: Switch,Smart home
+Bluetooth appearance,0x04C2,Control Device: Multi-switch,Smart home
+Bluetooth appearance,0x04C3,Control Device: Button,Smart home
+Bluetooth appearance,0x04C4,Control Device: Slider,Smart home
+Bluetooth appearance,0x04C5,Control Device: Rotary Switch,Smart home
+Bluetooth appearance,0x04C6,Control Device: Touch Panel,Smart home
+Bluetooth appearance,0x04C7,Control Device: Single Switch,Smart home
+Bluetooth appearance,0x04C8,Control Device: Double Switch,Smart home
+Bluetooth appearance,0x04C9,Control Device: Triple Switch,Smart home
+Bluetooth appearance,0x04CA,Control Device: Battery Switch,Smart home
+Bluetooth appearance,0x04CB,Control Device: Energy Harvesting Switch,Smart home
+Bluetooth appearance,0x04CC,Control Device: Push Button,Smart home
+Bluetooth appearance,0x0500,Network Device,Smart home
+Bluetooth appearance,0x0501,Network Device: Access Point,Smart home
+Bluetooth appearance,0x0502,Network Device: Mesh Device,Smart home
+Bluetooth appearance,0x0503,Network Device: Mesh Network Proxy,Smart home
+Bluetooth appearance,0x0540,Sensor,Sensor
+Bluetooth appearance,0x0541,Sensor: Motion Sensor,Sensor
+Bluetooth appearance,0x0542,Sensor: Air quality Sensor,Sensor
+Bluetooth appearance,0x0543,Sensor: Temperature Sensor,Sensor
+Bluetooth appearance,0x0544,Sensor: Humidity Sensor,Sensor
+Bluetooth appearance,0x0545,Sensor: Leak Sensor,Sensor
+Bluetooth appearance,0x0546,Sensor: Smoke Sensor,Sensor
+Bluetooth appearance,0x0547,Sensor: Occupancy Sensor,Sensor
+Bluetooth appearance,0x0548,Sensor: Contact Sensor,Sensor
+Bluetooth appearance,0x0549,Sensor: Carbon Monoxide Sensor,Sensor
+Bluetooth appearance,0x054A,Sensor: Carbon Dioxide Sensor,Sensor
+Bluetooth appearance,0x054B,Sensor: Ambient Light Sensor,Sensor
+Bluetooth appearance,0x054C,Sensor: Energy Sensor,Sensor
+Bluetooth appearance,0x054D,Sensor: Color Light Sensor,Sensor
+Bluetooth appearance,0x054E,Sensor: Rain Sensor,Sensor
+Bluetooth appearance,0x054F,Sensor: Fire Sensor,Sensor
+Bluetooth appearance,0x0550,Sensor: Wind Sensor,Sensor
+Bluetooth appearance,0x0551,Sensor: Proximity Sensor,Sensor
+Bluetooth appearance,0x0552,Sensor: Multi-Sensor,Sensor
+Bluetooth appearance,0x0553,Sensor: Flush Mounted Sensor,Sensor
+Bluetooth appearance,0x0554,Sensor: Ceiling Mounted Sensor,Sensor
+Bluetooth appearance,0x0555,Sensor: Wall Mounted Sensor,Sensor
+Bluetooth appearance,0x0556,Sensor: Multisensor,Sensor
+Bluetooth appearance,0x0557,Sensor: Energy Meter,Sensor
+Bluetooth appearance,0x0558,Sensor: Flame Detector,Sensor
+Bluetooth appearance,0x0559,Sensor: Vehicle Tire Pressure Sensor,Sensor
+Bluetooth appearance,0x0580,Light Fixtures,Smart light
+Bluetooth appearance,0x0581,Light Fixtures: Wall Light,Smart light
+Bluetooth appearance,0x0582,Light Fixtures: Ceiling Light,Smart light
+Bluetooth appearance,0x0583,Light Fixtures: Floor Light,Smart light
+Bluetooth appearance,0x0584,Light Fixtures: Cabinet Light,Smart light
+Bluetooth appearance,0x0585,Light Fixtures: Desk Light,Smart light
+Bluetooth appearance,0x0586,Light Fixtures: Troffer Light,Smart light
+Bluetooth appearance,0x0587,Light Fixtures: Pendant Light,Smart light
+Bluetooth appearance,0x0588,Light Fixtures: In-ground Light,Smart light
+Bluetooth appearance,0x0589,Light Fixtures: Flood Light,Smart light
+Bluetooth appearance,0x058A,Light Fixtures: Underwater Light,Smart light
+Bluetooth appearance,0x058B,Light Fixtures: Bollard with Light,Smart light
+Bluetooth appearance,0x058C,Light Fixtures: Pathway Light,Smart light
+Bluetooth appearance,0x058D,Light Fixtures: Garden Light,Smart light
+Bluetooth appearance,0x058E,Light Fixtures: Pole-top Light,Smart light
+Bluetooth appearance,0x058F,Light Fixtures: Spotlight,Smart light
+Bluetooth appearance,0x0590,Light Fixtures: Linear Light,Smart light
+Bluetooth appearance,0x0591,Light Fixtures: Street Light,Smart light
+Bluetooth appearance,0x0592,Light Fixtures: Shelves Light,Smart light
+Bluetooth appearance,0x0593,Light Fixtures: Bay Light,Smart light
+Bluetooth appearance,0x0594,Light Fixtures: Emergency Exit Light,Smart light
+Bluetooth appearance,0x0595,Light Fixtures: Light Controller,Smart light
+Bluetooth appearance,0x0596,Light Fixtures: Light Driver,Smart light
+Bluetooth appearance,0x0597,Light Fixtures: Bulb,Smart light
+Bluetooth appearance,0x0598,Light Fixtures: Low-bay Light,Smart light
+Bluetooth appearance,0x0599,Light Fixtures: High-bay Light,Smart light
+Bluetooth appearance,0x05C0,Fan,Smart home
+Bluetooth appearance,0x05C1,Fan: Ceiling Fan,Smart home
+Bluetooth appearance,0x05C2,Fan: Axial Fan,Smart home
+Bluetooth appearance,0x05C3,Fan: Exhaust Fan,Smart home
+Bluetooth appearance,0x05C4,Fan: Pedestal Fan,Smart home
+Bluetooth appearance,0x05C5,Fan: Desk Fan,Smart home
+Bluetooth appearance,0x05C6,Fan: Wall Fan,Smart home
+Bluetooth appearance,0x0600,HVAC,Smart home
+Bluetooth appearance,0x0601,HVAC: Thermostat,Smart home
+Bluetooth appearance,0x0602,HVAC: Humidifier,Smart home
+Bluetooth appearance,0x0603,HVAC: De-humidifier,Smart home
+Bluetooth appearance,0x0604,HVAC: Heater,Smart home
+Bluetooth appearance,0x0605,HVAC: Radiator,Smart home
+Bluetooth appearance,0x0606,HVAC: Boiler,Smart home
+Bluetooth appearance,0x0607,HVAC: Heat Pump,Smart home
+Bluetooth appearance,0x0608,HVAC: Infrared Heater,Smart home
+Bluetooth appearance,0x0609,HVAC: Radiant Panel Heater,Smart home
+Bluetooth appearance,0x060A,HVAC: Fan Heater,Smart home
+Bluetooth appearance,0x060B,HVAC: Air Curtain,Smart home
+Bluetooth appearance,0x0640,Air Conditioning,Smart home
+Bluetooth appearance,0x0680,Humidifier,Smart home
+Bluetooth appearance,0x06C0,Heating,Smart home
+Bluetooth appearance,0x06C1,Heating: Radiator,Smart home
+Bluetooth appearance,0x06C2,Heating: Boiler,Smart home
+Bluetooth appearance,0x06C3,Heating: Heat Pump,Smart home
+Bluetooth appearance,0x06C4,Heating: Infrared Heater,Smart home
+Bluetooth appearance,0x06C5,Heating: Radiant Panel Heater,Smart home
+Bluetooth appearance,0x06C6,Heating: Fan Heater,Smart home
+Bluetooth appearance,0x06C7,Heating: Air Curtain,Smart home
+Bluetooth appearance,0x0700,Access Control,Smart home
+Bluetooth appearance,0x0701,Access Control: Access Door,Smart home
+Bluetooth appearance,0x0702,Access Control: Garage Door,Smart home
+Bluetooth appearance,0x0703,Access Control: Emergency Exit Door,Smart home
+Bluetooth appearance,0x0704,Access Control: Access Lock,Smart home
+Bluetooth appearance,0x0705,Access Control: Elevator,Smart home
+Bluetooth appearance,0x0706,Access Control: Window,Smart home
+Bluetooth appearance,0x0707,Access Control: Entrance Gate,Smart home
+Bluetooth appearance,0x0708,Access Control: Door Lock,Smart home
+Bluetooth appearance,0x0709,Access Control: Locker,Smart home
+Bluetooth appearance,0x0740,Motorized Device,Smart home
+Bluetooth appearance,0x0741,Motorized Device: Motorized Gate,Smart home
+Bluetooth appearance,0x0742,Motorized Device: Awning,Smart home
+Bluetooth appearance,0x0743,Motorized Device: Blinds or Shades,Smart home
+Bluetooth appearance,0x0744,Motorized Device: Curtains,Smart home
+Bluetooth appearance,0x0745,Motorized Device: Screen,Smart home
+Bluetooth appearance,0x0780,Power Device,Smart home
+Bluetooth appearance,0x0781,Power Device: Power Outlet,Smart home
+Bluetooth appearance,0x0782,Power Device: Power Strip,Smart home
+Bluetooth appearance,0x0783,Power Device: Plug,Smart home
+Bluetooth appearance,0x0784,Power Device: Power Supply,Smart home
+Bluetooth appearance,0x0785,Power Device: LED Driver,Smart home
+Bluetooth appearance,0x0786,Power Device: Fluorescent Lamp Gear,Smart home
+Bluetooth appearance,0x0787,Power Device: HID Lamp Gear,Smart home
+Bluetooth appearance,0x0788,Power Device: Charge Case,Smart home
+Bluetooth appearance,0x0789,Power Device: Power Bank,Smart home
+Bluetooth appearance,0x07C0,Light Source,Smart light
+Bluetooth appearance,0x07C1,Light Source: Incandescent Light Bulb,Smart light
+Bluetooth appearance,0x07C2,Light Source: LED Lamp,Smart light
+Bluetooth appearance,0x07C3,Light Source: HID Lamp,Smart light
+Bluetooth appearance,0x07C4,Light Source: Fluorescent Lamp,Smart light
+Bluetooth appearance,0x07C5,Light Source: LED Array,Smart light
+Bluetooth appearance,0x07C6,Light Source: Multi-Color LED Array,Smart light
+Bluetooth appearance,0x07C7,Light Source: Low voltage halogen,Smart light
+Bluetooth appearance,0x07C8,Light Source: Organic light emitting diode,Smart light
+Bluetooth appearance,0x0800,Window Covering,Smart home
+Bluetooth appearance,0x0801,Window Covering: Window Shades,Smart home
+Bluetooth appearance,0x0802,Window Covering: Window Blinds,Smart home
+Bluetooth appearance,0x0803,Window Covering: Window Awning,Smart home
+Bluetooth appearance,0x0804,Window Covering: Window Curtain,Smart home
+Bluetooth appearance,0x0805,Window Covering: Exterior Shutter,Smart home
+Bluetooth appearance,0x0806,Window Covering: Exterior Screen,Smart home
+Bluetooth appearance,0x0840,Audio Sink,Speaker
+Bluetooth appearance,0x0841,Audio Sink: Standalone Speaker,Speaker
+Bluetooth appearance,0x0842,Audio Sink: Soundbar,Speaker
+Bluetooth appearance,0x0843,Audio Sink: Bookshelf Speaker,Speaker
+Bluetooth appearance,0x0844,Audio Sink: Standmounted Speaker,Speaker
+Bluetooth appearance,0x0845,Audio Sink: Speakerphone,Speaker
+Bluetooth appearance,0x0880,Audio Source,Speaker
+Bluetooth appearance,0x0881,Audio Source: Microphone,Speaker
+Bluetooth appearance,0x0882,Audio Source: Alarm,Speaker
+Bluetooth appearance,0x0883,Audio Source: Bell,Speaker
+Bluetooth appearance,0x0884,Audio Source: Horn,Speaker
+Bluetooth appearance,0x0885,Audio Source: Broadcasting Device,Speaker
+Bluetooth appearance,0x0886,Audio Source: Service Desk,Speaker
+Bluetooth appearance,0x0887,Audio Source: Kiosk,Speaker
+Bluetooth appearance,0x0888,Audio Source: Broadcasting Room,Speaker
+Bluetooth appearance,0x0889,Audio Source: Auditorium,Speaker
+Bluetooth appearance,0x08C0,Motorized Vehicle,Car
+Bluetooth appearance,0x08C1,Motorized Vehicle: Car,Car
+Bluetooth appearance,0x08C2,Motorized Vehicle: Large Goods Vehicle,Car
+Bluetooth appearance,0x08C3,Motorized Vehicle: 2-Wheeled Vehicle,Car
+Bluetooth appearance,0x08C4,Motorized Vehicle: Motorbike,Car
+Bluetooth appearance,0x08C5,Motorized Vehicle: Scooter,Car
+Bluetooth appearance,0x08C6,Motorized Vehicle: Moped,Car
+Bluetooth appearance,0x08C7,Motorized Vehicle: 3-Wheeled Vehicle,Car
+Bluetooth appearance,0x08C8,Motorized Vehicle: Light Vehicle,Car
+Bluetooth appearance,0x08C9,Motorized Vehicle: Quad Bike,Car
+Bluetooth appearance,0x08CA,Motorized Vehicle: Minibus,Car
+Bluetooth appearance,0x08CB,Motorized Vehicle: Bus,Car
+Bluetooth appearance,0x08CC,Motorized Vehicle: Trolley,Car
+Bluetooth appearance,0x08CD,Motorized Vehicle: Agricultural Vehicle,Car
+Bluetooth appearance,0x08CE,Motorized Vehicle: Camper/Caravan,Car
+Bluetooth appearance,0x08CF,Motorized Vehicle: Recreational Vehicle/Motor Home,Car
+Bluetooth appearance,0x0900,Domestic Appliance,Smart home
+Bluetooth appearance,0x0901,Domestic Appliance: Refrigerator,Smart home
+Bluetooth appearance,0x0902,Domestic Appliance: Freezer,Smart home
+Bluetooth appearance,0x0903,Domestic Appliance: Oven,Smart home
+Bluetooth appearance,0x0904,Domestic Appliance: Microwave,Smart home
+Bluetooth appearance,0x0905,Domestic Appliance: Toaster,Smart home
+Bluetooth appearance,0x0906,Domestic Appliance: Washing Machine,Smart home
+Bluetooth appearance,0x0907,Domestic Appliance: Dryer,Smart home
+Bluetooth appearance,0x0908,Domestic Appliance: Coffee maker,Smart home
+Bluetooth appearance,0x0909,Domestic Appliance: Clothes iron,Smart home
+Bluetooth appearance,0x090A,Domestic Appliance: Curling iron,Smart home
+Bluetooth appearance,0x090B,Domestic Appliance: Hair dryer,Smart home
+Bluetooth appearance,0x090C,Domestic Appliance: Vacuum cleaner,Smart home
+Bluetooth appearance,0x090D,Domestic Appliance: Robotic vacuum cleaner,Smart home
+Bluetooth appearance,0x090E,Domestic Appliance: Rice cooker,Smart home
+Bluetooth appearance,0x090F,Domestic Appliance: Clothes steamer,Smart home
+Bluetooth appearance,0x0940,Wearable Audio Device,Headphones
+Bluetooth appearance,0x0941,Wearable Audio Device: Earbud,Headphones
+Bluetooth appearance,0x0942,Wearable Audio Device: Headset,Headphones
+Bluetooth appearance,0x0943,Wearable Audio Device: Headphones,Headphones
+Bluetooth appearance,0x0944,Wearable Audio Device: Neck Band,Headphones
+Bluetooth appearance,0x0980,Aircraft,
+Bluetooth appearance,0x0981,Aircraft: Light Aircraft,
+Bluetooth appearance,0x0982,Aircraft: Microlight,
+Bluetooth appearance,0x0983,Aircraft: Paraglider,
+Bluetooth appearance,0x0984,Aircraft: Large Passenger Aircraft,
+Bluetooth appearance,0x09C0,AV Equipment,TV
+Bluetooth appearance,0x09C1,AV Equipment: Amplifier,TV
+Bluetooth appearance,0x09C2,AV Equipment: Receiver,TV
+Bluetooth appearance,0x09C3,AV Equipment: Radio,TV
+Bluetooth appearance,0x09C4,AV Equipment: Tuner,TV
+Bluetooth appearance,0x09C5,AV Equipment: Turntable,TV
+Bluetooth appearance,0x09C6,AV Equipment: CD Player,TV
+Bluetooth appearance,0x09C7,AV Equipment: DVD Player,TV
+Bluetooth appearance,0x09C8,AV Equipment: Bluray Player,TV
+Bluetooth appearance,0x09C9,AV Equipment: Optical Disc Player,TV
+Bluetooth appearance,0x09CA,AV Equipment: Set-Top Box,TV
+Bluetooth appearance,0x0A00,Display Equipment,TV
+Bluetooth appearance,0x0A01,Display Equipment: Television,TV
+Bluetooth appearance,0x0A02,Display Equipment: Monitor,TV
+Bluetooth appearance,0x0A03,Display Equipment: Projector,TV
+Bluetooth appearance,0x0A40,Hearing aid,Medical
+Bluetooth appearance,0x0A41,Hearing aid: In-ear hearing aid,Medical
+Bluetooth appearance,0x0A42,Hearing aid: Behind-ear hearing aid,Medical
+Bluetooth appearance,0x0A43,Hearing aid: Cochlear Implant,Medical
+Bluetooth appearance,0x0A80,Gaming,Game controller
+Bluetooth appearance,0x0A81,Gaming: Home Video Game Console,Game controller
+Bluetooth appearance,0x0A82,Gaming: Portable handheld console,Game controller
+Bluetooth appearance,0x0AC0,Signage,TV
+Bluetooth appearance,0x0AC1,Signage: Digital Signage,TV
+Bluetooth appearance,0x0AC2,Signage: Electronic Label,TV
+Bluetooth appearance,0x0C40,Pulse Oximeter,Medical
+Bluetooth appearance,0x0C41,Pulse Oximeter: Fingertip Pulse Oximeter,Medical
+Bluetooth appearance,0x0C42,Pulse Oximeter: Wrist Worn Pulse Oximeter,Medical
+Bluetooth appearance,0x0C80,Weight Scale,Medical
+Bluetooth appearance,0x0CC0,Personal Mobility Device,E-scooter
+Bluetooth appearance,0x0CC1,Personal Mobility Device: Powered Wheelchair,E-scooter
+Bluetooth appearance,0x0CC2,Personal Mobility Device: Mobility Scooter,E-scooter
+Bluetooth appearance,0x0D00,Continuous Glucose Monitor,Medical
+Bluetooth appearance,0x0D40,Insulin Pump,Medical
+Bluetooth appearance,0x0D41,"Insulin Pump: Insulin Pump, durable pump",Medical
+Bluetooth appearance,0x0D44,"Insulin Pump: Insulin Pump, patch pump",Medical
+Bluetooth appearance,0x0D48,Insulin Pump: Insulin Pen,Medical
+Bluetooth appearance,0x0D80,Medication Delivery,Medical
+Bluetooth appearance,0x0DC0,Spirometer,Medical
+Bluetooth appearance,0x0DC1,Spirometer: Handheld Spirometer,Medical
+Bluetooth appearance,0x1440,Outdoor Sports Activity,Fitness tracker
+Bluetooth appearance,0x1441,Outdoor Sports Activity: Location Display,Fitness tracker
+Bluetooth appearance,0x1442,Outdoor Sports Activity: Location and Navigation Display,Fitness tracker
+Bluetooth appearance,0x1443,Outdoor Sports Activity: Location Pod,Fitness tracker
+Bluetooth appearance,0x1444,Outdoor Sports Activity: Location and Navigation Pod,Fitness tracker
+Zigbee / Matter maker,0x0001,Panasonic,
+Zigbee / Matter maker,0x0002,Sony,
+Zigbee / Matter maker,0x0003,Samsung,
+Zigbee / Matter maker,0x0004,Philips Rf4ce,
+Zigbee / Matter maker,0x0005,Freescale Rf4ce,
+Zigbee / Matter maker,0x0006,Oki Semiconductors Rf4ce,
+Zigbee / Matter maker,0x0007,Texas Instruments,
+Zigbee / Matter maker,0x007B,Custom Perenio,
+Zigbee / Matter maker,0x1000,Cirronet,
+Zigbee / Matter maker,0x1001,Chipcon,
+Zigbee / Matter maker,0x1002,Ember,
+Zigbee / Matter maker,0x1003,NTS,
+Zigbee / Matter maker,0x1004,Freescale,
+Zigbee / Matter maker,0x1005,IP Com,
+Zigbee / Matter maker,0x1006,San Juan Software,
+Zigbee / Matter maker,0x1007,Tuv,
+Zigbee / Matter maker,0x1008,Integration,
+Zigbee / Matter maker,0x1009,BM,
+Zigbee / Matter maker,0x100A,Awarepoint,
+Zigbee / Matter maker,0x100B,Signify Netherlands,
+Zigbee / Matter maker,0x100C,Luxoft,
+Zigbee / Matter maker,0x100D,Korwin,
+Zigbee / Matter maker,0x100E,One RF,
+Zigbee / Matter maker,0x100F,Software,
+Zigbee / Matter maker,0x1010,Telegesis,
+Zigbee / Matter maker,0x1011,Visonic,
+Zigbee / Matter maker,0x1012,Insta,
+Zigbee / Matter maker,0x1013,Atalum,
+Zigbee / Matter maker,0x1014,Atmel,
+Zigbee / Matter maker,0x1015,Develco,
+Zigbee / Matter maker,0x1016,Honeywell,
+Zigbee / Matter maker,0x1017,Radiopulse,
+Zigbee / Matter maker,0x1018,Renesas,
+Zigbee / Matter maker,0x1019,Xanadu Wireless,
+Zigbee / Matter maker,0x101A,NEC Engineering,
+Zigbee / Matter maker,0x101B,Yamatake,
+Zigbee / Matter maker,0x101C,Tendril Networks,
+Zigbee / Matter maker,0x101D,Assa Abloy,
+Zigbee / Matter maker,0x101E,Maxstream,
+Zigbee / Matter maker,0x101F,Neurocom,
+Zigbee / Matter maker,0x1020,Institute For Information In,
+Zigbee / Matter maker,0x1021,Legrand,
+Zigbee / Matter maker,0x1022,Icontrol,
+Zigbee / Matter maker,0x1023,Raymarine,
+Zigbee / Matter maker,0x1024,LS Research,
+Zigbee / Matter maker,0x1025,Onity,
+Zigbee / Matter maker,0x1026,Mono Products,
+Zigbee / Matter maker,0x1027,RF,
+Zigbee / Matter maker,0x1028,Itron,
+Zigbee / Matter maker,0x1029,Tritech,
+Zigbee / Matter maker,0x102A,Embedit A S,
+Zigbee / Matter maker,0x102B,S3C,
+Zigbee / Matter maker,0x102C,Siemens,
+Zigbee / Matter maker,0x102D,Mindtech,
+Zigbee / Matter maker,0x102E,LG,
+Zigbee / Matter maker,0x102F,Mitsubishi,
+Zigbee / Matter maker,0x1030,Johnson Controls,
+Zigbee / Matter maker,0x1031,Secure Meters UK,
+Zigbee / Matter maker,0x1032,Knick,
+Zigbee / Matter maker,0x1033,Viconics,
+Zigbee / Matter maker,0x1034,Flexipanel,
+Zigbee / Matter maker,0x1035,Piasim,
+Zigbee / Matter maker,0x1036,Trane,
+Zigbee / Matter maker,0x1037,NXP Semiconductors,
+Zigbee / Matter maker,0x1038,Living Independently,
+Zigbee / Matter maker,0x1039,Alertme Com,
+Zigbee / Matter maker,0x103A,Daintree,
+Zigbee / Matter maker,0x103B,Aiji System,
+Zigbee / Matter maker,0x103C,Telecom Italia,
+Zigbee / Matter maker,0x103D,Mikrokrets,
+Zigbee / Matter maker,0x103E,Oki Semiconductor,
+Zigbee / Matter maker,0x103F,Newport Electonics,
+Zigbee / Matter maker,0x1040,Control 4,
+Zigbee / Matter maker,0x1041,Stmicroelectronics,
+Zigbee / Matter maker,0x1042,Ad Sol Nissin,
+Zigbee / Matter maker,0x1043,Dcsi,
+Zigbee / Matter maker,0x1044,France Telecom,
+Zigbee / Matter maker,0x1045,Munet,
+Zigbee / Matter maker,0x1046,Autani,
+Zigbee / Matter maker,0x1047,Colorado Vnet,
+Zigbee / Matter maker,0x1048,Aerocomm,
+Zigbee / Matter maker,0x1049,Silicon Laboratories,
+Zigbee / Matter maker,0x104A,Inncom,
+Zigbee / Matter maker,0x104B,Cooper Power Systems,
+Zigbee / Matter maker,0x104C,Synapse,
+Zigbee / Matter maker,0x104D,Fisher Pierce Sunrise,
+Zigbee / Matter maker,0x104E,Centralite Systems,
+Zigbee / Matter maker,0x104F,Crane Wireless Monitoring So,
+Zigbee / Matter maker,0x1050,Mobilarm,
+Zigbee / Matter maker,0x1051,Imonitor Research,
+Zigbee / Matter maker,0x1052,Bartech,
+Zigbee / Matter maker,0x1053,Meshnetics,
+Zigbee / Matter maker,0x1054,LS Industrial Systems,
+Zigbee / Matter maker,0x1055,Cason Engineering,
+Zigbee / Matter maker,0x1056,Wireless Glue Networks,
+Zigbee / Matter maker,0x1057,Elster,
+Zigbee / Matter maker,0x1058,SMS Tecnologia Eletronica,
+Zigbee / Matter maker,0x1059,Onset Computer,
+Zigbee / Matter maker,0x105A,Riga Development,
+Zigbee / Matter maker,0x105B,Energate,
+Zigbee / Matter maker,0x105C,Conmed Linvatec,
+Zigbee / Matter maker,0x105D,Powermand,
+Zigbee / Matter maker,0x105E,Schneider,
+Zigbee / Matter maker,0x105F,Eaton,
+Zigbee / Matter maker,0x1060,Telular,
+Zigbee / Matter maker,0x1061,Delphi Medical Systems,
+Zigbee / Matter maker,0x1062,Episensor,
+Zigbee / Matter maker,0x1063,Landis Gyr,
+Zigbee / Matter maker,0x1064,Kaba,
+Zigbee / Matter maker,0x1065,Shure Incorporated,
+Zigbee / Matter maker,0x1066,Comverge,
+Zigbee / Matter maker,0x1067,DBS Lodging,
+Zigbee / Matter maker,0x1068,Energy Aware,
+Zigbee / Matter maker,0x1069,Hidalgo,
+Zigbee / Matter maker,0x106A,Air2app,
+Zigbee / Matter maker,0x106B,AMX,
+Zigbee / Matter maker,0x106C,Edmi Pty,
+Zigbee / Matter maker,0x106D,Cyan,
+Zigbee / Matter maker,0x106E,System,
+Zigbee / Matter maker,0x106F,Telit,
+Zigbee / Matter maker,0x1070,Kaga,
+Zigbee / Matter maker,0x1071,Astrel,
+Zigbee / Matter maker,0x1072,Certicom,
+Zigbee / Matter maker,0x1073,Gridpoint,
+Zigbee / Matter maker,0x1074,Profile Systems,
+Zigbee / Matter maker,0x1075,Compacta,
+Zigbee / Matter maker,0x1076,Freestyle Pty,
+Zigbee / Matter maker,0x1077,Alektrona,
+Zigbee / Matter maker,0x1078,Computime,
+Zigbee / Matter maker,0x1079,Remote,
+Zigbee / Matter maker,0x107A,Wavecom S A,
+Zigbee / Matter maker,0x107B,Energy Optimizers,
+Zigbee / Matter maker,0x107C,GE,
+Zigbee / Matter maker,0x107D,Jetlun,
+Zigbee / Matter maker,0x107E,Cipher Systems,
+Zigbee / Matter maker,0x107F,Corporate Systems Engineerin,
+Zigbee / Matter maker,0x1080,Ecobee,
+Zigbee / Matter maker,0x1081,SMK,
+Zigbee / Matter maker,0x1082,Meshworks Wireless,
+Zigbee / Matter maker,0x1083,Ellips,
+Zigbee / Matter maker,0x1084,Secure Electrans,
+Zigbee / Matter maker,0x1085,Cedo,
+Zigbee / Matter maker,0x1086,Toshiba,
+Zigbee / Matter maker,0x1087,Digi,
+Zigbee / Matter maker,0x1088,Ubilogix,
+Zigbee / Matter maker,0x1089,Echelon,
+Zigbee / Matter maker,0x1090,Green Energy Options,
+Zigbee / Matter maker,0x1091,Silver Spring Networks,
+Zigbee / Matter maker,0x1092,Black And Decker,
+Zigbee / Matter maker,0x1093,Aztech Associates,
+Zigbee / Matter maker,0x1094,Aandd,
+Zigbee / Matter maker,0x1095,Rainforest Automation,
+Zigbee / Matter maker,0x1096,Carrier,
+Zigbee / Matter maker,0x1097,Sychip Murata,
+Zigbee / Matter maker,0x1098,Openpeak,
+Zigbee / Matter maker,0x1099,Passivesystems,
+Zigbee / Matter maker,0x109A,MMB Research,
+Zigbee / Matter maker,0x109B,Leviton Manufacturing,
+Zigbee / Matter maker,0x109C,Korea Power Data Network,
+Zigbee / Matter maker,0x109D,Comcast,
+Zigbee / Matter maker,0x109E,NEC,
+Zigbee / Matter maker,0x109F,Netvox,
+Zigbee / Matter maker,0x10A0,U Control,
+Zigbee / Matter maker,0x10A1,Embedia,
+Zigbee / Matter maker,0x10A2,Sensus,
+Zigbee / Matter maker,0x10A3,Sunrise,
+Zigbee / Matter maker,0x10A4,Memtech,
+Zigbee / Matter maker,0x10A5,Freebox,
+Zigbee / Matter maker,0x10A6,M2,
+Zigbee / Matter maker,0x10A7,British Gas,
+Zigbee / Matter maker,0x10A8,Sentec,
+Zigbee / Matter maker,0x10A9,Navetas,
+Zigbee / Matter maker,0x10AA,Lightspeed,
+Zigbee / Matter maker,0x10AB,Oki Industry,
+Zigbee / Matter maker,0x10AC,S I Sistemas Inteligentes El,
+Zigbee / Matter maker,0x10AD,Dometic,
+Zigbee / Matter maker,0x10AE,Alps,
+Zigbee / Matter maker,0x10AF,Energyhub,
+Zigbee / Matter maker,0x10B0,Kamstrup,
+Zigbee / Matter maker,0x10B1,Echostar,
+Zigbee / Matter maker,0x10B2,Enernoc,
+Zigbee / Matter maker,0x10B3,Eltav,
+Zigbee / Matter maker,0x10B4,Belkin,
+Zigbee / Matter maker,0x10B5,Xstreamhd Wireless Ventures,
+Zigbee / Matter maker,0x10B6,Saturn South Pty,
+Zigbee / Matter maker,0x10B7,Greentraponline A S,
+Zigbee / Matter maker,0x10B8,Smartsynch,
+Zigbee / Matter maker,0x10B9,Nyce Control,
+Zigbee / Matter maker,0x10BA,Icm Controls,
+Zigbee / Matter maker,0x10BB,Millennium Pty,
+Zigbee / Matter maker,0x10BC,Motorola,
+Zigbee / Matter maker,0x10BD,Emerson White Rodgers,
+Zigbee / Matter maker,0x10BE,Radio Thermostat Of America,
+Zigbee / Matter maker,0x10BF,Omron,
+Zigbee / Matter maker,0x10C0,Giinii Global,
+Zigbee / Matter maker,0x10C1,Fujitsu General,
+Zigbee / Matter maker,0x10C2,Peel,
+Zigbee / Matter maker,0x10C3,Accent S P A,
+Zigbee / Matter maker,0x10C4,Bytesnap Design,
+Zigbee / Matter maker,0x10C5,NEC Tokin,
+Zigbee / Matter maker,0x10C6,G4S Justice Services,
+Zigbee / Matter maker,0x10C7,Trilliant Networks,
+Zigbee / Matter maker,0x10C8,Electrolux Italia S P A,
+Zigbee / Matter maker,0x10C9,Onzo,
+Zigbee / Matter maker,0x10CA,Entek Systems,
+Zigbee / Matter maker,0x10CB,Philips,
+Zigbee / Matter maker,0x10CC,Mainstream Engineering,
+Zigbee / Matter maker,0x10CD,Indesit,
+Zigbee / Matter maker,0x10CE,Thinkeco,
+Zigbee / Matter maker,0x10CF,Twodtwoc,
+Zigbee / Matter maker,0x10D0,Qorvo,
+Zigbee / Matter maker,0x10D1,Intercel,
+Zigbee / Matter maker,0x10D2,LG 2,
+Zigbee / Matter maker,0x10D3,Mitsumi,
+Zigbee / Matter maker,0x10D4,Mitsumi 2,
+Zigbee / Matter maker,0x10D5,Zentrum Mikroelektronik Dres,
+Zigbee / Matter maker,0x10D6,Nest,
+Zigbee / Matter maker,0x10D7,Exegin,
+Zigbee / Matter maker,0x10D8,Honeywell 2,
+Zigbee / Matter maker,0x10D9,Takahata Precision,
+Zigbee / Matter maker,0x10DA,Sumitomo Networks,
+Zigbee / Matter maker,0x10DB,GE Energy,
+Zigbee / Matter maker,0x10DC,GE Appliances,
+Zigbee / Matter maker,0x10DD,Radiocrafts,
+Zigbee / Matter maker,0x10DE,Ceiva,
+Zigbee / Matter maker,0x10DF,Tecandco,
+Zigbee / Matter maker,0x10E0,Chameleon UK,
+Zigbee / Matter maker,0x10E1,Samsung 2,
+Zigbee / Matter maker,0x10E2,Ruwido Austria,
+Zigbee / Matter maker,0x10E3,Huawei,
+Zigbee / Matter maker,0x10E4,Huawei 2,
+Zigbee / Matter maker,0x10E5,Greenwave Reality,
+Zigbee / Matter maker,0x10E6,Bglobal Metering,
+Zigbee / Matter maker,0x10E7,Mindteck,
+Zigbee / Matter maker,0x10E8,Ingersoll Rand,
+Zigbee / Matter maker,0x10E9,Dius Computing Pty,
+Zigbee / Matter maker,0x10EA,Embedded Automation,
+Zigbee / Matter maker,0x10EB,ABB,
+Zigbee / Matter maker,0x10EC,Sony 2,
+Zigbee / Matter maker,0x10ED,Genus Power Infrastructures,
+Zigbee / Matter maker,0x10EE,Universal,
+Zigbee / Matter maker,0x10EF,Universal 2,
+Zigbee / Matter maker,0x10F0,Metrum,
+Zigbee / Matter maker,0x10F1,Cisco,
+Zigbee / Matter maker,0x10F2,Ubisys,
+Zigbee / Matter maker,0x10F3,Consert,
+Zigbee / Matter maker,0x10F4,Crestron,
+Zigbee / Matter maker,0x10F5,Enphase Energy,
+Zigbee / Matter maker,0x10F6,Invensys Controls,
+Zigbee / Matter maker,0x10F7,Mueller Systems,
+Zigbee / Matter maker,0x10F8,Aac Holding,
+Zigbee / Matter maker,0x10F9,U Next,
+Zigbee / Matter maker,0x10FA,Steelcase,
+Zigbee / Matter maker,0x10FB,Telematics Wireless,
+Zigbee / Matter maker,0x10FC,Samil Power,
+Zigbee / Matter maker,0x10FD,Pace,
+Zigbee / Matter maker,0x10FE,Osborne Coinage,
+Zigbee / Matter maker,0x10FF,Powerwatch,
+Zigbee / Matter maker,0x1100,Candeled,
+Zigbee / Matter maker,0x1101,Flexgrid S R L,
+Zigbee / Matter maker,0x1102,Humax,
+Zigbee / Matter maker,0x1103,Universal Devices,
+Zigbee / Matter maker,0x1104,Advanced Energy,
+Zigbee / Matter maker,0x1105,Bega Gantenbrink Leuchten,
+Zigbee / Matter maker,0x1106,Brunel University,
+Zigbee / Matter maker,0x1107,Panasonic Randd Center Singa,
+Zigbee / Matter maker,0x1108,Esystems Research,
+Zigbee / Matter maker,0x1109,Panamax,
+Zigbee / Matter maker,0x110A,Smartthings,
+Zigbee / Matter maker,0x110B,Em Lite,
+Zigbee / Matter maker,0x110C,Osram Sylvania,
+Zigbee / Matter maker,0x110D,Two Save Energy,
+Zigbee / Matter maker,0x110E,Planet Innovation Products P,
+Zigbee / Matter maker,0x110F,Ambient Devices,
+Zigbee / Matter maker,0x1110,Profalux,
+Zigbee / Matter maker,0x1111,Billion Bec,
+Zigbee / Matter maker,0x1112,Embertec Pty,
+Zigbee / Matter maker,0x1113,It Watchdogs,
+Zigbee / Matter maker,0x1114,Reloc,
+Zigbee / Matter maker,0x1115,Intel,
+Zigbee / Matter maker,0x1116,Trend,
+Zigbee / Matter maker,0x1117,Moxa,
+Zigbee / Matter maker,0x1118,Qees,
+Zigbee / Matter maker,0x1119,Sayme Wireless Sensor Networ,
+Zigbee / Matter maker,0x111A,Pentair Aquatic Systems,
+Zigbee / Matter maker,0x111B,Orbit Irrigation,
+Zigbee / Matter maker,0x111C,California Eastern Laborator,
+Zigbee / Matter maker,0x111D,Comcast 2,
+Zigbee / Matter maker,0x111E,Idt,
+Zigbee / Matter maker,0x111F,Pixela,
+Zigbee / Matter maker,0x1120,Tivo,
+Zigbee / Matter maker,0x1121,Fidure,
+Zigbee / Matter maker,0x1122,Marvell Semiconductor,
+Zigbee / Matter maker,0x1123,Wasion,
+Zigbee / Matter maker,0x1124,Jasco Products,
+Zigbee / Matter maker,0x1125,Shenzhen Kaifa Chengdu,
+Zigbee / Matter maker,0x1126,Netcomm Wireless,
+Zigbee / Matter maker,0x1127,Define Instruments,
+Zigbee / Matter maker,0x1128,In Home Displays,
+Zigbee / Matter maker,0x1129,Miele And Cie,
+Zigbee / Matter maker,0x112A,Televes S A,
+Zigbee / Matter maker,0x112B,Labelec,
+Zigbee / Matter maker,0x112C,China Standardization Instit,
+Zigbee / Matter maker,0x112D,Vectorform,
+Zigbee / Matter maker,0x112E,Busch Jaeger Elektro,
+Zigbee / Matter maker,0x112F,Redpine Signals,
+Zigbee / Matter maker,0x1130,Bridges Electronic Pty,
+Zigbee / Matter maker,0x1131,Sercomm,
+Zigbee / Matter maker,0x1132,WSH Wirsindheller,
+Zigbee / Matter maker,0x1133,Bosch Security Systems,
+Zigbee / Matter maker,0x1134,Ezex,
+Zigbee / Matter maker,0x1135,Dresden Elektronik Ingenieur,
+Zigbee / Matter maker,0x1136,Meazon S A,
+Zigbee / Matter maker,0x1137,Crow Electronic Engineering,
+Zigbee / Matter maker,0x1138,Harvard Engineering,
+Zigbee / Matter maker,0x1139,Andson Beijing,
+Zigbee / Matter maker,0x113A,Adhoco,
+Zigbee / Matter maker,0x113B,Waxman Consumer Products,
+Zigbee / Matter maker,0x113C,Owon,
+Zigbee / Matter maker,0x113D,Hitron,
+Zigbee / Matter maker,0x113E,Scemtec Hard Und Software Fu,
+Zigbee / Matter maker,0x113F,Webee,
+Zigbee / Matter maker,0x1140,Grid2home,
+Zigbee / Matter maker,0x1141,Telink Micro,
+Zigbee / Matter maker,0x1142,Jasmine Systems,
+Zigbee / Matter maker,0x1143,Bidgely,
+Zigbee / Matter maker,0x1144,Lutron,
+Zigbee / Matter maker,0x1145,Ijenko,
+Zigbee / Matter maker,0x1146,Starfield Electronic,
+Zigbee / Matter maker,0x1147,TCP,
+Zigbee / Matter maker,0x1148,Rogers Communications Partne,
+Zigbee / Matter maker,0x1149,Cree,
+Zigbee / Matter maker,0x114A,Robert Bosch,
+Zigbee / Matter maker,0x114B,Ibis Networks,
+Zigbee / Matter maker,0x114C,Quirky,
+Zigbee / Matter maker,0x114D,Efergy,
+Zigbee / Matter maker,0x114E,Smartlabs,
+Zigbee / Matter maker,0x114F,Everspring Industry,
+Zigbee / Matter maker,0x1150,Swann Communications PTL,
+Zigbee / Matter maker,0x1151,Soneter,
+Zigbee / Matter maker,0x1152,Samsung SDS,
+Zigbee / Matter maker,0x1153,Uniband Electronic,
+Zigbee / Matter maker,0x1154,Accton,
+Zigbee / Matter maker,0x1155,Bosch Thermotechnik,
+Zigbee / Matter maker,0x1156,Wincor Nixdorf,
+Zigbee / Matter maker,0x1157,Ohsung,
+Zigbee / Matter maker,0x1158,Zen Within,
+Zigbee / Matter maker,0x1159,Tech4home Lda,
+Zigbee / Matter maker,0x115A,Nanoleaf,
+Zigbee / Matter maker,0x115B,Keen Home,
+Zigbee / Matter maker,0x115C,Poly Control,
+Zigbee / Matter maker,0x115D,Eastfield Lighting Shenzhen,
+Zigbee / Matter maker,0x115E,IP Datatel,
+Zigbee / Matter maker,0x115F,Lumi United Techology Shenzh,
+Zigbee / Matter maker,0x1160,Sengled,
+Zigbee / Matter maker,0x1161,Remote Solution,
+Zigbee / Matter maker,0x1162,ABB Genway Xiamen Electrical,
+Zigbee / Matter maker,0x1163,Zhejiang Rexense,
+Zigbee / Matter maker,0x1164,Foree,
+Zigbee / Matter maker,0x1165,Open Access,
+Zigbee / Matter maker,0x1166,Innr Lighting,
+Zigbee / Matter maker,0x1167,Techworld,
+Zigbee / Matter maker,0x1168,Leedarson Lighting,
+Zigbee / Matter maker,0x1169,Arzel Zoning,
+Zigbee / Matter maker,0x116A,Holley,
+Zigbee / Matter maker,0x116B,Beldon,
+Zigbee / Matter maker,0x116C,Flextronics,
+Zigbee / Matter maker,0x116D,Shenzhen Meian,
+Zigbee / Matter maker,0x116E,Lowes,
+Zigbee / Matter maker,0x116F,Sigma Connectivity,
+Zigbee / Matter maker,0x1171,Wulian,
+Zigbee / Matter maker,0x1172,Plugwise,
+Zigbee / Matter maker,0x1173,Titan Products,
+Zigbee / Matter maker,0x1174,Ecospectral,
+Zigbee / Matter maker,0x1175,D Link,
+Zigbee / Matter maker,0x1176,Technicolor Home,
+Zigbee / Matter maker,0x1177,Opple Lighting,
+Zigbee / Matter maker,0x1178,Wistron Neweb,
+Zigbee / Matter maker,0x1179,Qmotion Shades,
+Zigbee / Matter maker,0x117A,Insta,
+Zigbee / Matter maker,0x117B,Shanghai Vancount,
+Zigbee / Matter maker,0x117C,IKEA Of Sweden,
+Zigbee / Matter maker,0x117D,RT RK,
+Zigbee / Matter maker,0x117E,Shenzhen Feibit,
+Zigbee / Matter maker,0x117F,Eucontrols,
+Zigbee / Matter maker,0x1180,Telkonet,
+Zigbee / Matter maker,0x1181,Thermal Solution Resources,
+Zigbee / Matter maker,0x1182,Pomcube,
+Zigbee / Matter maker,0x1183,Ei,
+Zigbee / Matter maker,0x1184,Optoga,
+Zigbee / Matter maker,0x1185,Stelpro,
+Zigbee / Matter maker,0x1186,Lynxus,
+Zigbee / Matter maker,0x1187,Semiconductor Components,
+Zigbee / Matter maker,0x1188,TP Link,
+Zigbee / Matter maker,0x1189,LEDVANCE,
+Zigbee / Matter maker,0x118A,Nortek,
+Zigbee / Matter maker,0x118B,Irevo Assa Abbloy Korea,
+Zigbee / Matter maker,0x118C,Midea,
+Zigbee / Matter maker,0x118D,ZF Friedrichshafen,
+Zigbee / Matter maker,0x118E,Checkit,
+Zigbee / Matter maker,0x118F,Aclara,
+Zigbee / Matter maker,0x1190,Nokia,
+Zigbee / Matter maker,0x1191,Goldcard High,
+Zigbee / Matter maker,0x1192,George Wilson,
+Zigbee / Matter maker,0x1193,Easy Saver,
+Zigbee / Matter maker,0x1194,ZTE,
+Zigbee / Matter maker,0x1195,Arris,
+Zigbee / Matter maker,0x1196,Reliance Big TV,
+Zigbee / Matter maker,0x1197,Insight Energy Ventures Powe,
+Zigbee / Matter maker,0x1198,Thomas Research Products Hub,
+Zigbee / Matter maker,0x1199,Li Seng,
+Zigbee / Matter maker,0x119A,System Level Solutions,
+Zigbee / Matter maker,0x119B,Matrix,
+Zigbee / Matter maker,0x119C,Sinope,
+Zigbee / Matter maker,0x119D,Jiuzhou Greeble,
+Zigbee / Matter maker,0x119E,Guangzhou Lanvee,
+Zigbee / Matter maker,0x119F,Venstar,
+Zigbee / Matter maker,0x1200,SLV,
+Zigbee / Matter maker,0x1201,Halo Smart,
+Zigbee / Matter maker,0x1202,Scout Security,
+Zigbee / Matter maker,0x1203,Alibaba China,
+Zigbee / Matter maker,0x1204,Resolution Products,
+Zigbee / Matter maker,0x1205,Smartlok,
+Zigbee / Matter maker,0x1206,Lux Products,
+Zigbee / Matter maker,0x1207,Vimar,
+Zigbee / Matter maker,0x1208,Universal Lighting,
+Zigbee / Matter maker,0x1209,Robert Bosch,
+Zigbee / Matter maker,0x120A,Accenture,
+Zigbee / Matter maker,0x120B,Heiman,
+Zigbee / Matter maker,0x120C,Shenzhen Homa,
+Zigbee / Matter maker,0x120D,Vision,
+Zigbee / Matter maker,0x120E,Lenovo,
+Zigbee / Matter maker,0x120F,Presciense Randd,
+Zigbee / Matter maker,0x1210,Shenzhen Seastar Intelligenc,
+Zigbee / Matter maker,0x1211,Sensative,
+Zigbee / Matter maker,0x1212,Solaredge,
+Zigbee / Matter maker,0x1213,Zipato,
+Zigbee / Matter maker,0x1214,China Fire And Security Sens,
+Zigbee / Matter maker,0x1215,Quby,
+Zigbee / Matter maker,0x1216,Hangzhou Roombanker,
+Zigbee / Matter maker,0x1217,Amazon Lab126,
+Zigbee / Matter maker,0x1218,Paulmann Licht,
+Zigbee / Matter maker,0x1219,Shenzhen Orvibo,
+Zigbee / Matter maker,0x121A,Tci Telecommunications,
+Zigbee / Matter maker,0x121B,Mueller Licht,
+Zigbee / Matter maker,0x121C,Aurora,
+Zigbee / Matter maker,0x121D,Smartdcc,
+Zigbee / Matter maker,0x121E,Shanghai Umeinfo,
+Zigbee / Matter maker,0x121F,Carbontrack,
+Zigbee / Matter maker,0x1220,Somfy,
+Zigbee / Matter maker,0x1221,Viessmann Elektronik,
+Zigbee / Matter maker,0x1222,Hildebrand,
+Zigbee / Matter maker,0x1223,Onkyo,
+Zigbee / Matter maker,0x1224,Shenzhen Sunricher,
+Zigbee / Matter maker,0x1225,Xiu Xiu,
+Zigbee / Matter maker,0x1226,Zumtobel,
+Zigbee / Matter maker,0x1227,Shenzhen Kaadas Intelligent,
+Zigbee / Matter maker,0x1228,Shanghai Xiaoyan,
+Zigbee / Matter maker,0x1229,Cypress Semiconductor,
+Zigbee / Matter maker,0x122A,Xal,
+Zigbee / Matter maker,0x122B,Inergy Systems,
+Zigbee / Matter maker,0x122C,Alfred Karcher And,
+Zigbee / Matter maker,0x122D,Adurolight Manufacturing,
+Zigbee / Matter maker,0x122E,Groupe Muller,
+Zigbee / Matter maker,0x122F,Mark Enterprises,
+Zigbee / Matter maker,0x1230,Lead Energy,
+Zigbee / Matter maker,0x1231,Ultimate Iot Henan,
+Zigbee / Matter maker,0x1232,Axxess,
+Zigbee / Matter maker,0x1233,Third Reality,
+Zigbee / Matter maker,0x1234,DSR,
+Zigbee / Matter maker,0x1235,Guangzhou Vensi Intelligent,
+Zigbee / Matter maker,0x1236,Schlage Lock Allegion,
+Zigbee / Matter maker,0x1237,Net2grid,
+Zigbee / Matter maker,0x1238,Airam,
+Zigbee / Matter maker,0x1239,Immax WPB CZ,
+Zigbee / Matter maker,0x123A,Ziv Automation,
+Zigbee / Matter maker,0x123B,Hangzhou Imagictechnology,
+Zigbee / Matter maker,0x123C,Xiamen Leelen,
+Zigbee / Matter maker,0x123D,Overkiz Sas,
+Zigbee / Matter maker,0x123E,Flonidan A S,
+Zigbee / Matter maker,0x123F,HDL Automation,
+Zigbee / Matter maker,0x1240,Ardomus Networks,
+Zigbee / Matter maker,0x1241,Samjin,
+Zigbee / Matter maker,0x1242,Fireangel Safety,
+Zigbee / Matter maker,0x1243,Indra Sistemas S A,
+Zigbee / Matter maker,0x1244,Shenzhen JBT Smart Lighting,
+Zigbee / Matter maker,0x1245,GE Lighting And Current,
+Zigbee / Matter maker,0x1246,Danfoss A S,
+Zigbee / Matter maker,0x1247,Niviss PHP SP Z O O SP K,
+Zigbee / Matter maker,0x1248,Shenzhen Fengliyuan Energy C,
+Zigbee / Matter maker,0x1249,Nexelec,
+Zigbee / Matter maker,0x124A,Sichuan Behome Prominent,
+Zigbee / Matter maker,0x124B,Fujian Star Net Communicatio,
+Zigbee / Matter maker,0x124C,Toshiba Visual Solutions,
+Zigbee / Matter maker,0x124D,Latchable,
+Zigbee / Matter maker,0x124E,Lands Deutschland,
+Zigbee / Matter maker,0x124F,Gledopto,
+Zigbee / Matter maker,0x1250,The Home Depot,
+Zigbee / Matter maker,0x1251,Neonlite Distribution,
+Zigbee / Matter maker,0x1252,Arlo,
+Zigbee / Matter maker,0x1253,Xingluo,
+Zigbee / Matter maker,0x1254,Simon China,
+Zigbee / Matter maker,0x1255,Hangzhou Greatstar Industria,
+Zigbee / Matter maker,0x1256,Sequentric Energy Systems,
+Zigbee / Matter maker,0x1257,Solum,
+Zigbee / Matter maker,0x1258,Eaglerise And Electronic Chi,
+Zigbee / Matter maker,0x1259,Fantem Shenzhen,
+Zigbee / Matter maker,0x125A,Yunding Network Beijing,
+Zigbee / Matter maker,0x125B,Atlantic,
+Zigbee / Matter maker,0x125C,Xiamen Intretech,
+Zigbee / Matter maker,0x125D,Tuya Global,
+Zigbee / Matter maker,0x125E,Dnake Xiamen Intelligent,
+Zigbee / Matter maker,0x125F,Niko,
+Zigbee / Matter maker,0x1260,Emporia Energy,
+Zigbee / Matter maker,0x1261,Sikom,
+Zigbee / Matter maker,0x1262,Axis,
+Zigbee / Matter maker,0x1263,Current Products,
+Zigbee / Matter maker,0x1264,Metersit,
+Zigbee / Matter maker,0x1265,Hornbach Baumarkt,
+Zigbee / Matter maker,0x1266,Diceworld S R L A Socio Unic,
+Zigbee / Matter maker,0x1267,Arc,
+Zigbee / Matter maker,0x1268,Hangzhou Konke Information,
+Zigbee / Matter maker,0x1269,Salto Systems S L,
+Zigbee / Matter maker,0x126A,Shenzhen Shyugj,
+Zigbee / Matter maker,0x126B,Brayden Automation,
+Zigbee / Matter maker,0x126C,Environexus Pty,
+Zigbee / Matter maker,0x126D,Eltra,
+Zigbee / Matter maker,0x126E,Xiaomi Communications,
+Zigbee / Matter maker,0x126F,Shanghai Shuncom Electronic,
+Zigbee / Matter maker,0x1270,Voltalis S A,
+Zigbee / Matter maker,0x1271,Feelux,
+Zigbee / Matter maker,0x1272,Smartplus,
+Zigbee / Matter maker,0x1273,Halemeier,
+Zigbee / Matter maker,0x1274,Trust,
+Zigbee / Matter maker,0x1275,Duke Energy Business Service,
+Zigbee / Matter maker,0x1276,Calix,
+Zigbee / Matter maker,0x1277,Adeo,
+Zigbee / Matter maker,0x1278,Connected Response,
+Zigbee / Matter maker,0x1279,Stroyenergokom,
+Zigbee / Matter maker,0x127A,Lumitech Lighting Solution,
+Zigbee / Matter maker,0x127B,Verdant Environmental,
+Zigbee / Matter maker,0x127C,Alfred,
+Zigbee / Matter maker,0x127D,Sansi LED Lighting,
+Zigbee / Matter maker,0x127E,Mindtree,
+Zigbee / Matter maker,0x127F,Nordic Semiconductor,
+Zigbee / Matter maker,0x1280,Siterwell,
+Zigbee / Matter maker,0x1281,Briloner Leuchten And,
+Zigbee / Matter maker,0x1282,Shenzhen Sei,
+Zigbee / Matter maker,0x1283,Copper,
+Zigbee / Matter maker,0x1284,Delta Dore,
+Zigbee / Matter maker,0x1285,Hager,
+Zigbee / Matter maker,0x1286,Shenzhen Coolkit,
+Zigbee / Matter maker,0x1287,Hangzhou Sky Lighting,
+Zigbee / Matter maker,0x1288,E On Se,
+Zigbee / Matter maker,0x1289,Lidl Stiftung And,
+Zigbee / Matter maker,0x128A,Sichuan Changhong Network,
+Zigbee / Matter maker,0x128B,Nodon,
+Zigbee / Matter maker,0x128C,Jiangxi Innotech,
+Zigbee / Matter maker,0x128D,Mercator Pty,
+Zigbee / Matter maker,0x128E,Beijing Ruying,
+Zigbee / Matter maker,0x128F,Eglo Leuchten,
+Zigbee / Matter maker,0x1290,Pietro Fiorentini S P A,
+Zigbee / Matter maker,0x1291,Zehnder Vaux Andigny,
+Zigbee / Matter maker,0x1292,BRK Brands,
+Zigbee / Matter maker,0x1293,Askey Computer,
+Zigbee / Matter maker,0x1294,Passivebolt,
+Zigbee / Matter maker,0x1295,AVM Audiovisuelles Marketing,
+Zigbee / Matter maker,0x1296,Ningbo Suntech Lighting,
+Zigbee / Matter maker,0x1297,Societe En Commandite Stello,
+Zigbee / Matter maker,0x1298,Vivint Smart Home,
+Zigbee / Matter maker,0x1299,Namron,
+Zigbee / Matter maker,0x129A,Rademacher Geraete Elektroni,
+Zigbee / Matter maker,0x129B,Omo Systems,
+Zigbee / Matter maker,0x129C,Siglis,
+Zigbee / Matter maker,0x129D,Imhotep Creation,
+Zigbee / Matter maker,0x129E,Icasa,
+Zigbee / Matter maker,0x129F,Level Home,
+Zigbee / Matter maker,0x1300,Tis Control,
+Zigbee / Matter maker,0x1301,Radisys India,
+Zigbee / Matter maker,0x1302,Veea,
+Zigbee / Matter maker,0x1303,Fell,
+Zigbee / Matter maker,0x1304,Sowilo Design Services,
+Zigbee / Matter maker,0x1305,Lexi Devices,
+Zigbee / Matter maker,0x1306,Lifi Dba Lifx,
+Zigbee / Matter maker,0x1307,Grundfos Holding A S,
+Zigbee / Matter maker,0x1308,Sourcing And Creation,
+Zigbee / Matter maker,0x1309,Kraken,
+Zigbee / Matter maker,0x130A,Eve Systems,
+Zigbee / Matter maker,0x130B,Lite On,
+Zigbee / Matter maker,0x130C,Focalcrest,
+Zigbee / Matter maker,0x130D,Bouffalo Lab Nanjing,
+Zigbee / Matter maker,0x130E,Wyze,
+Zigbee / Matter maker,0x130F,Z Wave,
+Zigbee / Matter maker,0x1310,Aeotec,
+Zigbee / Matter maker,0x1311,Ngstb,
+Zigbee / Matter maker,0x1312,Qingdao Yeelink Information,
+Zigbee / Matter maker,0x1313,E Smart Home Automation Syst,
+Zigbee / Matter maker,0x1314,Fibar S A,
+Zigbee / Matter maker,0x1315,Prolitech,
+Zigbee / Matter maker,0x1316,Pankore Integrated Circuit,
+Zigbee / Matter maker,0x1317,Logitech,
+Zigbee / Matter maker,0x1318,Piaro,
+Zigbee / Matter maker,0x1319,Mitsubishi,
+Zigbee / Matter maker,0x131A,Resideo,
+Zigbee / Matter maker,0x131B,Espressif Systems Shanghai,
+Zigbee / Matter maker,0x131C,Hella Sonnen Und Wetterschut,
+Zigbee / Matter maker,0x131D,Geberit,
+Zigbee / Matter maker,0x131E,Came S P A,
+Zigbee / Matter maker,0x131F,Guangzhou Elite Education An,
+Zigbee / Matter maker,0x1320,Phyplus Microelectronics,
+Zigbee / Matter maker,0x1321,Shenzhen Sonoff,
+Zigbee / Matter maker,0x1322,Safe4 Security,
+Zigbee / Matter maker,0x1323,Shanghai Mxchip Information,
+Zigbee / Matter maker,0x1324,HDC I Controls,
+Zigbee / Matter maker,0x1325,Zuma Array,
+Zigbee / Matter maker,0x1326,Decelect,
+Zigbee / Matter maker,0x1327,Mill,
+Zigbee / Matter maker,0x1328,Homewizard,
+Zigbee / Matter maker,0x1329,Shenzhen Topband,
+Zigbee / Matter maker,0x132A,Pressac Communications,
+Zigbee / Matter maker,0x132B,Origin Wireless,
+Zigbee / Matter maker,0x132C,Connecte,
+Zigbee / Matter maker,0x132D,Yokis,
+Zigbee / Matter maker,0x132E,Xiamen Yankon Energetic Ligh,
+Zigbee / Matter maker,0x132F,Yandex,
+Zigbee / Matter maker,0x1330,Critical Software S A,
+Zigbee / Matter maker,0x1331,Nortek Control,
+Zigbee / Matter maker,0x1332,Brightai,
+Zigbee / Matter maker,0x1333,Becker Antriebe,
+Zigbee / Matter maker,0x1334,Shenzhen TCL New,
+Zigbee / Matter maker,0x1335,Dexatek,
+Zigbee / Matter maker,0x1336,Elelabs,
+Zigbee / Matter maker,0x1337,Datek Wireless,
+Zigbee / Matter maker,0x1338,Aldes,
+Zigbee / Matter maker,0x1339,Savant,
+Zigbee / Matter maker,0x133A,Ariston Thermo,
+Zigbee / Matter maker,0x133B,Warema Renkhoff Se,
+Zigbee / Matter maker,0x133C,Vtech,
+Zigbee / Matter maker,0x133D,Futurehome,
+Zigbee / Matter maker,0x133E,Cognitive Systems,
+Zigbee / Matter maker,0x133F,Asr Microelectronics Shenzhe,
+Zigbee / Matter maker,0x1340,Airios,
+Zigbee / Matter maker,0x1341,Guangdong Oppo Mobile Teleco,
+Zigbee / Matter maker,0x1342,Beken,
+Zigbee / Matter maker,0x1343,Corsair,
+Zigbee / Matter maker,0x1344,Eltako,
+Zigbee / Matter maker,0x1345,Chengdu Meross,
+Zigbee / Matter maker,0x1346,Rafael Microelectronics,
+Zigbee / Matter maker,0x1347,Aug Winkhuas And,
+Zigbee / Matter maker,0x1348,Qingdao Haier,
+Zigbee / Matter maker,0x1349,Apple,
+Zigbee / Matter maker,0x134A,Rollease Acmeda,
+Zigbee / Matter maker,0x134B,Nabu Casa,
+Zigbee / Matter maker,0x134C,Simon Holding,
+Zigbee / Matter maker,0x134D,KD Navien,
+Zigbee / Matter maker,0x134E,Tado,
+Zigbee / Matter maker,0x134F,Mediola Connected Living,
+Zigbee / Matter maker,0x1350,Polynhome,
+Zigbee / Matter maker,0x1351,Hoorii,
+Zigbee / Matter maker,0x1353,Kimin,
+Zigbee / Matter maker,0x1354,Zyax,
+Zigbee / Matter maker,0x1355,Baracoda,
+Zigbee / Matter maker,0x1356,Lennox,
+Zigbee / Matter maker,0x1357,Teledatics Incorporated,
+Zigbee / Matter maker,0x1358,Top Victory Investments,
+Zigbee / Matter maker,0x1359,Goqual,
+Zigbee / Matter maker,0x135A,Siegenia Aubi,
+Zigbee / Matter maker,0x135B,Virtual Connected Controllin,
+Zigbee / Matter maker,0x135C,Gigaset Communications,
+Zigbee / Matter maker,0x135D,Nuki Home Solutions,
+Zigbee / Matter maker,0x135E,Devicebook,
+Zigbee / Matter maker,0x135F,Consumer 2 0 Rently,
+Zigbee / Matter maker,0x1360,Edison Dba Orro,
+Zigbee / Matter maker,0x1361,Inovelli,
+Zigbee / Matter maker,0x1362,Deveritec,
+Zigbee / Matter maker,0x1363,Charter Communications,
+Zigbee / Matter maker,0x1364,Monolithic Power Systems,
+Zigbee / Matter maker,0x1365,Ningbo Dooya Mechanic And El,
+Zigbee / Matter maker,0x1366,Shenzhen Sdmc,
+Zigbee / Matter maker,0x1367,HP,
+Zigbee / Matter maker,0x1368,Mui Lab,
+Zigbee / Matter maker,0x1369,Bhtronics S R L,
+Zigbee / Matter maker,0x136A,Akuvox Xiamen Networks,
+Zigbee / Matter maker,0x1490,Shelly,
+Zigbee / Matter maker,0x152F,Sberdevices,
+Zigbee / Matter maker,0x1994,Gewiss S P A,
+Zigbee / Matter maker,0x1AD2,Custom Livolo,
+Zigbee / Matter maker,0x2794,Climax,
+Zigbee / Matter maker,0x6006,Google,
+Zigbee / Matter maker,0x6666,Custom Sprut Device,
+Zigbee / Matter maker,0x7777,Custom Lytko,
+Zigbee / Matter maker,0xC5A0,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A1,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A2,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A3,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A4,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A5,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A6,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A7,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A8,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5A9,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5AA,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5AB,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5AC,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5AD,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5AE,Connectivity Standards Allia,
+Zigbee / Matter maker,0xC5AF,Connectivity Standards Allia,
+Zigbee / Matter maker,0xFFF1,Test Vendor 1,
+Zigbee / Matter maker,0xFFF2,Test Vendor 2,
+Zigbee / Matter maker,0xFFF3,Test Vendor 3,
+Zigbee / Matter maker,0xFFF4,Test Vendor 4,
+Bluetooth name contains,govee,LIGHT,Smart light
+Bluetooth name contains,ihoment,LIGHT,Smart light
+Bluetooth name contains,hue ,LIGHT,Smart light
+Bluetooth name contains,hue_,LIGHT,Smart light
+Bluetooth name contains,hue-,LIGHT,Smart light
+Bluetooth name contains,philips hue,LIGHT,Smart light
+Bluetooth name contains,elk-,LIGHT,Smart light
+Bluetooth name contains,melk,LIGHT,Smart light
+Bluetooth name contains,bledom,LIGHT,Smart light
+Bluetooth name contains,bledob,LIGHT,Smart light
+Bluetooth name contains,ledble,LIGHT,Smart light
+Bluetooth name contains,lednet,LIGHT,Smart light
+Bluetooth name contains,triones,LIGHT,Smart light
+Bluetooth name contains,magic light,LIGHT,Smart light
+Bluetooth name contains,magiclight,LIGHT,Smart light
+Bluetooth name contains,duoco,LIGHT,Smart light
+Bluetooth name contains,sp110e,LIGHT,Smart light
+Bluetooth name contains,sp107e,LIGHT,Smart light
+Bluetooth name contains,yeelight,LIGHT,Smart light
+Bluetooth name contains,yldp,LIGHT,Smart light
+Bluetooth name contains,nanoleaf,LIGHT,Smart light
+Bluetooth name contains,lifx,LIGHT,Smart light
+Bluetooth name contains,wizlight,LIGHT,Smart light
+Bluetooth name contains,smartlife,LIGHT,Smart light
+Bluetooth name contains,sengled,LIGHT,Smart light
+Bluetooth name contains,lutron,LIGHT,Smart light
+Bluetooth name contains,led strip,LIGHT,Smart light
+Bluetooth name contains,ledstrip,LIGHT,Smart light
+Bluetooth name contains,light strip,LIGHT,Smart light
+Bluetooth name contains,strip light,LIGHT,Smart light
+Bluetooth name contains,led light,LIGHT,Smart light
+Bluetooth name contains,led bulb,LIGHT,Smart light
+Bluetooth name contains,smart bulb,LIGHT,Smart light
+Bluetooth name contains,bulb,LIGHT,Smart light
+Bluetooth name contains,lamp,LIGHT,Smart light
+Bluetooth name contains,smartwatch,WEARABLE,Wearable
+Bluetooth name contains,watch,WEARABLE,Wearable
+Bluetooth name contains,fitbit,WEARABLE,Wearable
+Bluetooth name contains,garmin,WEARABLE,Wearable
+Bluetooth name contains,forerunner,WEARABLE,Wearable
+Bluetooth name contains,fenix,WEARABLE,Wearable
+Bluetooth name contains,vivoactive,WEARABLE,Wearable
+Bluetooth name contains,vivosmart,WEARABLE,Wearable
+Bluetooth name contains,vivofit,WEARABLE,Wearable
+Bluetooth name contains,venu,WEARABLE,Wearable
+Bluetooth name contains,instinct,WEARABLE,Wearable
+Bluetooth name contains,amazfit,WEARABLE,Wearable
+Bluetooth name contains,mi band,WEARABLE,Wearable
+Bluetooth name contains,mi smart band,WEARABLE,Wearable
+Bluetooth name contains,smart band,WEARABLE,Wearable
+Bluetooth name contains,smartband,WEARABLE,Wearable
+Bluetooth name contains,galaxy fit,WEARABLE,Wearable
+Bluetooth name contains,gear fit,WEARABLE,Wearable
+Bluetooth name contains,gear s,WEARABLE,Wearable
+Bluetooth name contains,suunto,WEARABLE,Wearable
+Bluetooth name contains,coros,WEARABLE,Wearable
+Bluetooth name contains,whoop,WEARABLE,Wearable
+Bluetooth name contains,oura,WEARABLE,Wearable
+Bluetooth name contains,polar ,WEARABLE,Wearable
+Bluetooth name contains,tickr,WEARABLE,Wearable
+Bluetooth name contains,hrm-,WEARABLE,Wearable
+Bluetooth name contains,hrm ,WEARABLE,Wearable
+Bluetooth name contains,heart rate,WEARABLE,Wearable
+company number,0x060F,LIGHT,Smart light
+company number,0x01DD,LIGHT,Smart light
+company number,0x050C,LIGHT,Smart light
+company number,0x052E,LIGHT,Smart light
+company number,0x0539,LIGHT,Smart light
+company number,0x0745,LIGHT,Smart light
+company number,0x080B,LIGHT,Smart light
+company number,0x08B4,LIGHT,Smart light
+company number,0x04DE,LIGHT,Smart light
+company number,0x0095,LIGHT,Smart light
+company number,0x0346,LIGHT,Smart light
+company number,0x0528,LIGHT,Smart light
+company number,0x0573,LIGHT,Smart light
+company number,0x0661,LIGHT,Smart light
+company number,0x0087,WEARABLE,Wearable
+company number,0x0157,WEARABLE,Wearable
+company number,0x006B,WEARABLE,Wearable
+company number,0x00D1,WEARABLE,Wearable
+company number,0x009F,WEARABLE,Wearable
+company number,0x03FF,WEARABLE,Wearable
+company number,0x02B2,WEARABLE,Wearable
+company number,0x0304,WEARABLE,Wearable
+company number,0x008A,WEARABLE,Wearable
+company number,0x00DF,WEARABLE,Wearable
+company number,0x0154,WEARABLE,Wearable
+company number,0x01FC,WEARABLE,Wearable
+company number,0x00A3,WEARABLE,Wearable
+company number,0x00D6,WEARABLE,Wearable
+company number,0x0178,WEARABLE,Wearable
+network name contains,wiz_,LIGHT,Smart light
+network name contains,lifx,LIGHT,Smart light
+network name contains,kasa_smart bulb,LIGHT,Smart light
+network name contains,tp-link_smart bulb,LIGHT,Smart light
+network name contains,yeelink-light,LIGHT,Smart light
+network name contains,yeelight,LIGHT,Smart light
+network name contains,smartlife,LIGHT,Smart light
+network name contains,smart life,LIGHT,Smart light
+network name contains,magichome,LIGHT,Smart light
+network name contains,lednet,LIGHT,Smart light
+network name contains,nanoleaf,LIGHT,Smart light
+network name contains,govee,LIGHT,Smart light
+network name contains,hue,LIGHT,Smart light

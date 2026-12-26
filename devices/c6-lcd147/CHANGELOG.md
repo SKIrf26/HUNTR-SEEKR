@@ -6,7 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- **Feature update (2026-12-26)**. Compiled for this board, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on a real board.**
+- **Device database (2026-12-26)**: every signature, number and rule the firmware uses, in one place: [device database](../../docs/device-database/README.md).
+- **Detection check (2026-12-26)**: every list and rule was checked against the IEEE and Bluetooth registries and the work of other projects. Compiled for every board and checked on a computer against 91 sample signals. **Not yet run on a real board.** The changes are under Changed.
+- **Feature update (2026-12-26)**. Run on this board by the project on 26 Dec 2026: it flashes, starts, finds devices and runs without trouble. Not every new screen has been tried one by one.
   - **Tools screen** (**SETUP > Tools**): one place for the new screens below.
   - **GPS**: fix, position, height, speed, heading, grid square, satellites used and in view, a sky plot and signal bars, and SAVE for a waypoint. It needs a GPS module (optional extra).
   - **Drones and pilots**, on the GPS screen: every drone heard by Remote ID with its position, height, speed and heading, and the position its pilot broadcast.
@@ -34,6 +36,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Flipper Zero detection over Bluetooth: its case-colour service (strong), a "Flipper" name (medium) or only its chip address (low), shown with a FLIPPER type tag.
 
 ### Changed
+- **False Axon and Flock reports.** A brand name now has to stand as a whole word. Before, "Jaxon's iPhone" or "Saxon" was reported as Axon with high confidence, and "Flockhart" as Flock. The same fix covers every name in the lists (Tile in "Textile", Nest in "Honest", Ring- in "Spring-" and so on).
+- **Axon is judged by what it really sends**: its own address block, its service with data, its company number with an Axon serial number, or the `BWCDEVICE` text in either byte order. The bare company number is now only a hint. A Wistron Neweb address block that many other makers share was removed, and `E4:05:40`, which is not in the IEEE registry, went from medium to low. A published Axon imitator is shown as AXON-FAKE.
+- **Flock cameras and ordinary laptops**: Flock uses radio modules that are also in laptops. Such a module looking for any network is now medium instead of high. It is high only with Flock's own address block or the published Flock probe signature, which is now checked.
+- **Confidence no longer leaks between types.** A strong sign of one type used to lend its confidence to a weaker sign of another type on the same device. The strongest sign now decides both, and a device already in the list changes type when a stronger sign arrives.
+- **Bluetooth Remote ID and tags sent as service data are now recognised.** The check only looked at the list of services, so a drone that sends Remote ID over Bluetooth the usual way, and some Tile and SmartTag trackers, were missed.
+- A phone asking for a camera's or drone's network is no longer shown as that camera or drone with high confidence. A Bluetooth serial module (service `0xFFE0`) is no longer called a DJI drone.
+- The access point scan that takes over when listening stalls now uses the same rules as normal listening, your own rules included.
+- 129 doubled rows were removed from the address lists, plus three blocks that belong to others (Sony/Liteon, Wistron Neweb, NEC) and one that is not a real address. No camera maker was dropped.
 - Flash layout is now the 4 MB "Huge APP" layout. The same image works on 4 MB and 8 MB boards and no longer fails to start when a flasher rewrites it to the flash size it detects.
 - The blue ALIENS tracker now matches the one on the ESP32-S3-Touch-LCD-1.69: in AIM it shows the real bearing, the uncertainty arc and turn chevrons, and the network name is the title. Text is laid out for the narrow screen and the short landscape.
 - Hardware-address rows that are shared with ordinary products now report low confidence, so they read as hints and not firm matches: the Liteon and Silicon Labs modules used by Flock, an Intel module used by Reolink, a WNC module used by Axon, and some Meta-glasses addresses.

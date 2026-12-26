@@ -17,8 +17,22 @@ First public release for the **Waveshare ESP32-S3-Touch-LCD-1.47**.
 - Phone page over the board's own Wi-Fi (live view, clock sync, firmware update)
 - Plain-text help and the full source code
 
+## Detection check and device database (26 Dec 2026)
+Compiled for every board and checked on a computer against 91 sample signals. **Not yet run on a real board.** The earlier build of 26 Dec was run on this board; the check of the lists came after it.
+
+- **False Axon and Flock reports.** A brand name now has to stand as a whole word. Before, "Jaxon's iPhone" or "Saxon" was reported as Axon with high confidence, and "Flockhart" as Flock. The same fix covers every name in the lists (Tile in "Textile", Nest in "Honest", Ring- in "Spring-" and so on).
+- **Axon is judged by what it really sends**: its own address block, its service with data, its company number with an Axon serial number, or the `BWCDEVICE` text in either byte order. The bare company number is now only a hint. A Wistron Neweb address block that many other makers share was removed, and `E4:05:40`, which is not in the IEEE registry, went from medium to low. A published Axon imitator is shown as AXON-FAKE.
+- **Flock cameras and ordinary laptops**: Flock uses radio modules that are also in laptops. Such a module looking for any network is now medium instead of high. It is high only with Flock's own address block or the published Flock probe signature, which is now checked.
+- **Confidence no longer leaks between types.** A strong sign of one type used to lend its confidence to a weaker sign of another type on the same device. The strongest sign now decides both, and a device already in the list changes type when a stronger sign arrives.
+- **Bluetooth Remote ID and tags sent as service data are now recognised.** The check only looked at the list of services, so a drone that sends Remote ID over Bluetooth the usual way, and some Tile and SmartTag trackers, were missed.
+- A phone asking for a camera's or drone's network is no longer shown as that camera or drone with high confidence. A Bluetooth serial module (service `0xFFE0`) is no longer called a DJI drone.
+- The access point scan that takes over when listening stalls now uses the same rules as normal listening, your own rules included.
+- 129 doubled rows were removed from the address lists, plus three blocks that belong to others (Sony/Liteon, Wistron Neweb, NEC) and one that is not a real address. No camera maker was dropped.
+
+Every signature, number and rule is listed in the [device database](https://github.com/SKIrf26/HUNTR-SEEKR/blob/main/docs/device-database/README.md).
+
 ## Feature update (26 Dec 2026)
-Compiled for this board, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on a real board.** How to use the new screens: `help/5_TOOLS.txt`.
+Run on this board by the project on 26 Dec 2026: it flashes, starts, finds devices and runs without trouble. Not every new screen has been tried one by one. How to use the new screens: `help/5_TOOLS.txt`.
 
 - **Tools screen** (**SETUP > Tools**): one place for the new screens below.
 - **GPS**: fix, position, height, speed, heading, grid square, satellites used and in view, a sky plot and signal bars, and SAVE for a waypoint. It needs a GPS module (optional extra).

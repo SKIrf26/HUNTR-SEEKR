@@ -14,6 +14,8 @@ The Tools features are in headers of their own, the same files on every board. T
 | `Extras_Export.h` | Session log columns, KML, GeoJSON, WiGLE, drone log, capture files |
 | `Extras_Screens.h` | The Tools screens: GPS, Map, BT house, Channels, Inspect |
 | `house_bt.h`, `htype.h` | Sorting Bluetooth addresses into kinds of device |
+| `Detect_Tables.h` | Every built-in signature (the same file on every board) |
+| `Detect_Rules.h` | How a signal is judged (the same file on every board) |
 | `names_core.h`, `names_data.h` | Names for what a Bluetooth advert says |
 | `Vendors.h` | Maker names by address block (generated and packed) |
 | `export_core.h`, `map_core.h` | File formats and map arithmetic, free of hardware calls |

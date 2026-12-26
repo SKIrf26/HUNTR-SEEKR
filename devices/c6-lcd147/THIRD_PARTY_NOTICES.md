@@ -38,6 +38,13 @@ Hardware-address blocks were read from the public IEEE registry (a registered ad
 ## About the 15 Dec 2026 signature update
 Hardware-address blocks were read from the public IEEE registry (a registered address block is a fact, not a creative work). The choice of what to include, what to grade low, and what to leave out was cross-checked against the published lists and audits in [skizzophrenic/SquachWatch-CYD](https://github.com/skizzophrenic/SquachWatch-CYD) (GPL v3, the same licence as this project), [MaxwellDPS/Flock-You-Android](https://github.com/MaxwellDPS/Flock-You-Android) (GPL-3.0; its own audit found that F4:CE:36 belongs to Nordic Semiconductor, not Axon, and that two sightings a few minutes apart is traffic, not a tail), [valleytechsolutions/Dragon-Detector](https://github.com/valleytechsolutions/Dragon-Detector) (MIT), and the WardriveESP tool names from RocketGod's WardriveESP (MIT). Only facts (identifiers) were used; no source code was copied. A match on a hardware address, a name or a service identifier is a hint, never proof.
 
+## About the detection check of 26 Dec 2026
+The rules were checked against the public registries (IEEE address blocks through oui-data 2.1.89; Bluetooth company numbers through Nordic Semiconductor's database) and against the published notes of these projects. Only facts (identifiers and message formats) were used; no source code was copied.
+
+- [colonelpanichacks/flock-you](https://github.com/colonelpanichacks/flock-you) (MIT): the Flock probe signature, credited there to NitekryDPaul and DeFlockJoplin, and the idea of grading a find by how it was heard
+- [MaxwellDPS/Flock-You-Android](https://github.com/MaxwellDPS/Flock-You-Android) (GPL 3.0): which Axon messages are genuine, and the imitator's fixed serial number
+- [skizzophrenic/SquachWatch-CYD](https://github.com/skizzophrenic/SquachWatch-CYD) (GPL 3.0): false-positive notes, and its credits to all-cameras-are-beacons (soyboi1312, Apache 2.0) for the `BWCDEVICE` byte orders and the `FS-` names
+
 ## About the "what is it" names, maker names and BT HOUSE (26 Dec 2026)
 These tables only name things on the BT HOUSE and Inspect screens. They never raise an alert.
 

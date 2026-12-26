@@ -57,6 +57,10 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 <tr align="center"><td>Groups</td><td>Finds</td><td>Track</td><td>AIM</td></tr>
 </table>
 
+## How it decides
+
+Every find shows a confidence: high, medium or low. A maker's own address block or a format nobody else uses is high. A name, or a part that several makers use, is medium or low. The [device database](../../docs/device-database/README.md) lists every signature with its confidence and says how they are combined. The rules were checked and corrected on 26 Dec 2026: compiled and checked on a computer against 91 sample signals, not yet run on a real board.
+
 ## New: the Tools screens (26 Dec 2026)
 
 - **Tools screen** (**SETUP > Tools**): one place for the new screens below.
@@ -76,7 +80,7 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 - **POLICE type**: police radios, light bars and sirens, speed radar and car docks get their own label and are listed under the AXON group. New address blocks for these makers were added.
 - **Detection lists**: the fleet routers from Cradlepoint, Sierra Wireless and Peplink are now low confidence instead of medium, because ordinary businesses use them too. The lists are identical on all eight boards.
 
-> Compiled for this board, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on a real board.**
+> Run on this board by the project on 26 Dec 2026: it flashes, starts, finds devices and runs without trouble. Not every new screen has been tried one by one.
 
 Not on this board: frame capture (this firmware does not use an SD card on this board).
 
@@ -118,7 +122,7 @@ The illustrated user guide covers set-up, every screen, the settings, troublesho
 
 This is the **first public release**. It is a beta: expect rough edges, and expect some behaviour to change.
 
-- **Hardware status.** This release has been run on the real board by the project (start-up, scanning and the Track screen); the other screens were checked in a desktop simulation of the interface, so some features have had less testing on hardware. Please report what you see, good or bad, with the Bug report form.
+- **Hardware status.** The feature update of 26 Dec 2026 was run on the board the same day: it starts, finds devices and runs without trouble. This release has been run on the real board by the project (start-up, scanning and the Track screen); the other screens were checked in a desktop simulation of the interface, so some features have had less testing on hardware. Please report what you see, good or bad, with the Bug report form.
 - **AIM** is the newest feature and the least proven. It is an estimate, never better than +/-15 degrees.
 - There is no speaker on the board. Sound needs a small passive buzzer or piezo on IO7 (see the user guide).
 - Update over USB: the phone update page is not supported on this board in this release.

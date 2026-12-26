@@ -10,7 +10,7 @@
 
 </div>
 
-> **Test release of a port.** This is the current HUNTR/SEEKR firmware adapted to this board. It has been **run on the real board for months** and is still being tuned, so some things may need adjusting (touch direction, screen corners, sound). The 28 Nov 2026 detection-list update has been running on the board since the day it was built, with no problems so far. The 15 Dec 2026 update has been compiled and linked only; it has not been run on the board yet. Reports are welcome.
+> **Test release of a port.** This is the current HUNTR/SEEKR firmware adapted to this board. It has been **run on the real board for months** and is still being tuned, so some things may need adjusting (touch direction, screen corners, sound). The feature update of 26 Dec 2026 was run on the board the same day: it starts, finds devices and runs without trouble. Reports are welcome.
 
 ## What it is
 
@@ -44,6 +44,10 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 
 **Differences from the other boards:** eight groups (the chip has no 802.15.4 radio, so no Zigbee/Thread), 2.4 GHz only, and no AIM direction feature (the board has no motion sensor).
 
+## How it decides
+
+Every find shows a confidence: high, medium or low. A maker's own address block or a format nobody else uses is high. A name, or a part that several makers use, is medium or low. The [device database](../../docs/device-database/README.md) lists every signature with its confidence and says how they are combined. The rules were checked and corrected on 26 Dec 2026: compiled and checked on a computer against 91 sample signals, not yet run on a real board.
+
 ## New: the Tools screens (26 Dec 2026)
 
 - **Tools screen** (**SETUP > Tools**): one place for the new screens below.
@@ -62,7 +66,7 @@ It is passive: it only receives. It does not jam, attack, or connect to anyone's
 - **POLICE type**: police radios, light bars and sirens, speed radar and car docks get their own label and are listed under the AXON group. New address blocks for these makers were added.
 - **Detection lists**: the fleet routers from Cradlepoint, Sierra Wireless and Peplink are now low confidence instead of medium, because ordinary businesses use them too. The lists are identical on all eight boards.
 
-> Compiled for this board, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on a real board.**
+> Run on this board by the project on 26 Dec 2026: it flashes, starts, finds devices and runs without trouble. Not every new screen has been tried one by one.
 
 Not on this board: GPS (no free pins for a module); AIM (no motion sensor).
 
@@ -100,7 +104,7 @@ The user guide covers set-up, flashing, the five pages, the eight groups, tracki
 
 ## Status - what to expect
 
-- **Hardware status.** Run on the board for months; still a test release. The newest detection-list update (28 Nov 2026) has been running on the board since the day it was built, with no problems so far (only a short time, so the new entries are not yet proven). The 15 Dec 2026 update is compiled and linked only, not yet run on the board. Please report what you see, good or bad, with the Bug report form and the Serial Monitor output (115200 baud).
+- **Hardware status.** Run on the board for months; still a test release. The feature update of 26 Dec 2026 was run on the board the same day: it starts, finds devices and runs without trouble. Please report what you see, good or bad, with the Bug report form and the Serial Monitor output (115200 baud).
 - Signal strength is only a rough guide to distance, and one antenna cannot tell which direction a signal comes from. Use the warmer / colder reading and walk around.
 - The board listens on the 2.4 GHz band only. A device on 5 GHz Wi-Fi is not heard.
 - The board has one radio shared by Wi-Fi and Bluetooth, so with both armed each hears a little less than it would alone. Turn on SETUP > Bluetooth share if Bluetooth finds are slow.

@@ -7,7 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- **Feature update (2026-12-26), all eight boards.** Each board gets every feature its hardware can do. Compiled for all eight boards, and the screens were run in a computer simulation (every new screen, plus random taps and random radio data). **Not yet run on real boards.** Each board's own changelog lists exactly what it got.
+- **Device database (2026-12-26)**: every signature, number and rule the firmware uses, as a readable page and as CSV files, in [docs/device-database](docs/device-database/README.md). It is made from the firmware source by `tools/detection.py`, which also checks that all boards carry the same rules and runs 91 sample signals through them.
+- **Detection check (2026-12-26), all eight boards**: every list and rule was checked against the IEEE and Bluetooth registries and the work of other projects. Compiled for every board and checked on a computer against 91 sample signals. **Not yet run on a real board.** The changes are under Changed.
+- **Feature update (2026-12-26), all eight boards.** Each board gets every feature its hardware can do. Run by the project on seven boards on 26 Dec 2026: they flash, start, find devices and run without trouble. **The one-button C6 1.47 has not been run with it** (the test board is broken). Not every new screen has been tried one by one. Each board's own changelog lists exactly what it got.
   - All boards: a Tools screen with Map, BT house (Bluetooth devices sorted by kind), Channels (how busy each Wi-Fi channel is), Drones and pilots, Drone log, Hunt focus and Diagnostics; Inspect on the Track screen (maker, last frame, who it talks to, who sends de-authentication frames); the TACTICAL and CYBERDECK looks; a POLICE type with new address blocks for police-equipment makers; a richer session log.
   - Detection lists: Cradlepoint, Sierra Wireless and Peplink fleet routers go from medium to low confidence. The lists are identical on all eight boards.
   - Boards with GPS pins (both CYDs, both S3 boards, both C6 1.47 boards): GPS screen with satellites and signal bars, waypoints, the walked track, WiGLE export.
@@ -27,6 +29,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - New board (in field testing): **Waveshare ESP32-Touch-LCD-3.5**, in `devices/esp32-lcd35/`. The same detection on a 320 x 480 touch screen, with the Track screens and phone page fitted to the larger panel.
 
 ### Changed
+- **False Axon and Flock reports.** A brand name now has to stand as a whole word. Before, "Jaxon's iPhone" or "Saxon" was reported as Axon with high confidence, and "Flockhart" as Flock. The same fix covers every name in the lists (Tile in "Textile", Nest in "Honest", Ring- in "Spring-" and so on).
+- **Axon is judged by what it really sends**: its own address block, its service with data, its company number with an Axon serial number, or the `BWCDEVICE` text in either byte order. The bare company number is now only a hint. A Wistron Neweb address block that many other makers share was removed, and `E4:05:40`, which is not in the IEEE registry, went from medium to low. A published Axon imitator is shown as AXON-FAKE.
+- **Flock cameras and ordinary laptops**: Flock uses radio modules that are also in laptops. Such a module looking for any network is now medium instead of high. It is high only with Flock's own address block or the published Flock probe signature, which is now checked.
+- **Confidence no longer leaks between types.** A strong sign of one type used to lend its confidence to a weaker sign of another type on the same device. The strongest sign now decides both, and a device already in the list changes type when a stronger sign arrives.
+- **Bluetooth Remote ID and tags sent as service data are now recognised.** The check only looked at the list of services, so a drone that sends Remote ID over Bluetooth the usual way, and some Tile and SmartTag trackers, were missed.
+- A phone asking for a camera's or drone's network is no longer shown as that camera or drone with high confidence. A Bluetooth serial module (service `0xFFE0`) is no longer called a DJI drone.
+- The access point scan that takes over when listening stalls now uses the same rules as normal listening, your own rules included.
+- 129 doubled rows were removed from the address lists, plus three blocks that belong to others (Sony/Liteon, Wistron Neweb, NEC) and one that is not a real address. No camera maker was dropped.
+- The CYD 2.8 did not recognise Chipolo tags by their second service number. It does now. The rules now live in two files that are the same on every board, `Detect_Tables.h` and `Detect_Rules.h`.
 - Hardware-address rows that are shared with ordinary products now report low confidence, so they read as hints and not firm matches: the Liteon and Silicon Labs modules used by Flock, an Intel module used by Reolink, a WNC module used by Axon, and some Meta-glasses addresses.
 - The Groups page cards now name the makers each group covers (ALPR: Flock, Raven, ShotSpotter, Penguin; CAMS: Ring, Wyze, Arlo, Blink, Hikvision, Dahua and more; AXON: the body-camera makers above).
 
